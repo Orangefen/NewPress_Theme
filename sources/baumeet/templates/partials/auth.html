@@ -1,0 +1,10 @@
+{{define "oauth-providers"}}
+{{if .LoginProviders}}
+<div class="oauth-login" data-oauth-login>
+  <div class="oauth-divider"><span>快捷登录</span></div>
+  <nav class="oauth-providers" aria-label="第三方登录">
+    {{range .LoginProviders}}<a class="oauth-provider" data-provider="{{.ID}}" href="/auth/{{.ID}}/start" aria-label="使用 {{.Name}} 登录" title="使用 {{.Name}} 登录"><span aria-hidden="true">{{.Mark}}</span></a>{{end}}
+  </nav>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "slug": "baumeet",
+  "name": "BauMeet",
+  "version": "1.3.2",
+  "description": "包豪斯风格内容主题，支持首页模块编排、文章与系列、分类搜索、圈子、反馈和个人中心，提供响应式布局及阅读设置。",
+  "author": "NewPress Project",
+  "license": "Apache-2.0",
+  "engine": "go-template/v1",
+  "newpress": ">=0.1.0",
+  "view": "public/v1",
+  "templates": {
+    "home": "home.html",
+    "single": "single.html",
+    "page": "single.html",
+    "explore": "list.html",
+    "archive": "list.html",
+    "author": "list.html",
+    "series": "series.html",
+    "404": "error.html",
+    "maintenance": "error.html",
+    "community": "community.html",
+    "circles": "circles.html",
+    "links": "links.html",
+    "feedback": "feedback.html",
+    "account": "account.html",
+    "account-access": "account-access.html"
+  },
+  "settings_schema": "settings.schema.json",
+  "cover": "assets/images/preview.webp",
+  "capabilities": [
+    "home-layout/v1"
+  ]
+}

@@ -1,0 +1,12 @@
+{{define "base"}}<!doctype html>
+<html lang="{{or .Site.Locale "zh-CN"}}" data-theme="my-phone" data-contract="{{.Contract}}">
+<head>{{template "mp-head" .}}</head>
+<body class="{{.ThemeClass}}{{if eq .Kind "home"}} mp-home{{end}}{{if .IsPreview}} mp-preview{{end}}">
+{{template "mp-header" .}}
+<main id="main" tabindex="-1"{{if eq .Kind "home"}} lang="zh-CN"{{else}} class="single wrap"{{end}}>
+  {{template "content" .}}
+</main>
+{{template "mp-footer" .}}
+{{if and (eq .Kind "home") (not .IsPreview)}}<script src="{{asset "js/motion.js"}}" defer></script>{{end}}
+</body>
+</html>{{end}}

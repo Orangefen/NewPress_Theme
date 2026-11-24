@@ -1,0 +1,137 @@
+{{define "mp-demo-product"}}
+  {{$showSpecs := ne (index .Settings "show_specs") false}}
+  {{$display_size := or .Settings.display_size "6.7"}}
+  {{$display_refresh := or .Settings.display_refresh "120"}}
+  {{$display_brightness := or .Settings.display_brightness "1,800"}}
+  {{$frame_thickness := or .Settings.frame_thickness "7.8"}}
+  {{$frame_weight := or .Settings.frame_weight "189"}}
+  {{$frame_rating := or .Settings.frame_rating "IP68"}}
+  {{$board_process := or .Settings.board_process "4"}}
+  {{$board_memory := or .Settings.board_memory "12"}}
+  {{$board_storage := or .Settings.board_storage "256"}}
+  {{$battery_capacity := or .Settings.battery_capacity "5,000"}}
+  {{$battery_wired := or .Settings.battery_wired "45"}}
+  {{$battery_wireless := or .Settings.battery_wireless "15"}}
+  {{$camera_main := or .Settings.camera_main "50"}}
+  {{$camera_wide := or .Settings.camera_wide "48"}}
+  {{$camera_stabilization := or .Settings.camera_stabilization "OIS"}}
+  <section class="story" aria-label="My Phone 产品介绍" data-story data-home-portal data-steps="5" data-chapter-count="6" data-model-src="{{asset "js/scene.js"}}">
+    <div class="story-stops" data-stops aria-hidden="true"></div>
+    <div class="experience wrap" data-experience>
+      <div class="story-copy">
+        <div class="chapters">
+          <article class="chapter chapter-hero" id="overview" data-chapter data-label="整机总览" data-poster="{{asset "images/overview.webp"}}">
+            <div class="chapter-content">
+              <h1 lang="en">My Phone<span>.</span></h1>
+              <p class="hero-line">{{template "mp-home-headline" .}}</p>
+              <p class="chapter-description">{{template "mp-home-intro" .}}</p>
+              <div class="chapter-actions">
+                <a class="button-primary" href="#display">查看内部结构 {{template "mp-icon-down" .}}</a>
+                {{if $showSpecs}}<a class="text-action" href="#specs">查看规格 {{template "mp-icon-diagonal" .}}</a>{{end}}
+              </div>
+              <dl class="chapter-metrics">
+                <div><dt>{{$display_size}}<small>″</small></dt><dd>OLED 显示屏</dd></div>
+                <div><dt>{{$frame_thickness}}<small> mm</small></dt><dd>机身厚度</dd></div>
+                <div><dt>{{$frame_weight}}<small> g</small></dt><dd>整机重量</dd></div>
+              </dl>
+            </div>
+            <figure class="chapter-still"><img src="{{asset "images/overview.webp"}}" alt="整机总览结构图" width="960" height="640" fetchpriority="high" decoding="async"></figure>
+          </article>
+          <article class="chapter" id="display" data-chapter data-label="显示屏" data-poster="{{asset "images/display.webp"}}">
+            <div class="chapter-content">
+              <h2>显示屏</h2>
+              <p class="component-line">{{or .Settings.display_headline "OLED 自适应刷新"}}</p>
+              <p class="chapter-description">{{or .Settings.display_intro "滑动时提高刷新率，显示静态画面时降低刷新率。"}}</p>
+              <div class="chapter-actions"><a class="text-action next-action" href="#frame">下一层：中框 {{template "mp-icon-arrow" .}}</a></div>
+              <dl class="chapter-metrics"><div><dt>{{$display_size}}<small>″</small></dt><dd>屏幕尺寸</dd></div><div><dt>{{$display_refresh}}<small> Hz</small></dt><dd>最高刷新率</dd></div><div><dt>{{$display_brightness}}<small> nit</small></dt><dd>峰值亮度</dd></div></dl>
+            </div>
+            <figure class="chapter-still"><img src="{{asset "images/display.webp"}}" alt="显示屏结构图" width="960" height="640" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="chapter" id="frame" data-chapter data-label="中框" data-poster="{{asset "images/frame.webp"}}">
+            <div class="chapter-content">
+              <h2>中框</h2>
+              <p class="component-line">{{or .Settings.frame_headline "一体成型，圆弧倒角"}}</p>
+              <p class="chapter-description">{{or .Settings.frame_intro "铝合金中框内设支撑板，用于固定主板和电池等组件。"}}</p>
+              <div class="chapter-actions"><a class="text-action next-action" href="#board">下一层：主板 {{template "mp-icon-arrow" .}}</a></div>
+              <dl class="chapter-metrics"><div><dt>{{$frame_thickness}}<small> mm</small></dt><dd>机身厚度</dd></div><div><dt>{{$frame_weight}}<small> g</small></dt><dd>整机重量</dd></div><div><dt>{{$frame_rating}}</dt><dd>防尘抗水等级</dd></div></dl>
+            </div>
+            <figure class="chapter-still"><img src="{{asset "images/frame.webp"}}" alt="中框结构图" width="960" height="640" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="chapter" id="board" data-chapter data-label="主板" data-poster="{{asset "images/board.webp"}}">
+            <div class="chapter-content">
+              <h2>主板</h2>
+              <p class="component-line">{{or .Settings.board_headline "高密度主板"}}</p>
+              <p class="chapter-description">{{or .Settings.board_intro "处理器、内存和无线通信模块集中在同一块主板上。金属罩用于隔离电磁干扰。"}}</p>
+              <div class="chapter-actions"><a class="text-action next-action" href="#battery">下一层：电池 {{template "mp-icon-arrow" .}}</a></div>
+              <dl class="chapter-metrics"><div><dt>{{$board_process}}<small> nm</small></dt><dd>芯片制程</dd></div><div><dt>{{$board_memory}}<small> GB</small></dt><dd>运行内存</dd></div><div><dt>{{$board_storage}}<small> GB</small></dt><dd>机身存储</dd></div></dl>
+            </div>
+            <figure class="chapter-still"><img src="{{asset "images/board.webp"}}" alt="主板结构图" width="960" height="640" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="chapter" id="battery" data-chapter data-label="电池" data-poster="{{asset "images/battery.webp"}}">
+            <div class="chapter-content">
+              <h2>电池</h2>
+              <p class="component-line">{{or .Settings.battery_headline "扁平锂离子电芯"}}</p>
+              <p class="chapter-description">{{or .Settings.battery_intro "电芯位于机身中央。整机支持有线快充和无线充电。"}}</p>
+              <div class="chapter-actions"><a class="text-action next-action" href="#camera">下一层：相机模组 {{template "mp-icon-arrow" .}}</a></div>
+              <dl class="chapter-metrics"><div><dt>{{$battery_capacity}}<small> mAh</small></dt><dd>电池典型容量</dd></div><div><dt>{{$battery_wired}}<small> W</small></dt><dd>有线快充</dd></div><div><dt>{{$battery_wireless}}<small> W</small></dt><dd>无线充电</dd></div></dl>
+            </div>
+            <figure class="chapter-still"><img src="{{asset "images/battery.webp"}}" alt="电池结构图" width="960" height="640" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="chapter" id="camera" data-chapter data-label="相机模组" data-poster="{{asset "images/camera.webp"}}">
+            <div class="chapter-content">
+              <h2>相机模组</h2>
+              <p class="component-line">{{or .Settings.camera_headline "广角与超广角双摄"}}</p>
+              <p class="chapter-description">{{or .Settings.camera_intro "主摄支持光学防抖，可减轻手持拍摄时的抖动。"}}</p>
+              {{if $showSpecs}}<div class="chapter-actions"><a class="text-action next-action" href="#specs">查看技术规格 {{template "mp-icon-arrow" .}}</a></div>{{end}}
+              <dl class="chapter-metrics"><div><dt>{{$camera_main}}<small> MP</small></dt><dd>广角主摄</dd></div><div><dt>{{$camera_wide}}<small> MP</small></dt><dd>超广角镜头</dd></div><div><dt>{{$camera_stabilization}}</dt><dd>主摄防抖</dd></div></dl>
+            </div>
+            <figure class="chapter-still"><img src="{{asset "images/camera.webp"}}" alt="相机模组结构图" width="960" height="640" loading="lazy" decoding="async"></figure>
+          </article>
+        </div>
+        <nav class="chapter-rail" aria-label="拆解章节" data-rail>
+          <div class="rail-caption"><span class="rail-index"><b data-index>01</b><span></span>06</span><span class="rail-hint">{{template "mp-icon-down" .}}<span data-scroll-cue>滚动查看结构</span></span></div>
+          <ol>
+            <li><a href="#overview" aria-label="01 整机总览" title="整机总览" aria-current="step"></a></li>
+            <li><a href="#display" aria-label="02 显示屏" title="显示屏"></a></li>
+            <li><a href="#frame" aria-label="03 中框" title="中框"></a></li>
+            <li><a href="#board" aria-label="04 主板" title="主板"></a></li>
+            <li><a href="#battery" aria-label="05 电池" title="电池"></a></li>
+            <li><a href="#camera" aria-label="06 相机模组" title="相机模组"></a></li>
+          </ol>
+        </nav>
+      </div>
+      <figure class="product-stage" data-stage aria-label="My Phone 手机结构模型">
+        <div class="stage-grid" aria-hidden="true"></div>
+        <div class="stage-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="stage-head">
+          <div class="stage-heading">{{template "mp-icon-layers" .}}<span>结构视图</span></div>
+        </div>
+        <div class="model-window" data-model-window aria-hidden="true">
+          <div class="model-shadow"></div>
+          <img class="model-poster" data-model-poster src="{{asset "images/overview.webp"}}" alt="" width="960" height="640" fetchpriority="high" decoding="async">
+          <canvas class="model-canvas" data-model-canvas></canvas>
+        </div>
+        <div class="stage-annotations" aria-hidden="true">
+          <svg class="stage-leaders" data-leaders><path/><path/><circle r="3"/><circle r="3"/></svg>
+          <div class="stage-note stage-note-left" data-note><span>一体式机身</span></div>
+          <div class="stage-note stage-note-right" data-note><span>窄边框显示</span></div>
+        </div>
+        <figcaption class="stage-foot"><span class="view-state"><span class="view-glyph" aria-hidden="true"></span><span data-view-label>整机总览</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+  {{if $showSpecs}}
+  <section class="specs" id="specs" aria-labelledby="specs-title" data-specs>
+    <div class="wrap specs-wrap">
+      <div class="specs-intro"><h2 id="specs-title">技术规格</h2><p>概念机参数，仅供演示。</p><a class="text-action next-action" href="#overview">返回总览 {{template "mp-icon-up" .}}</a></div>
+      <dl class="spec-table">
+        <div><dt>显示屏</dt><dd>{{$display_size}}″ OLED · {{$display_refresh}} Hz 自适应刷新率 · {{$display_brightness}} nit 峰值亮度</dd></div>
+        <div><dt>机身</dt><dd>一体式铝合金中框 · {{$frame_thickness}} mm · {{$frame_weight}} g · {{$frame_rating}}</dd></div>
+        <div><dt>核心配置</dt><dd>{{$board_process}} nm 制程 · {{$board_memory}} GB 运行内存 · {{$board_storage}} GB 存储</dd></div>
+        <div><dt>电池与充电</dt><dd>{{$battery_capacity}} mAh 典型容量 · {{$battery_wired}} W 有线 · {{$battery_wireless}} W 无线</dd></div>
+        <div><dt>后置相机</dt><dd>{{$camera_main}} MP 广角主摄 · {{$camera_wide}} MP 超广角 · {{$camera_stabilization}} 主摄防抖</dd></div>
+      </dl>
+    </div>
+  </section>
+  {{end}}
+{{end}}

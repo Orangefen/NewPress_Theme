@@ -1,0 +1,153 @@
+/* Notifications, balance and membership share the account grid. */
+.kind-account :is(.notification-settings,.account-wallet,.progression-panel){min-width:0}
+.kind-account :is(.notification-settings,.account-wallet,.progression-panel) fieldset{min-width:0;padding:0;margin:0;border:0}
+.kind-account :is(.notification-settings,.account-wallet,.progression-panel) fieldset:disabled{opacity:.55}
+.notification-settings-intro{display:flex;align-items:center;gap:12px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:25px}
+.notification-settings-intro>span{display:grid;place-items:center;width:36px;height:36px;background:var(--yellow);flex:none}
+.notification-settings-intro>div{flex:1;min-width:0}
+.notification-settings-intro h3{font-size:17px;margin-bottom:5px}
+.notification-settings-intro p,.notification-settings-intro>.ui-button{font-size:12px}
+.notification-settings-intro p{color:var(--muted)}
+.notification-settings fieldset+fieldset{margin-top:28px}
+.notification-settings legend{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--ink);font-size:14px;font-weight:600}
+.notification-settings legend small{color:var(--muted);font-size:12px;font-weight:400}
+.notification-preference{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:19px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.notification-preference>span{display:grid;gap:7px;min-width:0}
+.notification-preference strong{font-size:12px;font-weight:500}
+.notification-preference small{font-size:12px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
+.notification-preference input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--red)}
+.notification-mail-hint{font-size:12px;line-height:1.8;color:var(--muted);margin-top:16px;overflow-wrap:anywhere}
+.notification-unsaved{margin:18px 0;padding:11px 14px;border-left:3px solid var(--yellow);background:var(--paper);font-size:12px;line-height:1.8}
+.notification-settings-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.notification-settings-actions .ui-button{font-size:12px}
+.notification-settings [data-notification-settings-result]{margin-top:17px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.notification-delivery{padding:22px;border:1px solid var(--line);background:var(--paper);margin-top:28px}
+.notification-delivery h3{font-size:15px;margin-bottom:12px}
+.notification-delivery p{font-size:12px;line-height:1.9;color:var(--muted);overflow-wrap:anywhere}
+.notification-delivery .notification-delivery-note{margin-top:12px;font-size:12px}
+.wallet-currency-picker{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.wallet-currency-picker>label{display:grid;gap:8px;min-width:0;font-size:12px}
+.wallet-currency-picker select{width:200px;font-size:12px}
+.wallet-currency-picker>span{color:var(--muted);font-size:12px;line-height:1.7;text-align:right}
+.wallet-balance-sheet{padding:24px;background:var(--ink);color:var(--paper)}
+.wallet-balance-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
+.wallet-balance-top>span{display:flex;align-items:center;gap:9px;font-size:12px}
+.wallet-balance-top .icon{width:18px;height:18px}
+.wallet-refresh{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:1px solid rgb(245 242 233 / 30%);background:transparent;color:var(--paper)}
+.wallet-refresh:hover{background:var(--paper);color:var(--ink)}
+.wallet-balance-label{display:block;font-size:12px;opacity:.7}
+.wallet-balance{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:7px;line-height:1.2;overflow-wrap:anywhere}
+.wallet-balance output{max-width:100%;font-size:48px;letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums}
+.wallet-balance [data-wallet-symbol]{font-size:12px;opacity:.75}
+.wallet-balance-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid rgb(245 242 233 / 20%);padding-top:16px;margin-top:23px;font-size:12px;line-height:1.8}
+.wallet-balance-foot [data-wallet-state]{opacity:.7}
+.wallet-billing-link{color:var(--yellow)}
+.wallet-billing-link:hover{text-decoration:underline;text-underline-offset:4px}
+.wallet-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-top:0;margin-bottom:25px}
+.wallet-totals>div{min-width:0;padding:17px 13px}
+.wallet-totals>div+div{border-left:1px solid var(--line)}
+.wallet-totals span{display:block;font-size:12px;color:var(--muted);line-height:1.8}
+.wallet-totals strong{display:block;margin-top:8px;font-size:18px;line-height:1.4;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.currency-message,.progression-status{margin:18px 0;padding:12px 14px;border-left:3px solid var(--blue);background:var(--paper);font-size:12px;line-height:1.9;overflow-wrap:anywhere;white-space:pre-wrap}
+.currency-message:empty,.progression-status:empty{display:none}
+.currency-message[data-tone=error],.progression-status[data-tone=error]{border-color:var(--red);color:var(--red)}
+.wallet-rewards,.wallet-transfer,.wallet-ledger{margin-top:28px}
+.wallet-rewards h3,.wallet-transfer h3,.wallet-ledger h3{font-size:17px}
+.wallet-rewards header>p,.wallet-transfer header>p{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.8}
+.wallet-reward-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:18px}
+.wallet-reward-grid article{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:16px 13px;border:1px solid var(--line);background:var(--paper)}
+.wallet-rule-index{font-size:12px;color:var(--muted)}
+.wallet-reward-grid article>strong{margin-top:13px;font-size:23px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
+.wallet-reward-grid article>p{font-size:12px;line-height:1.8;color:var(--muted);margin:12px 0 16px;overflow-wrap:anywhere}
+.wallet-reward-grid article>.ui-button,.wallet-rule-state{margin-top:auto;font-size:12px}
+.wallet-reward-grid article>.ui-button{padding:7px 10px;min-height:35px}
+.wallet-rule-state{display:inline-block;line-height:1.7;color:var(--muted)}
+.wallet-transfer{padding-top:25px;border-top:1px solid var(--line)}
+.currency-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:19px 0}
+.currency-fields label{display:grid;align-content:start;gap:8px;min-width:0;font-size:12px}
+.currency-fields input{min-width:0;width:100%;min-height:44px;padding:11px 12px;font-size:13px}
+.currency-fields small{color:var(--muted);font-size:12px;line-height:1.8}
+.wallet-ledger>header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}
+.wallet-ledger>header>span{font-size:12px;color:var(--muted)}
+.currency-table-scroll,.progression-table-wrap{width:100%;max-width:100%;overflow:auto;overscroll-behavior-inline:contain}
+.currency-history table,.progression-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.currency-history th,.progression-table th{padding:12px 9px;color:var(--muted);font-weight:400;border-bottom:1px solid var(--ink);white-space:nowrap}
+.currency-history td,.progression-table td{padding:15px 9px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.8}
+.currency-history td:first-child,.progression-table td:first-child{min-width:125px}
+.currency-history td :is(p,small),.progression-table td :is(p,small){font-size:12px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
+.currency-history td p,.progression-table td p{margin-top:5px}
+.currency-history td strong,.progression-table td strong{font-size:12px;font-weight:500}
+.currency-history td:not(:first-child),.progression-table td:nth-child(2){font-variant-numeric:tabular-nums}
+.currency-in,.progression-positive{color:var(--blue)}
+.currency-out,.progression-negative{color:var(--red)}
+.currency-empty,.progression-empty{padding:23px;border:1px dashed var(--line);font-size:12px;line-height:1.9;color:var(--muted);grid-column:1/-1;overflow-wrap:anywhere}
+.wallet-ledger>[data-wallet-more],.progression-records>[data-progression-more]{margin-top:20px}
+.wallet-confirm,.progression-dialog{width:min(470px,calc(100vw - 32px));max-height:calc(100dvh - 40px);padding:28px;margin:auto;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:7px 7px 0 var(--ink);overflow:auto}
+.wallet-confirm::backdrop,.progression-dialog::backdrop{background:rgb(37 37 31 / 45%)}
+.wallet-confirm h3,.progression-dialog h3{font-size:24px;margin-bottom:17px}
+.wallet-confirm p,.progression-dialog p{font-size:12px;line-height:1.9;color:var(--muted);overflow-wrap:anywhere;white-space:pre-line}
+.wallet-confirm .wallet-confirm-amount{font-size:36px;line-height:1.4;color:var(--ink);font-weight:600;letter-spacing:-.04em;margin:18px 0}
+.wallet-confirm dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:15px;margin:20px 0;padding-block:16px;border-block:1px solid var(--line);font-size:12px}
+.wallet-confirm dt{color:var(--muted)}
+.wallet-confirm dd{margin:0;overflow-wrap:anywhere}
+.wallet-confirm form>div,.progression-dialog .progression-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:25px}
+.wallet-confirm [data-wallet-confirm-status]{margin-top:17px;color:var(--red)}
+.progression-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.progression-toolbar>p{font-size:12px;color:var(--muted);line-height:1.8}
+.progression-summary{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}
+.progression-xp-card,.progression-member-card{display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid var(--line);background:var(--paper)}
+.progression-xp-card{border-color:var(--blue);background:var(--blue);color:white}
+.progression-card-kicker{font-size:12px;letter-spacing:.05em;line-height:1.6}
+.progression-xp-value{font-size:42px;font-weight:600;line-height:1.25;letter-spacing:-.04em;margin-top:17px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.progression-xp-value small{font-size:12px;font-weight:400;margin-left:7px;letter-spacing:0;opacity:.7}
+.progression-level-name{font-size:12px;margin-top:9px}
+.progression-meter{height:4px;background:rgb(255 255 255 / 25%);overflow:hidden;margin:18px 0 7px}
+.progression-meter>span{display:block;height:100%;background:var(--yellow);transition:width .25s var(--ease)}
+.progression-xp-card>p{font-size:12px;line-height:1.9;opacity:.8;margin:8px 0}
+.progression-xp-card>.ui-button{align-self:flex-start;background:var(--white);color:var(--blue);border-color:var(--white);margin-top:auto}
+.progression-xp-card>.ui-button:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.progression-member-card h3{font-size:24px;line-height:1.5;margin:21px 0 8px;overflow-wrap:anywhere}
+.progression-member-card p{font-size:12px;color:var(--muted);line-height:1.9;margin:6px 0;overflow-wrap:anywhere}
+.progression-membership-dates{white-space:pre-line}
+.progression-membership-remaining{display:inline-block;align-self:flex-start;padding:4px 8px;border:1px solid var(--blue);color:var(--blue);font-size:12px;margin:9px 0}
+.progression-membership-remaining[data-expiring=true]{border-color:var(--red);color:var(--red)}
+.progression-badges{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progression-member-card .progression-badges{margin-top:auto;padding-top:14px}
+.progression-badge{display:inline-block;padding:3px 7px;border:1px solid var(--progression-accent,var(--blue));color:var(--progression-accent,var(--blue));background:var(--white);font-size:12px;font-weight:500;line-height:1.5}
+.progression-badge[data-progression-color=red]{--progression-accent:var(--red)}
+.progression-badge[data-progression-color=blue]{--progression-accent:var(--blue)}
+.progression-badge[data-progression-color=gold],.progression-badge[data-progression-color=yellow]{--progression-accent:#80620d}
+.progression-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:29px 0 16px}
+.progression-section-heading h3{font-size:17px}
+.progression-section-heading>span{font-size:12px;color:var(--muted)}
+.progression-billing-link{font-size:12px;line-height:1.8;color:var(--blue);overflow-wrap:anywhere}
+.progression-billing-link:hover{text-decoration:underline;text-underline-offset:4px}
+.progression-help{font-size:12px;color:var(--muted);line-height:1.85;overflow-wrap:anywhere}
+.progression-panel>.progression-help{margin-bottom:18px}
+.progression-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.progression-plan{display:flex;flex-direction:column;min-width:0;padding:21px;border:1px solid var(--line);border-top:3px solid var(--progression-accent,var(--red));background:var(--white)}
+.progression-plan[data-current=true]{border-color:var(--progression-accent,var(--blue))}
+.progression-plan h4{font-size:21px;line-height:1.5;overflow-wrap:anywhere}
+.progression-plan>p{font-size:12px;line-height:1.9;color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
+.progression-plan-current{display:inline-block;align-self:flex-start;padding:3px 7px;margin-top:9px;background:var(--soft);font-size:12px;color:var(--blue)}
+.progression-plan-price{margin-top:22px;font-size:29px;font-weight:600;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.progression-plan-price small{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:5px}
+.progression-plan-terms{display:flex;gap:8px 13px;flex-wrap:wrap;padding-top:13px;margin-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.progression-benefits-title{font-size:12px;color:var(--muted);margin-top:17px}
+.progression-benefits{list-style:none;display:grid;gap:8px;margin:13px 0 19px;padding:0;font-size:12px;line-height:1.8}
+.progression-benefits li{position:relative;padding-left:17px;overflow-wrap:anywhere}
+.progression-benefits li::before{content:'✓';position:absolute;left:0;color:var(--progression-accent,var(--blue));font-size:12px}
+.progression-plan-actions,.progression-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.progression-plan-actions{justify-content:space-between;padding-top:18px;margin-top:auto}
+.progression-plan-actions .ui-button{max-width:100%;font-size:12px}
+.progression-plan .progression-plan-renewal{font-size:12px;margin-top:13px}
+.progression-pending{padding:20px;margin:22px 0;border:1px solid var(--yellow);border-left:4px solid var(--yellow);background:var(--paper)}
+.progression-pending h3{font-size:15px;margin-bottom:11px}
+.progression-pending p{font-size:12px;line-height:1.9;overflow-wrap:anywhere}
+.progression-pending .progression-actions{margin-top:16px}
+.progression-pending small{display:block;font-size:12px;line-height:1.9;color:var(--muted);margin-top:15px}
+.progression-dialog .progression-help{font-size:12px;margin-top:15px}
+@media(max-width:900px){.wallet-reward-grid{grid-template-columns:1fr}.wallet-reward-grid article{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:15px;padding:18px}.wallet-rule-index{grid-column:1;grid-row:1}.wallet-reward-grid article>strong{grid-column:1;grid-row:2;font-size:24px;margin-top:9px}.wallet-reward-grid article>p{grid-column:1;grid-row:3;margin:8px 0 0}.wallet-reward-grid article>:is(.ui-button,.wallet-rule-state){grid-column:2;grid-row:1/4;align-self:center;justify-self:end;margin:0}.progression-summary{grid-template-columns:1fr}.progression-plans{grid-template-columns:1fr}.progression-member-card h3{margin-top:13px}.notification-settings-intro{flex-wrap:wrap}.notification-settings-intro>.ui-button{margin-left:48px}.wallet-totals strong{font-size:16px}}
+@media(max-width:760px){.notification-settings-intro{gap:10px;margin-bottom:21px}.notification-settings-intro h3{font-size:17px}.notification-settings-intro p{font-size:12px}.notification-settings-intro>.ui-button{font-size:12px;min-height:44px;margin-left:46px}.notification-settings legend{font-size:14px}.notification-settings legend small{font-size:12px}.notification-preference{padding:18px 0;gap:20px}.notification-preference strong{font-size:13px}.notification-preference small{font-size:12px}.notification-preference input{width:20px;height:20px}.notification-settings-actions>.ui-button{min-height:44px;font-size:12px}.notification-delivery{padding:18px}.wallet-currency-picker{align-items:start}.wallet-currency-picker select{font-size:16px;width:180px}.wallet-currency-picker>span{max-width:90px;font-size:12px;padding-top:24px}.wallet-balance-sheet{padding:22px}.wallet-balance output{font-size:44px}.wallet-balance-foot{font-size:12px}.wallet-refresh{width:40px;height:40px}.wallet-totals>div{padding:16px 10px}.wallet-totals span{font-size:12px}.wallet-totals strong{font-size:18px}.wallet-reward-grid article>.ui-button{min-height:44px;font-size:12px}.currency-fields input{font-size:16px}.wallet-ledger>header>span{font-size:12px}.currency-history td,.progression-table td{font-size:12px;padding:14px 8px}.currency-history th,.progression-table th{font-size:12px;padding:12px 8px}.progression-toolbar>p{font-size:12px;max-width:25ch}.progression-toolbar>.ui-button{min-height:44px;font-size:12px;flex:none}.progression-xp-card,.progression-member-card{padding:22px}.progression-xp-card p,.progression-member-card p{font-size:12px}.progression-plan{padding:21px}.progression-plan h4{font-size:23px}.progression-plan>p,.progression-help{font-size:12px}.progression-plan-terms{font-size:12px}.progression-benefits{font-size:12px}.progression-plan-actions>.ui-button{min-height:44px}.progression-plan-current,.progression-membership-remaining,.progression-badge{font-size:12px}.progression-plan .progression-plan-renewal{font-size:12px}.progression-section-heading h3{font-size:18px}.progression-section-heading>.progression-billing-link{font-size:12px;max-width:130px;text-align:right}.wallet-confirm,.progression-dialog{padding:23px;box-shadow:4px 4px 0 var(--ink)}.wallet-confirm h3,.progression-dialog h3{font-size:23px}.wallet-confirm .ui-button,.progression-dialog .ui-button{min-height:44px}.wallet-confirm .wallet-confirm-amount{font-size:34px}}
+@media(max-width:420px){.wallet-currency-picker{flex-wrap:wrap;gap:9px}.wallet-currency-picker>label{width:100%}.wallet-currency-picker select{width:100%}.wallet-currency-picker>span{max-width:none;padding:0;text-align:left}.wallet-balance-sheet{padding:20px}.wallet-balance output{font-size:38px}.wallet-totals{grid-template-columns:1fr}.wallet-totals>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px}.wallet-totals>div+div{border-left:0;border-top:1px solid var(--line)}.wallet-totals strong{font-size:19px;margin:0}.wallet-totals span{font-size:12px}.currency-fields{grid-template-columns:1fr;gap:17px}.notification-settings legend{display:block}.notification-settings legend small{display:block;margin-top:5px}.notification-settings-actions>.ui-button{flex:1 1 auto}.notification-settings-intro>.ui-button{margin-left:0;flex-basis:100%}.notification-preference{gap:15px}.progression-toolbar{align-items:start;gap:10px}.progression-toolbar>p{max-width:18ch}.progression-toolbar>.ui-button{padding-inline:10px}.progression-section-heading{gap:10px}.progression-section-heading>span{max-width:90px;text-align:right}.wallet-reward-grid article{column-gap:10px}.wallet-reward-grid article>p{font-size:12px}.wallet-confirm form>div>.ui-button,.progression-dialog .progression-actions>.ui-button{flex:1}}
+@media(prefers-reduced-motion:reduce){.progression-meter>span{transition:none}}

@@ -1,0 +1,21 @@
+{{define "content"}}
+{{$heroVisible := and (ne .Settings.show_hero false) (le .Pagination.Page 1) (not .SearchQuery) (not .CategorySlug)}}
+{{$topMobile := false}}{{$topDesktop := false}}{{$mainMobile := false}}{{$mainDesktop := false}}{{$asideMobile := false}}{{$asideDesktop := false}}
+{{range .Home.Top}}{{if or (ne .Key "hero") $heroVisible}}{{if ne .Visibility "desktop"}}{{$topMobile = true}}{{end}}{{if ne .Visibility "mobile"}}{{$topDesktop = true}}{{end}}{{end}}{{end}}
+{{range .Home.Main}}{{if or (ne .Key "hero") $heroVisible}}{{if ne .Visibility "desktop"}}{{$mainMobile = true}}{{end}}{{if ne .Visibility "mobile"}}{{$mainDesktop = true}}{{end}}{{end}}{{end}}
+{{range .Home.Aside}}{{if or (ne .Key "hero") $heroVisible}}{{if ne .Visibility "desktop"}}{{$asideMobile = true}}{{end}}{{if ne .Visibility "mobile"}}{{$asideDesktop = true}}{{end}}{{end}}{{end}}
+<div class="home-regions wrap">
+  <h1 class="sr-only">{{.Site.Title}}</h1>
+  {{if or $topMobile $topDesktop}}<div class="home-top{{if not $topMobile}} home-region-desktop-only{{end}}{{if not $topDesktop}} home-region-mobile-only{{end}}" data-home-region="top">{{range .Home.Top}}{{template "home-block" (dict "Page" $ "Block" .)}}{{end}}</div>{{end}}
+  {{if or $mainMobile $mainDesktop $asideMobile $asideDesktop}}<div class="home-layout{{if and $mainDesktop .Home.HasDesktopMain}} home-has-main{{end}}{{if and $asideDesktop .Home.HasDesktopSidebar}} home-has-aside{{end}}{{if not (or $mainMobile $asideMobile)}} home-region-desktop-only{{end}}{{if not (or $mainDesktop $asideDesktop)}} home-region-mobile-only{{end}}">
+    {{if or $mainMobile $mainDesktop}}<div class="home-main{{if not $mainMobile}} home-region-desktop-only{{end}}{{if not $mainDesktop}} home-region-mobile-only{{end}}" data-home-region="main">{{range .Home.Main}}{{template "home-block" (dict "Page" $ "Block" .)}}{{end}}</div>{{end}}
+    {{if or $asideMobile $asideDesktop}}<aside class="home-aside{{if not $asideMobile}} home-region-desktop-only{{end}}{{if not $asideDesktop}} home-region-mobile-only{{end}}" data-home-region="aside" aria-label="首页小工具">{{range .Home.Aside}}{{template "home-block" (dict "Page" $ "Block" .)}}{{end}}</aside>{{end}}
+  </div>{{end}}
+</div>
+{{$first := and (le .Pagination.Page 1) (not .SearchQuery) (not .CategorySlug)}}
+{{if $first}}
+{{if and (ne .Settings.show_about false) (or .Settings.intro_description .Site.Description .Site.Tagline)}}<section class="about-section" id="about" aria-labelledby="about-title"><div class="wrap about-grid"><div class="about-emblem" aria-hidden="true"><span class="emblem-circle"></span><span class="emblem-triangle"></span><span class="emblem-square"></span></div><div class="about-copy" data-reveal><h2 id="about-title">{{.Settings.intro_title}}</h2><p>{{if .Settings.intro_description}}{{.Settings.intro_description}}{{else if .Site.Description}}{{.Site.Description}}{{else}}{{.Site.Tagline}}{{end}}</p></div></div></section>{{end}}
+{{if .Settings.show_lab}}{{template "lab" .}}{{end}}
+{{if .Settings.show_join}}<section class="join-section wrap" aria-labelledby="join-title" data-reveal><div class="join-copy"><h2 id="join-title">{{.Settings.join_title}}</h2>{{with .Settings.join_description}}<p>{{.}}</p>{{end}}</div><a class="button button-paper" href="/account/">个人中心 {{template "icon" "arrow"}}</a></section>{{end}}
+{{end}}
+{{end}}

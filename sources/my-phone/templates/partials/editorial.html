@@ -1,0 +1,38 @@
+{{define "mp-news"}}
+  {{$hasPosts := false}}
+  {{range .Posts}}
+    {{if and (eq .Type "post") .URL}}{{$hasPosts = true}}{{break}}{{end}}
+  {{end}}
+  {{if $hasPosts}}
+  <section class="news" id="news" data-news aria-labelledby="news-title">
+    <div class="wrap news-wrap">
+      <header class="news-header">
+        <h2 id="news-title">产品动态</h2>
+        <a class="text-action" href="{{or (index .Links "explore") "/explore/"}}">全部文章 {{template "mp-icon-arrow" .}}</a>
+      </header>
+      <ul class="news-list">
+        {{$shown := 0}}
+        {{range .Posts}}
+          {{if and (eq .Type "post") .URL}}
+            {{$shown = add $shown 1}}
+            <li class="news-item">
+              <a class="news-link" href="{{.URL}}" aria-labelledby="news-post-{{$shown}}">
+                {{with .CoverURL}}
+                  {{$image := index $.Images .}}
+                  <div class="news-media"><img src="{{or $image.CardSrc .}}"{{if $image.CardSrcSet}} srcset="{{$image.CardSrcSet}}" sizes="(max-width: 700px) 90vw, 400px"{{end}} alt="" width="640" height="360" loading="lazy" decoding="async"></div>
+                {{end}}
+                <div class="news-copy">
+                  {{if not .PublishedAt.IsZero}}<time class="news-date" datetime="{{.PublishedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{dateIn .PublishedAt $.Site.Timezone}}</time>{{end}}
+                  <h3 id="news-post-{{$shown}}">{{.Title}}</h3>
+                  {{with .Excerpt}}<p>{{.}}</p>{{end}}
+                </div>
+              </a>
+            </li>
+            {{if eq $shown 3}}{{break}}{{end}}
+          {{end}}
+        {{end}}
+      </ul>
+    </div>
+  </section>
+  {{end}}
+{{end}}

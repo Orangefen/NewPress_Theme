@@ -1,0 +1,896 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "product_mode": {
+      "type": "string",
+      "title": "展示方式",
+      "description": "选「自定义产品」后，下方的产品首屏、图文章节和规格字段会取代演示手机。",
+      "default": "demo",
+      "oneOf": [
+        {
+          "const": "demo",
+          "title": "内置手机（3D 拆解）"
+        },
+        {
+          "const": "custom",
+          "title": "自定义产品（图文）"
+        }
+      ],
+      "x-newpress": {
+        "group": "homepage_modules",
+        "control": "select",
+        "order": 10
+      }
+    },
+    "show_specs": {
+      "type": "boolean",
+      "title": "显示技术规格",
+      "description": "自定义产品至少填好一组规格名称和值才显示。",
+      "default": true,
+      "x-newpress": {
+        "group": "homepage_modules",
+        "control": "toggle",
+        "order": 20
+      }
+    },
+    "show_news": {
+      "type": "boolean",
+      "title": "显示产品动态",
+      "description": "自动显示最新发布的文章，最多三篇。首页无文章时不显示。",
+      "default": true,
+      "x-newpress": {
+        "group": "homepage_modules",
+        "control": "toggle",
+        "order": 30
+      }
+    },
+    "product_name": {
+      "type": "string",
+      "title": "产品名称",
+      "default": "",
+      "maxLength": 42,
+      "x-newpress": {
+        "group": "custom_product",
+        "control": "text",
+        "order": 10
+      },
+      "description": "留空时使用站点名称。"
+    },
+    "product_intro": {
+      "type": "string",
+      "title": "产品简介",
+      "default": "",
+      "maxLength": 140,
+      "x-newpress": {
+        "group": "custom_product",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "product_image": {
+      "type": "string",
+      "title": "首屏图片链接",
+      "default": "",
+      "maxLength": 512,
+      "x-newpress": {
+        "group": "custom_product",
+        "control": "image",
+        "order": 30
+      },
+      "format": "uri-reference",
+      "pattern": "^(/media/[1-9][0-9]*/[^/?#\\\\[:space:]]+)?$",
+      "description": "从媒体库复制以 /media/ 开头的链接。建议使用同一比例的 WebP 或 PNG。"
+    },
+    "product_image_alt": {
+      "type": "string",
+      "title": "图片替代文字",
+      "default": "",
+      "maxLength": 100,
+      "x-newpress": {
+        "group": "custom_product",
+        "control": "text",
+        "order": 40
+      },
+      "description": "描述图中的产品外观。留空时使用产品名。"
+    },
+    "product_action_label": {
+      "type": "string",
+      "title": "按钮文字",
+      "default": "",
+      "maxLength": 20,
+      "x-newpress": {
+        "group": "custom_product",
+        "control": "text",
+        "order": 50
+      },
+      "description": "例如「购买」或「联系销售」。按钮文字和链接都填写后才显示。"
+    },
+    "product_action_url": {
+      "type": "string",
+      "title": "按钮链接",
+      "default": "",
+      "maxLength": 512,
+      "x-newpress": {
+        "group": "custom_product",
+        "control": "text",
+        "order": 60
+      },
+      "format": "uri-reference",
+      "pattern": "^(/([^/\\\\[:space:]][^\\\\[:space:]]*)?|https://[^/\\\\[:space:]]+[^\\\\[:space:]]*)?$",
+      "description": "可填写站内路径（例如 /contact/）或完整的 HTTPS 链接。"
+    },
+    "feature_1_title": {
+      "type": "string",
+      "title": "章节标题",
+      "default": "",
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "custom_feature_1",
+        "control": "text",
+        "order": 10
+      },
+      "description": "留空即隐藏本章。"
+    },
+    "feature_1_description": {
+      "type": "string",
+      "title": "说明",
+      "default": "",
+      "maxLength": 140,
+      "x-newpress": {
+        "group": "custom_feature_1",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "feature_1_image": {
+      "type": "string",
+      "title": "章节图片链接",
+      "default": "",
+      "maxLength": 512,
+      "x-newpress": {
+        "group": "custom_feature_1",
+        "control": "image",
+        "order": 30
+      },
+      "format": "uri-reference",
+      "pattern": "^(/media/[1-9][0-9]*/[^/?#\\\\[:space:]]+)?$",
+      "description": "从媒体库复制以 /media/ 开头的链接。建议使用同一比例的 WebP 或 PNG。"
+    },
+    "feature_1_image_alt": {
+      "type": "string",
+      "title": "图片替代文字",
+      "default": "",
+      "maxLength": 100,
+      "x-newpress": {
+        "group": "custom_feature_1",
+        "control": "text",
+        "order": 40
+      },
+      "description": "留空时使用章节标题。"
+    },
+    "feature_2_title": {
+      "type": "string",
+      "title": "章节标题",
+      "default": "",
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "custom_feature_2",
+        "control": "text",
+        "order": 10
+      },
+      "description": "留空即隐藏本章。"
+    },
+    "feature_2_description": {
+      "type": "string",
+      "title": "说明",
+      "default": "",
+      "maxLength": 140,
+      "x-newpress": {
+        "group": "custom_feature_2",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "feature_2_image": {
+      "type": "string",
+      "title": "章节图片链接",
+      "default": "",
+      "maxLength": 512,
+      "x-newpress": {
+        "group": "custom_feature_2",
+        "control": "image",
+        "order": 30
+      },
+      "format": "uri-reference",
+      "pattern": "^(/media/[1-9][0-9]*/[^/?#\\\\[:space:]]+)?$",
+      "description": "从媒体库复制以 /media/ 开头的链接。建议使用同一比例的 WebP 或 PNG。"
+    },
+    "feature_2_image_alt": {
+      "type": "string",
+      "title": "图片替代文字",
+      "default": "",
+      "maxLength": 100,
+      "x-newpress": {
+        "group": "custom_feature_2",
+        "control": "text",
+        "order": 40
+      },
+      "description": "留空时使用章节标题。"
+    },
+    "feature_3_title": {
+      "type": "string",
+      "title": "章节标题",
+      "default": "",
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "custom_feature_3",
+        "control": "text",
+        "order": 10
+      },
+      "description": "留空即隐藏本章。"
+    },
+    "feature_3_description": {
+      "type": "string",
+      "title": "说明",
+      "default": "",
+      "maxLength": 140,
+      "x-newpress": {
+        "group": "custom_feature_3",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "feature_3_image": {
+      "type": "string",
+      "title": "章节图片链接",
+      "default": "",
+      "maxLength": 512,
+      "x-newpress": {
+        "group": "custom_feature_3",
+        "control": "image",
+        "order": 30
+      },
+      "format": "uri-reference",
+      "pattern": "^(/media/[1-9][0-9]*/[^/?#\\\\[:space:]]+)?$",
+      "description": "从媒体库复制以 /media/ 开头的链接。建议使用同一比例的 WebP 或 PNG。"
+    },
+    "feature_3_image_alt": {
+      "type": "string",
+      "title": "图片替代文字",
+      "default": "",
+      "maxLength": 100,
+      "x-newpress": {
+        "group": "custom_feature_3",
+        "control": "text",
+        "order": 40
+      },
+      "description": "留空时使用章节标题。"
+    },
+    "feature_4_title": {
+      "type": "string",
+      "title": "章节标题",
+      "default": "",
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "custom_feature_4",
+        "control": "text",
+        "order": 10
+      },
+      "description": "留空即隐藏本章。"
+    },
+    "feature_4_description": {
+      "type": "string",
+      "title": "说明",
+      "default": "",
+      "maxLength": 140,
+      "x-newpress": {
+        "group": "custom_feature_4",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "feature_4_image": {
+      "type": "string",
+      "title": "章节图片链接",
+      "default": "",
+      "maxLength": 512,
+      "x-newpress": {
+        "group": "custom_feature_4",
+        "control": "image",
+        "order": 30
+      },
+      "format": "uri-reference",
+      "pattern": "^(/media/[1-9][0-9]*/[^/?#\\\\[:space:]]+)?$",
+      "description": "从媒体库复制以 /media/ 开头的链接。建议使用同一比例的 WebP 或 PNG。"
+    },
+    "feature_4_image_alt": {
+      "type": "string",
+      "title": "图片替代文字",
+      "default": "",
+      "maxLength": 100,
+      "x-newpress": {
+        "group": "custom_feature_4",
+        "control": "text",
+        "order": 40
+      },
+      "description": "留空时使用章节标题。"
+    },
+    "feature_5_title": {
+      "type": "string",
+      "title": "章节标题",
+      "default": "",
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "custom_feature_5",
+        "control": "text",
+        "order": 10
+      },
+      "description": "留空即隐藏本章。"
+    },
+    "feature_5_description": {
+      "type": "string",
+      "title": "说明",
+      "default": "",
+      "maxLength": 140,
+      "x-newpress": {
+        "group": "custom_feature_5",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "feature_5_image": {
+      "type": "string",
+      "title": "章节图片链接",
+      "default": "",
+      "maxLength": 512,
+      "x-newpress": {
+        "group": "custom_feature_5",
+        "control": "image",
+        "order": 30
+      },
+      "format": "uri-reference",
+      "pattern": "^(/media/[1-9][0-9]*/[^/?#\\\\[:space:]]+)?$",
+      "description": "从媒体库复制以 /media/ 开头的链接。建议使用同一比例的 WebP 或 PNG。"
+    },
+    "feature_5_image_alt": {
+      "type": "string",
+      "title": "图片替代文字",
+      "default": "",
+      "maxLength": 100,
+      "x-newpress": {
+        "group": "custom_feature_5",
+        "control": "text",
+        "order": 40
+      },
+      "description": "留空时使用章节标题。"
+    },
+    "spec_1_label": {
+      "type": "string",
+      "title": "规格 1 · 名称",
+      "default": "",
+      "maxLength": 28,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 10
+      },
+      "description": "名称和值都填写后才显示。"
+    },
+    "spec_1_value": {
+      "type": "string",
+      "title": "规格 1 · 值",
+      "default": "",
+      "maxLength": 120,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 20
+      }
+    },
+    "spec_2_label": {
+      "type": "string",
+      "title": "规格 2 · 名称",
+      "default": "",
+      "maxLength": 28,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 30
+      }
+    },
+    "spec_2_value": {
+      "type": "string",
+      "title": "规格 2 · 值",
+      "default": "",
+      "maxLength": 120,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 40
+      }
+    },
+    "spec_3_label": {
+      "type": "string",
+      "title": "规格 3 · 名称",
+      "default": "",
+      "maxLength": 28,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 50
+      }
+    },
+    "spec_3_value": {
+      "type": "string",
+      "title": "规格 3 · 值",
+      "default": "",
+      "maxLength": 120,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 60
+      }
+    },
+    "spec_4_label": {
+      "type": "string",
+      "title": "规格 4 · 名称",
+      "default": "",
+      "maxLength": 28,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 70
+      }
+    },
+    "spec_4_value": {
+      "type": "string",
+      "title": "规格 4 · 值",
+      "default": "",
+      "maxLength": 120,
+      "x-newpress": {
+        "group": "custom_specs",
+        "control": "text",
+        "order": 80
+      }
+    },
+    "headline": {
+      "type": "string",
+      "title": "首屏副标题",
+      "default": "铝合金机身",
+      "minLength": 1,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "product_overview",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "intro": {
+      "type": "string",
+      "title": "产品简介",
+      "default": "向下滚动，查看机身内部的五个组件。",
+      "minLength": 1,
+      "maxLength": 96,
+      "x-newpress": {
+        "group": "product_overview",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "display_headline": {
+      "type": "string",
+      "title": "卖点标题",
+      "default": "OLED 自适应刷新",
+      "minLength": 1,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "display",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "display_intro": {
+      "type": "string",
+      "title": "说明",
+      "default": "滑动时提高刷新率，显示静态画面时降低刷新率。",
+      "minLength": 1,
+      "maxLength": 96,
+      "x-newpress": {
+        "group": "display",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "display_size": {
+      "type": "string",
+      "title": "屏幕尺寸",
+      "default": "6.7",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "display",
+        "control": "text",
+        "order": 30
+      },
+      "description": "单位：英寸。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "display_refresh": {
+      "type": "string",
+      "title": "最高刷新率",
+      "default": "120",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "display",
+        "control": "text",
+        "order": 40
+      },
+      "description": "单位：Hz。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "display_brightness": {
+      "type": "string",
+      "title": "峰值亮度",
+      "default": "1,800",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "display",
+        "control": "text",
+        "order": 50
+      },
+      "description": "单位：nit。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "frame_headline": {
+      "type": "string",
+      "title": "卖点标题",
+      "default": "一体成型，圆弧倒角",
+      "minLength": 1,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "frame",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "frame_intro": {
+      "type": "string",
+      "title": "说明",
+      "default": "铝合金中框内设支撑板，用于固定主板和电池等组件。",
+      "minLength": 1,
+      "maxLength": 96,
+      "x-newpress": {
+        "group": "frame",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "frame_thickness": {
+      "type": "string",
+      "title": "机身厚度",
+      "default": "7.8",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "frame",
+        "control": "text",
+        "order": 30
+      },
+      "description": "单位：mm。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "frame_weight": {
+      "type": "string",
+      "title": "整机重量",
+      "default": "189",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "frame",
+        "control": "text",
+        "order": 40
+      },
+      "description": "单位：g。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "frame_rating": {
+      "type": "string",
+      "title": "防尘抗水等级",
+      "default": "IP68",
+      "minLength": 1,
+      "maxLength": 12,
+      "x-newpress": {
+        "group": "frame",
+        "control": "text",
+        "order": 50
+      }
+    },
+    "board_headline": {
+      "type": "string",
+      "title": "卖点标题",
+      "default": "高密度主板",
+      "minLength": 1,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "board",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "board_intro": {
+      "type": "string",
+      "title": "说明",
+      "default": "处理器、内存和无线通信模块集中在同一块主板上。金属罩用于隔离电磁干扰。",
+      "minLength": 1,
+      "maxLength": 96,
+      "x-newpress": {
+        "group": "board",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "board_process": {
+      "type": "string",
+      "title": "芯片制程",
+      "default": "4",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "board",
+        "control": "text",
+        "order": 30
+      },
+      "description": "单位：nm。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "board_memory": {
+      "type": "string",
+      "title": "运行内存",
+      "default": "12",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "board",
+        "control": "text",
+        "order": 40
+      },
+      "description": "单位：GB。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "board_storage": {
+      "type": "string",
+      "title": "机身存储",
+      "default": "256",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "board",
+        "control": "text",
+        "order": 50
+      },
+      "description": "单位：GB。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "battery_headline": {
+      "type": "string",
+      "title": "卖点标题",
+      "default": "扁平锂离子电芯",
+      "minLength": 1,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "battery",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "battery_intro": {
+      "type": "string",
+      "title": "说明",
+      "default": "电芯位于机身中央。整机支持有线快充和无线充电。",
+      "minLength": 1,
+      "maxLength": 96,
+      "x-newpress": {
+        "group": "battery",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "battery_capacity": {
+      "type": "string",
+      "title": "电池典型容量",
+      "default": "5,000",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "battery",
+        "control": "text",
+        "order": 30
+      },
+      "description": "单位：mAh。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "battery_wired": {
+      "type": "string",
+      "title": "有线快充",
+      "default": "45",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "battery",
+        "control": "text",
+        "order": 40
+      },
+      "description": "单位：W。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "battery_wireless": {
+      "type": "string",
+      "title": "无线充电",
+      "default": "15",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "battery",
+        "control": "text",
+        "order": 50
+      },
+      "description": "单位：W。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "camera_headline": {
+      "type": "string",
+      "title": "卖点标题",
+      "default": "广角与超广角双摄",
+      "minLength": 1,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "camera",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "camera_intro": {
+      "type": "string",
+      "title": "说明",
+      "default": "主摄支持光学防抖，可减轻手持拍摄时的抖动。",
+      "minLength": 1,
+      "maxLength": 96,
+      "x-newpress": {
+        "group": "camera",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "camera_main": {
+      "type": "string",
+      "title": "广角主摄",
+      "default": "50",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "camera",
+        "control": "text",
+        "order": 30
+      },
+      "description": "单位：MP。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "camera_wide": {
+      "type": "string",
+      "title": "超广角镜头",
+      "default": "48",
+      "minLength": 1,
+      "maxLength": 8,
+      "x-newpress": {
+        "group": "camera",
+        "control": "text",
+        "order": 40
+      },
+      "description": "单位：MP。只填写数值。",
+      "pattern": "^[0-9]+(,[0-9]{3})*(\\.[0-9]+)?$"
+    },
+    "camera_stabilization": {
+      "type": "string",
+      "title": "主摄防抖",
+      "default": "OIS",
+      "minLength": 1,
+      "maxLength": 12,
+      "x-newpress": {
+        "group": "camera",
+        "control": "text",
+        "order": 50
+      }
+    }
+  },
+  "x-newpress": {
+    "groups": [
+      {
+        "id": "homepage_modules",
+        "title": "首页模块",
+        "icon": "layers",
+        "order": 1
+      },
+      {
+        "id": "custom_product",
+        "title": "自定义产品 · 首屏",
+        "icon": "layers",
+        "order": 10
+      },
+      {
+        "id": "custom_feature_1",
+        "title": "自定义产品 · 章节 1",
+        "icon": "layers",
+        "order": 20
+      },
+      {
+        "id": "custom_feature_2",
+        "title": "自定义产品 · 章节 2",
+        "icon": "layers",
+        "order": 30
+      },
+      {
+        "id": "custom_feature_3",
+        "title": "自定义产品 · 章节 3",
+        "icon": "layers",
+        "order": 40
+      },
+      {
+        "id": "custom_feature_4",
+        "title": "自定义产品 · 章节 4",
+        "icon": "layers",
+        "order": 50
+      },
+      {
+        "id": "custom_feature_5",
+        "title": "自定义产品 · 章节 5",
+        "icon": "layers",
+        "order": 60
+      },
+      {
+        "id": "custom_specs",
+        "title": "自定义产品 · 规格",
+        "icon": "layers",
+        "order": 70
+      },
+      {
+        "id": "product_overview",
+        "title": "演示手机 · 产品首屏",
+        "icon": "layers",
+        "order": 100
+      },
+      {
+        "id": "display",
+        "title": "演示手机 · 显示屏",
+        "icon": "layers",
+        "order": 110
+      },
+      {
+        "id": "frame",
+        "title": "演示手机 · 中框",
+        "icon": "layers",
+        "order": 120
+      },
+      {
+        "id": "board",
+        "title": "演示手机 · 主板",
+        "icon": "layers",
+        "order": 130
+      },
+      {
+        "id": "battery",
+        "title": "演示手机 · 电池",
+        "icon": "layers",
+        "order": 140
+      },
+      {
+        "id": "camera",
+        "title": "演示手机 · 相机模组",
+        "icon": "layers",
+        "order": 150
+      }
+    ]
+  }
+}

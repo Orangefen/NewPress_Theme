@@ -1,0 +1,77 @@
+{{define "account-interaction-hub"}}
+<dialog class="ui-drawer interaction-drawer" id="notification-drawer" hidden data-drawer aria-labelledby="notification-drawer-title">
+  <div class="drawer-backdrop" data-drawer-close></div>
+  <section>
+    <header>
+      <div><h2 id="notification-drawer-title">通知中心 <small data-notification-summary></small></h2></div>
+      <button type="button" aria-label="关闭通知中心" data-drawer-close>{{template "account-icon" "x"}}</button>
+    </header>
+    <nav class="filter-tabs interaction-tabs" aria-label="通知类型" data-notification-tabs>
+      <button class="is-active" type="button" data-notification-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-notification-filter="interaction" aria-pressed="false">私信</button>
+      <button type="button" data-notification-filter="activity" aria-pressed="false">动态</button>
+      <button type="button" data-notification-filter="unread" aria-pressed="false">未读</button>
+    </nav>
+    <div class="interaction-connection" data-social-connection role="status" hidden></div>
+    <a class="notification-settings-link" href="/account/?view=notifications">管理提醒与邮件订阅 {{template "account-icon" "arrow-up-right"}}</a>
+    <div class="drawer-notices interaction-notices" data-notification-list></div>
+    <button class="interaction-load-more" type="button" data-notification-more hidden>加载更早通知</button>
+    <footer class="interaction-drawer-footer"><button type="button" class="text-button" data-notification-read-all disabled>全部标为已读</button><button type="button" class="text-button is-danger" data-notification-clear disabled>清空通知</button></footer>
+  </section>
+</dialog>
+
+<dialog class="ui-drawer interaction-drawer message-drawer" id="message-drawer" hidden data-drawer aria-labelledby="message-drawer-title">
+  <div class="drawer-backdrop" data-drawer-close></div>
+  <section>
+    <header>
+      <div><h2 id="message-drawer-title">私信 <small data-message-summary></small></h2></div>
+      <button type="button" aria-label="关闭私信" data-drawer-close>{{template "account-icon" "x"}}</button>
+    </header>
+    <div class="interaction-connection" data-social-connection role="status" hidden></div>
+    <div class="message-layout">
+      <aside class="conversation-sidebar"><div class="conversation-toolbar"><b>最近会话</b><button type="button" class="icon-button" data-new-conversation aria-label="新建私信" title="新建私信">{{template "account-icon" "pen-line"}}</button></div><div class="contact-search" hidden data-contact-search><div><input type="search" maxlength="80" placeholder="搜索用户名或昵称" aria-label="搜索联系人" data-contact-query><button type="button" data-contact-close aria-label="关闭联系人搜索">{{template "account-icon" "x"}}</button></div><div data-contact-results aria-live="polite"></div><button type="button" class="interaction-load-more" data-contact-more hidden>更多联系人</button></div><div class="conversation-list" data-conversation-list role="group" aria-label="会话列表"></div><button type="button" class="interaction-load-more" data-conversation-more hidden>更早的会话</button></aside>
+      <div class="message-thread" data-message-thread>
+        <div class="message-empty"><span>{{template "account-icon" "message-square"}}</span><b>选择一个会话</b><p>从左侧选择会话，或新建私信。</p></div>
+      </div>
+    </div>
+  </section>
+</dialog>
+
+
+<dialog class="ui-modal interaction-login" id="account-login-modal" hidden data-modal aria-labelledby="account-login-title">
+  <div class="modal-backdrop" data-modal-close></div>
+  <section><button class="modal-close" type="button" data-modal-close aria-label="关闭登录">{{template "account-icon" "x"}}</button><span class="modal-icon">{{template "account-icon" "user-round"}}</span><h2 id="account-login-title">登录 {{.Site.Title}}</h2><p class="login-description">登录后管理收藏、关注和私信。</p><form data-social-login><label>用户名 / 邮箱 / 手机号<input name="username" autocomplete="username" required maxlength="320" autofocus placeholder="输入用户名、邮箱或手机号"></label><label>密码<span class="password-input"><input name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="输入密码"><button type="button" data-password-toggle aria-label="显示密码" title="显示密码">{{template "account-icon" "eye"}}</button></span></label><p class="interaction-error" data-login-error role="alert" hidden></p><button type="submit" class="ui-button ui-button-primary">登录</button><small class="login-actions"><a class="login-register" href="/account/access/" data-account-register>注册账号</a><span class="login-secondary">{{if .CodeLoginEnabled}}<a href="/account/access/?flow=login" data-account-register="login">验证码登录</a>{{end}}<a href="/account/access/?flow=recover" data-account-register="recover">忘记密码</a></span></small></form>{{template "oauth-providers" .}}</section>
+</dialog>
+
+<dialog class="ui-modal interaction-register" id="account-register-modal" hidden data-modal aria-labelledby="account-register-title" data-registration-script="/core-assets/js/chunnel-registration.js" data-registration-style="{{asset "css/baumeet.css"}}">
+  <div class="modal-backdrop" data-modal-close></div>
+  <section class="access-card"><button class="modal-close" type="button" data-modal-close aria-label="关闭注册">{{template "account-icon" "x"}}</button><div data-registration-loading><h2 id="account-register-title" tabindex="-1">创建账号</h2><p role="status" data-registration-loading-status>正在准备注册表单…</p><p><button type="button" class="ui-button ui-button-outline" data-registration-reload hidden>重新加载</button> <a href="/account/access/">打开注册页面</a></p></div></section>
+</dialog>
+
+<dialog class="ui-modal interaction-info" id="interaction-info" hidden data-modal aria-labelledby="interaction-info-title">
+  <div class="modal-backdrop" data-modal-close></div><section><button class="modal-close" type="button" data-modal-close aria-label="关闭提示">{{template "account-icon" "x"}}</button><span class="modal-icon">{{template "account-icon" "info"}}</span><h2 id="interaction-info-title"></h2><p data-info-description></p><div><button class="ui-button ui-button-primary" type="button" data-modal-close autofocus>知道了</button></div></section>
+</dialog>
+
+<dialog class="ui-drawer interaction-drawer" id="saved-drawer" hidden data-drawer aria-labelledby="saved-drawer-title">
+  <div class="drawer-backdrop" data-drawer-close></div><section><header><div><h2 id="saved-drawer-title">本机收藏</h2></div><button type="button" data-drawer-close aria-label="关闭收藏">{{template "account-icon" "x"}}</button></header><p class="saved-note">保存在当前浏览器。</p>
+    <div class="saved-controls">
+      <label class="saved-search fluent-input-group">{{template "account-icon" "search"}}<input type="search" placeholder="查找收藏的内容" aria-label="查找收藏" maxlength="240" data-saved-query></label>
+      <div class="saved-filters" role="group" aria-label="收藏类型"><button type="button" data-saved-filter="all" aria-pressed="true">全部</button><button type="button" data-saved-filter="post" aria-pressed="false">文章</button></div>
+      <span class="saved-count" data-saved-count role="status" aria-live="polite"></span>
+    </div>
+    <div data-saved-list></div>
+    <div class="saved-undo" data-saved-undo hidden><span data-saved-undo-label role="status"></span><button type="button" data-saved-restore>撤销</button></div>
+  </section>
+</dialog>
+
+<div class="sr-only" role="status" aria-live="polite" data-interaction-status></div>
+
+<dialog class="ui-modal" id="interaction-confirm" hidden data-modal aria-labelledby="interaction-confirm-title">
+  <div class="modal-backdrop" data-modal-close></div><section><h2 id="interaction-confirm-title">清空通知？</h2><p>清空后无法恢复，私信记录会保留。</p><div><button class="ui-button ui-button-outline" type="button" data-modal-close autofocus>取消</button><button class="ui-button ui-button-danger" type="button" data-confirm-notification-clear>清空通知</button></div></section>
+</dialog>
+
+<div class="emoji-popover" data-emoji-popover hidden role="dialog" aria-label="NewPress 表情">
+  <div class="emoji-popover-head"><b>表情</b><span class="emoji-ai-label">AI 生成</span><button type="button" data-emoji-close aria-label="关闭表情面板">{{template "account-icon" "x"}}</button></div>
+  <div class="emoji-grid" data-emoji-grid></div>
+</div>
+{{end}}

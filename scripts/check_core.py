@@ -9,7 +9,7 @@ import tempfile
 parser = argparse.ArgumentParser()
 parser.add_argument('--core', required=True, type=Path)
 parser.add_argument('--ui', action='store_true', help='start the selected theme in an isolated browser fixture')
-parser.add_argument('--theme', choices=['nexora', 'docshub'], default='nexora')
+parser.add_argument('--theme', choices=['nexora', 'docshub', 'baumeet'], default='nexora')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 core = args.core.resolve()
@@ -17,7 +17,7 @@ if not (core / 'go.mod').is_file():
     parser.error('--core must point to a NewPress checkout')
 environment = os.environ.copy()
 slug = args.theme
-label = {'nexora': 'Nexora', 'docshub': 'DocsHub'}[slug]
+label = {'nexora': 'Nexora', 'docshub': 'DocsHub', 'baumeet': 'BauMeet'}[slug]
 environment['NEWPRESS_' + slug.upper() + '_SOURCE'] = str(root / 'sources' / slug)
 if args.ui:
     environment['NEWPRESS_' + slug.upper() + '_UI'] = '1'

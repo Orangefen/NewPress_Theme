@@ -1,0 +1,7 @@
+{{define "content"}}
+<section class="community-page wrap section" id="questions">
+{{if ne .Settings.show_breadcrumbs false}}<nav class="breadcrumbs" aria-label="当前位置"><a href="/">首页</a>{{template "icon" "chevron"}}<span aria-current="page">社区</span></nav>{{end}}
+<header class="module-intro"><h1>文章与讨论<span class="red-period">.</span></h1></header>
+<div class="module-section-heading"><h2>最新文章</h2><span>共 {{.Pagination.Total}} 篇</span></div>
+<div class="post-grid">{{range $i, $post := .Posts}}{{template "post-card" (dict "Post" $post "Index" $i "Page" $)}}{{else}}<div class="empty-state"><h2>暂无文章</h2><p>文章发布后会显示在这里。</p></div>{{end}}</div>{{template "pagination" .}}
+</section>{{end}}

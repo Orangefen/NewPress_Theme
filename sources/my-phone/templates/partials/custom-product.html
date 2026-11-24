@@ -1,0 +1,100 @@
+{{define "mp-custom-product"}}
+  {{$settings := .Settings}}
+  {{$name := or $settings.product_name .Site.Title "产品总览"}}
+  {{$slots := dict "1" true "2" true "3" true "4" true "5" true}}
+  {{$stepCount := 0}}
+  {{$scripted := $settings.product_image}}
+  {{range $slot, $_ := $slots}}
+    {{$prefix := printf "feature_%s_" $slot}}
+    {{if index $settings (print $prefix "title")}}
+      {{$stepCount = add $stepCount 1}}
+      {{if not (index $settings (print $prefix "image"))}}{{$scripted = false}}{{end}}
+    {{end}}
+  {{end}}
+  {{$scripted = and $scripted (gt $stepCount 0)}}
+  {{$specCount := 0}}
+  {{$specSlots := dict "1" true "2" true "3" true "4" true}}
+  {{range $slot, $_ := $specSlots}}
+    {{$prefix := printf "spec_%s_" $slot}}
+    {{if and (index $settings (print $prefix "label")) (index $settings (print $prefix "value"))}}{{$specCount = add $specCount 1}}{{end}}
+  {{end}}
+  {{$showSpecs := and (ne $settings.show_specs false) (gt $specCount 0)}}
+  <section class="story story-custom" aria-label="{{$name}}"{{if $scripted}} data-story data-poster-only data-steps="{{$stepCount}}" data-chapter-count="{{add $stepCount 1}}"{{end}}>
+    {{if $scripted}}<div class="story-stops" data-stops aria-hidden="true"></div>{{end}}
+    <div class="experience wrap" data-experience>
+      <div class="story-copy">
+        <div class="chapters">
+          <article class="chapter chapter-hero{{if not $settings.product_image}} chapter-text-only{{end}}" id="overview" data-chapter data-label="产品总览"{{with $settings.product_image}} data-poster="{{.}}" data-poster-alt="{{or $settings.product_image_alt $name}}"{{end}}>
+            <div class="chapter-content">
+              <h1>{{$name}}</h1>
+              {{with $settings.product_intro}}<p class="chapter-description">{{.}}</p>{{end}}
+              {{if or (and $settings.product_action_label $settings.product_action_url) $stepCount $showSpecs}}
+              <div class="chapter-actions">
+                {{if and $settings.product_action_label $settings.product_action_url}}<a class="button-primary" href="{{$settings.product_action_url}}">{{$settings.product_action_label}} {{template "mp-icon-diagonal" .}}</a>{{end}}
+                {{if $stepCount}}<a class="text-action" href="#features">产品特点 {{template "mp-icon-down" .}}</a>{{end}}
+                {{if $showSpecs}}<a class="text-action" href="#specs">查看规格 {{template "mp-icon-arrow" .}}</a>{{end}}
+              </div>
+              {{end}}
+            </div>
+            {{with $settings.product_image}}<figure class="chapter-still"><img src="{{.}}" alt="{{or $settings.product_image_alt $name}}" fetchpriority="high" decoding="async"></figure>{{end}}
+          </article>
+          {{$step := 0}}
+          {{range $slot, $_ := $slots}}
+            {{$prefix := printf "feature_%s_" $slot}}
+            {{with index $settings (print $prefix "title")}}
+              {{$step = add $step 1}}
+              {{$id := printf "feature-%d" $step}}{{if eq $step 1}}{{$id = "features"}}{{end}}
+              {{$image := index $settings (print $prefix "image")}}
+              {{$alt := or (index $settings (print $prefix "image_alt")) .}}
+              <article class="chapter{{if not $image}} chapter-text-only{{end}}" id="{{$id}}" data-chapter data-label="{{.}}"{{if $image}} data-poster="{{$image}}" data-poster-alt="{{$alt}}"{{end}}>
+                <div class="chapter-content">
+                  <h2>{{.}}</h2>
+                  {{with index $settings (print $prefix "description")}}<p class="chapter-description">{{.}}</p>{{end}}
+                </div>
+                {{if $image}}<figure class="chapter-still"><img src="{{$image}}" alt="{{$alt}}" loading="lazy" decoding="async"></figure>{{end}}
+              </article>
+            {{end}}
+          {{end}}
+        </div>
+        {{if $scripted}}
+        <nav class="chapter-rail" aria-label="产品章节" data-rail>
+          <div class="rail-caption"><span class="rail-index"><b data-index>01</b><span></span>{{printf "%02d" (add $stepCount 1)}}</span><span class="rail-hint">{{template "mp-icon-down" .}}<span data-scroll-cue>滚动查看详情</span></span></div>
+          <ol>
+            <li><a href="#overview" aria-label="产品总览" title="产品总览" aria-current="step"></a></li>
+            {{$step := 0}}
+            {{range $slot, $_ := $slots}}
+              {{with index $settings (printf "feature_%s_title" $slot)}}
+                {{$step = add $step 1}}
+                <li><a href="#{{if eq $step 1}}features{{else}}feature-{{$step}}{{end}}" aria-label="{{.}}" title="{{.}}"></a></li>
+              {{end}}
+            {{end}}
+          </ol>
+        </nav>
+        {{end}}
+      </div>
+      {{if $scripted}}
+      <figure class="product-stage" data-stage>
+        <div class="model-window" data-model-window>
+          <img class="model-poster" data-model-poster src="{{$settings.product_image}}" alt="{{or $settings.product_image_alt $name}}" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="stage-foot"><span class="view-state" data-view-label>产品总览</span></figcaption>
+      </figure>
+      {{end}}
+    </div>
+  </section>
+  {{if $showSpecs}}
+  <section class="specs specs-custom" id="specs" aria-labelledby="specs-title" data-specs>
+    <div class="wrap specs-wrap">
+      <div class="specs-intro"><h2 id="specs-title">技术规格</h2></div>
+      <dl class="spec-table">
+        {{range $slot, $_ := $specSlots}}
+          {{$prefix := printf "spec_%s_" $slot}}
+          {{$label := index $settings (print $prefix "label")}}
+          {{$value := index $settings (print $prefix "value")}}
+          {{if and $label $value}}<div><dt>{{$label}}</dt><dd>{{$value}}</dd></div>{{end}}
+        {{end}}
+      </dl>
+    </div>
+  </section>
+  {{end}}
+{{end}}

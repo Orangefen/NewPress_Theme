@@ -1,0 +1,91 @@
+{{define "mp-icon-down"}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>{{end}}
+{{define "mp-icon-up"}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>{{end}}
+{{define "mp-icon-arrow"}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>{{end}}
+{{define "mp-icon-diagonal"}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>{{end}}
+{{define "mp-icon-layers"}}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.9-8.5 4.9-8.5-4.9L12 3.5ZM3.5 12l8.5 4.9 8.5-4.9m-17 3.6 8.5 4.9 8.5-4.9"/></svg>{{end}}
+{{define "mp-home-headline"}}{{or .Settings.headline "铝合金机身"}}{{end}}
+{{define "mp-home-intro"}}{{or .Settings.intro "向下滚动，查看机身内部的五个组件。"}}{{end}}
+{{define "mp-brand"}}<span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m16 7 9 5.1-9 5.3-9-5.3L16 7Z"/><path d="m7 16 9 5.2 9-5.2M7 19.9l9 5.1 9-5.1"/></svg></span><span class="brand-name">{{or .Site.Title "My Phone"}}{{if or (not .Site.Title) (eq .Site.Title "My Phone")}}<span class="brand-period" aria-hidden="true">.</span>{{end}}</span>{{end}}
+{{define "mp-meta-description"}}{{if .Description}}{{.Description}}{{else if eq .Kind "home"}}{{if eq (index .Settings "product_mode") "custom"}}{{.Settings.product_intro}}{{else}}{{template "mp-home-intro" .}}{{end}}{{end}}{{end}}
+{{define "mp-head"}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{or .PageTitle .Site.Title "My Phone"}}</title>
+<meta name="description" content="{{template "mp-meta-description" .}}">
+<meta name="theme-color" content="#f8fafc">
+{{with .Site.Generator}}<meta name="generator" content="{{.}}">{{end}}
+{{if .IsPreview}}<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">{{else if .Site.Robots}}<meta name="robots" content="{{.Site.Robots}}">{{end}}
+{{if and .Canonical (not .IsPreview)}}
+<link rel="canonical" href="{{.Canonical}}">
+<meta property="og:url" content="{{.Canonical}}">
+<meta property="og:type" content="{{or .SEO.Kind "website"}}">
+<meta property="og:title" content="{{or .PageTitle .Site.Title "My Phone"}}">
+<meta property="og:description" content="{{template "mp-meta-description" .}}">
+<meta property="og:site_name" content="{{or .Site.Title "My Phone"}}">
+<meta name="twitter:card" content="{{if .Site.SocialImageURL}}summary_large_image{{else}}summary{{end}}">
+{{with .Site.SocialImageURL}}<meta property="og:image" content="{{.}}">{{end}}
+{{with .SEO.ImageAlt}}<meta property="og:image:alt" content="{{.}}">{{end}}
+{{with .SEO.ImageWidth}}<meta property="og:image:width" content="{{.}}">{{end}}
+{{with .SEO.ImageHeight}}<meta property="og:image:height" content="{{.}}">{{end}}
+{{if eq .SEO.Kind "article"}}{{with .SEO.Published}}<meta property="article:published_time" content="{{.}}">{{end}}{{with .SEO.Modified}}<meta property="article:modified_time" content="{{.}}">{{end}}{{end}}
+{{end}}
+{{if .Site.IconURL}}<link rel="icon" href="{{.Site.IconURL}}">{{else}}<link rel="icon" href="{{asset "images/mark.svg"}}" type="image/svg+xml">{{end}}
+<link rel="stylesheet" href="{{asset "css/my-phone.css"}}">
+{{if and .ThemeCSSURL (not .IsPreview)}}<link rel="stylesheet" href="{{.ThemeCSSURL}}">{{end}}
+{{if not .IsPreview}}
+  {{if and .VerificationEnabled (eq .Kind "single")}}<script src="{{asset "js/verification.js"}}" defer></script>{{end}}
+  {{range .Integrations.Verification}}<meta name="{{.Name}}" content="{{.Content}}">{{end}}
+  {{if .Integrations.AnalyticsConfig}}<script src="{{.Integrations.ScriptURL}}" data-site-integrations="{{.Integrations.AnalyticsConfig}}" defer></script>{{end}}
+{{end}}
+{{end}}
+{{define "mp-menu-items"}}<ul class="menu-items">{{range .}}<li><a href="{{.URL}}"{{if .Active}} aria-current="page"{{end}}{{if .NewWindow}} target="_blank" rel="noopener noreferrer {{.Rel}}"{{else if .Rel}} rel="{{.Rel}}"{{end}}>{{.Label}}{{with .Badge}}{{if .Text}} <small{{if .HideOnMobile}} class="menu-badge-desktop"{{end}}>{{.Text}}</small>{{end}}{{end}}</a>{{if .Children}}{{template "mp-menu-items" .Children}}{{end}}</li>{{end}}</ul>{{end}}
+{{define "mp-header"}}
+{{$home := or (index .Links "home") "/"}}
+{{$primary := index .Navigation "primary"}}
+{{$settings := .Settings}}
+{{$onHome := eq .Kind "home"}}
+{{$custom := eq (index $settings "product_mode") "custom"}}
+{{$features := or $settings.feature_1_title $settings.feature_2_title $settings.feature_3_title $settings.feature_4_title $settings.feature_5_title}}
+{{$hasSpecRows := or (and $settings.spec_1_label $settings.spec_1_value) (and $settings.spec_2_label $settings.spec_2_value) (and $settings.spec_3_label $settings.spec_3_value) (and $settings.spec_4_label $settings.spec_4_value)}}
+{{$showSpecs := and (ne $settings.show_specs false) (or (not $custom) $hasSpecRows)}}
+{{$hasNews := false}}
+{{if ne $settings.show_news false}}
+  {{range .Posts}}{{if and (eq .Type "post") .URL}}{{$hasNews = true}}{{break}}{{end}}{{end}}
+{{end}}
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header" data-header>
+  <div class="site-header-inner wrap">
+    <a href="{{if eq .Kind "home"}}#overview{{else}}{{$home}}{{end}}" class="brand">{{template "mp-brand" .}}</a>
+    {{if or (eq .Kind "home") (not $primary.Configured)}}
+    <nav class="site-nav" aria-label="产品导航">
+      <a href="{{if ne .Kind "home"}}{{$home}}{{end}}#overview" data-nav="overview"{{if eq .Kind "home"}} aria-current="location"{{end}}>产品总览</a>
+      {{if or (not $custom) $features}}<a href="{{if not $onHome}}{{$home}}{{end}}#{{if $custom}}features{{else}}display{{end}}" data-nav="structure">{{if $custom}}产品特点{{else}}内部结构{{end}}</a>{{end}}
+      {{if $showSpecs}}<a href="{{if not $onHome}}{{$home}}{{end}}#specs" data-nav="specs">技术规格</a>{{end}}
+      {{if and $onHome $hasNews}}<a href="#news" data-nav="news">产品动态</a>{{else if and (not $onHome) (ne $settings.show_news false)}}<a href="{{or (index .Links "explore") "/explore/"}}">全部文章</a>{{end}}
+    </nav>
+    {{end}}
+    {{if and $primary.Configured $primary.Items}}
+      <details class="site-menu"><summary>菜单</summary><nav aria-label="站点导航">{{template "mp-menu-items" $primary.Items}}</nav></details>
+    {{end}}
+  </div>
+</header>
+{{end}}
+{{define "mp-footer"}}
+{{$home := or (index .Links "home") "/"}}
+<footer id="site-footer" class="site-footer">
+  <div class="wrap footer-row">
+    <a href="{{if eq .Kind "home"}}#overview{{else}}{{$home}}{{end}}" class="brand">{{template "mp-brand" .}}</a>
+    <p>{{if .Integrations.FooterCopyright}}{{.Integrations.FooterCopyright}}{{else}}© {{.Now.Year}} {{or .Site.Title "My Phone"}}{{end}}</p>
+    <a class="footer-top" href="{{if eq .Kind "home"}}#overview{{else}}{{$home}}{{end}}">{{if eq .Kind "home"}}返回总览{{else}}返回首页{{end}} {{template "mp-icon-up" .}}</a>
+  </div>
+  {{with index .Navigation "footer"}}{{if .Items}}<nav class="wrap footer-menu" aria-label="页脚导航">{{template "mp-menu-items" .Items}}</nav>{{end}}{{end}}
+  {{if or .Integrations.FooterHTML .Integrations.ICPNumber .Integrations.PoliceNumber (not .Integrations.FooterHideCredit)}}
+  <div class="wrap footer-legal">
+    {{if .Integrations.FooterHTML}}<div>{{safeHTML .Integrations.FooterHTML}}</div>{{end}}
+    {{if .Integrations.ICPNumber}}<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{{.Integrations.ICPNumber}}</a>{{end}}
+    {{if .Integrations.PoliceNumber}}<a href="{{.Integrations.PoliceURL}}" target="_blank" rel="noopener noreferrer">{{.Integrations.PoliceNumber}}</a>{{end}}
+    {{if not .Integrations.FooterHideCredit}}<span>由 NewPress 提供支持</span>{{end}}
+  </div>
+  {{end}}
+</footer>
+{{end}}

@@ -1,0 +1,54 @@
+{{define "base"}}<!doctype html>
+<html lang="{{.Site.Locale}}" data-site-timezone="{{.Site.Timezone}}" data-theme="baumeet" data-sticky-header="{{.Settings.header_sticky}}" data-contract="{{.Contract}}" data-motion="{{if eq .Settings.animate false}}off{{else}}on{{end}}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{.PageTitle}}</title><meta name="description" content="{{.Description}}"><meta name="theme-color" content="#f5f2e9">
+  {{if .IsPreview}}<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">{{else if .Site.Robots}}<meta name="robots" content="{{.Site.Robots}}">{{end}}
+  {{if and .Canonical (not .IsPreview)}}<link rel="canonical" href="{{.Canonical}}"><meta property="og:url" content="{{.Canonical}}">{{end}}
+  <meta property="og:title" content="{{.PageTitle}}"><meta property="og:description" content="{{.Description}}"><meta property="og:site_name" content="{{.Site.Title}}">
+  {{if not .IsPreview}}{{with .SEO.Kind}}<meta property="og:type" content="{{.}}">{{end}}{{with .SEO.Published}}<meta property="article:published_time" content="{{.}}">{{end}}{{with .SEO.Modified}}<meta property="article:modified_time" content="{{.}}">{{end}}{{if .Site.SocialImageURL}}<meta property="og:image" content="{{.Site.SocialImageURL}}">{{with .SEO.ImageAlt}}<meta property="og:image:alt" content="{{.}}">{{end}}{{if gt .SEO.ImageWidth 0}}<meta property="og:image:width" content="{{.SEO.ImageWidth}}">{{end}}{{if gt .SEO.ImageHeight 0}}<meta property="og:image:height" content="{{.SEO.ImageHeight}}">{{end}}{{end}}{{end}}
+  {{with .Site.IconURL}}<link rel="icon" href="{{.}}">{{end}}<link rel="preload" href="{{asset "fonts/instrument-sans.woff2"}}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{asset "css/baumeet.css"}}">{{if or (eq .Kind "account") (eq .Kind "account-access")}}<link rel="stylesheet" href="{{asset "css/account.css"}}">{{end}}{{if .ThemeCSSURL}}<link rel="stylesheet" href="{{.ThemeCSSURL}}">{{end}}{{if .NavigationCSSURL}}<link rel="stylesheet" href="{{.NavigationCSSURL}}">{{end}}
+  {{if and (not .IsPreview) (or (eq .Kind "single") (eq .Kind "author"))}}<script src="/core-assets/js/newpress-client.js" defer></script>{{end}}
+  <script src="{{asset "js/baumeet.js"}}" defer></script>
+  {{if eq .Kind "account"}}
+  <script src="/core-assets/js/chunnel-scroll.js" defer></script>
+  <script src="/core-assets/js/chunnel-time.js" defer></script>
+  {{if and .VerificationEnabled (not .IsPreview)}}<script src="/core-assets/js/chunnel-verification.js" defer></script>{{end}}
+  <script src="/core-assets/js/chunnel.js" defer></script>
+  <script src="/core-assets/js/chunnel-emoji.js" defer></script>
+  <script src="/core-assets/js/newpress-client.js" defer></script>
+  <script src="/core-assets/js/chunnel-interactions.js" defer></script>
+  <script src="/core-assets/js/chunnel-engagement.js" defer></script>
+  <script src="/core-assets/js/chunnel-account-nav.js" defer></script>
+  <script src="/core-assets/js/chunnel-notifications.js" defer></script>
+  <script src="/core-assets/js/chunnel-currency-shared.js" defer></script>
+  <script src="/core-assets/js/chunnel-wallet.js" defer></script>
+  <script src="/core-assets/js/chunnel-progression-shared.js" defer></script>
+  <script src="/core-assets/js/chunnel-progression-badges.js" defer></script>
+  <script src="/core-assets/js/chunnel-progression.js" defer></script>
+  <script src="/core-assets/js/chunnel-account.js" defer></script>
+  <script src="/core-assets/js/chunnel-account-import.js" defer></script>
+  {{end}}
+  {{if eq .Kind "account-access"}}
+  <script src="/core-assets/js/chunnel-scroll.js" defer></script>
+  <script src="/core-assets/js/chunnel-time.js" defer></script>
+  {{if and .VerificationEnabled (not .IsPreview)}}<script src="/core-assets/js/chunnel-verification.js" defer></script>{{end}}
+  <script src="/core-assets/js/chunnel.js" defer></script>
+  <script src="/core-assets/js/chunnel-emoji.js" defer></script>
+  <script src="/core-assets/js/newpress-client.js" defer></script>
+  <script src="/core-assets/js/chunnel-interactions.js" defer></script>
+  <script src="/core-assets/js/chunnel-registration.js" defer></script>
+  {{end}}
+  {{if and .VerificationEnabled (not .IsPreview) (or (eq .Kind "single") (eq .Kind "feedback"))}}<script src="{{asset "js/verification.js"}}" defer></script>{{end}}
+  {{range .Integrations.Verification}}<meta name="{{.Name}}" content="{{.Content}}">{{end}}
+  {{if .Integrations.AnalyticsConfig}}<script src="{{.Integrations.ScriptURL}}" data-site-integrations="{{.Integrations.AnalyticsConfig}}" defer></script>{{end}}
+</head>
+<body id="top" class="baumeet kind-{{.Kind}}{{if eq .Kind "account-access"}} kind-account{{end}} {{.ThemeClass}}{{if and (or (eq .Kind "account") (eq .Kind "account-access")) (eq .Settings.animate false)}} theme-force-reduced-motion{{end}}">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  {{template "header" .}}
+  <main id="main" tabindex="-1">{{template "content" .}}</main>
+  {{template "footer" .}}
+  {{template "search" .}}
+  {{if eq .Kind "account-access"}}{{template "account-interaction-hub" .}}{{end}}
+</body></html>{{end}}

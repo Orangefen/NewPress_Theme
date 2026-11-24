@@ -3,13 +3,16 @@
   "license": "Apache-2.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build_theme.mjs --source sources/nexora && node scripts/build_theme.mjs --source sources/docshub",
-    "check": "node scripts/build_theme.mjs --source sources/nexora --check && node scripts/build_theme.mjs --source sources/docshub --check",
+    "build": "node scripts/build_theme.mjs --source sources/nexora && node scripts/build_theme.mjs --source sources/docshub && node scripts/build_theme.mjs --source sources/my-phone && node scripts/build_theme.mjs --source sources/baumeet",
+    "check": "node scripts/build_theme.mjs --source sources/nexora --check && node scripts/build_theme.mjs --source sources/docshub --check && node scripts/build_theme.mjs --source sources/my-phone --check && node scripts/build_theme.mjs --source sources/baumeet --check",
     "test": "node --test tests/frontend/*.test.cjs",
     "package": "python scripts/build_extension.py --kind theme --source sources/nexora --output packages/themes/nexora-1.1.1.zip",
-    "package:docshub": "python scripts/build_extension.py --kind theme --source sources/docshub --output packages/themes/docshub-2.0.2.zip"
+    "package:docshub": "python scripts/build_extension.py --kind theme --source sources/docshub --output packages/themes/docshub-2.0.2.zip",
+    "package:my-phone": "python scripts/build_extension.py --kind theme --source sources/my-phone --output packages/themes/my-phone-1.2.2.zip",
+    "package:baumeet": "python scripts/build_extension.py --kind theme --source sources/baumeet --output packages/themes/baumeet-1.3.2.zip"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "three": "0.182.0"
   }
 }

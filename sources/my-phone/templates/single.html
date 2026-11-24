@@ -1,0 +1,18 @@
+{{define "content"}}
+  <article class="reading">
+    {{if and .IsPreview .Preview.EditorURL}}
+      <p class="draft-notice" role="status">草稿预览{{with .Preview.ExpiresLabel}} · {{.}} 失效{{end}} · <a href="{{.Preview.EditorURL}}" rel="noreferrer">返回编辑器</a></p>
+    {{end}}
+    <h1>{{.Post.Title}}</h1>
+    {{if and (ne .Kind "page") (or .Post.AuthorName (not .Post.PublishedAt.IsZero))}}
+      <p class="article-meta">{{if .Post.AuthorName}}{{if .Post.AuthorURL}}<a href="{{.Post.AuthorURL}}">{{.Post.AuthorName}}</a>{{else}}{{.Post.AuthorName}}{{end}}{{end}}{{if not .Post.PublishedAt.IsZero}}{{if .Post.AuthorName}} · {{end}}<time datetime="{{date .Post.PublishedAt}}">{{date .Post.PublishedAt}}</time>{{end}}</p>
+    {{end}}
+    {{with .Post.CoverURL}}
+      {{$image := index $.Images .}}
+      <img class="article-cover" src="{{or $image.Src .}}"{{if $image.SrcSet}} srcset="{{$image.SrcSet}}" sizes="(max-width: 680px) 90vw, 680px"{{end}}{{if and $image.Width $image.Height}} width="{{$image.Width}}" height="{{$image.Height}}"{{end}} alt="" decoding="async">
+    {{end}}
+    <div id="article-body" class="prose">{{safeHTML .Post.ContentHTML}}</div>
+    {{range .PluginFragments}}<aside class="article-note">{{if .Title}}<h2>{{.Title}}</h2>{{end}}<p>{{.Text}}</p></aside>{{end}}
+  </article>
+  {{if and (not .IsPreview) (eq .Kind "single") (index .Modules "comments")}}{{template "mp-comments" .}}{{end}}
+{{end}}

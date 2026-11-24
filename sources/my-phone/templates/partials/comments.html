@@ -1,0 +1,25 @@
+{{define "mp-comments"}}
+<section id="comments" class="reading comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">评论（{{.Comments.Total}}）</h2>
+  {{range .Comments.Items}}{{template "mp-comment" .}}{{end}}
+  {{if gt .Comments.Pages 1}}<nav class="comment-pages" aria-label="评论分页">{{if .Comments.PreviousURL}}<a href="{{.Comments.PreviousURL}}" rel="prev">上一页</a>{{end}}<span>第 {{.Comments.Page}} / {{.Comments.Pages}} 页</span>{{if .Comments.NextURL}}<a href="{{.Comments.NextURL}}" rel="next">下一页</a>{{end}}</nav>{{end}}
+  {{if .Comments.Notice}}<p role="status">{{.Comments.Notice}}</p>{{end}}
+  {{if and .Comments.Open (not .Comments.LoginRequired)}}
+  <form id="comment-form" data-comment-form action="/posts/{{.Post.Slug}}/comments" method="post">
+    <input type="hidden" name="form_token" value="{{.Comments.FormToken}}"><input type="hidden" name="parent_id" value="{{.Comments.Form.ParentID}}"><input type="hidden" name="website" value="">
+    {{if .Comments.AccountName}}<p>以 <strong>{{.Comments.AccountName}}</strong> 的身份发表评论</p>{{else}}
+    <label>称呼<input name="author_name" maxlength="80" value="{{.Comments.Form.AuthorName}}" required autocomplete="nickname"></label>
+    <label>邮箱<input type="email" name="email" maxlength="254" value="{{.Comments.Form.AuthorEmail}}" required autocomplete="email"></label>
+    {{end}}
+    <label>内容<textarea name="content" maxlength="{{.Comments.MaxLength}}" required>{{.Comments.Form.Content}}</textarea></label>
+    {{range .Comments.FieldErrors}}<p role="alert">{{.}}</p>{{end}}
+    <p>{{.Comments.PrivacyNotice}}</p><p>{{.Comments.ModerationNotice}}</p>
+    <button class="button-primary" type="submit">提交评论</button>
+    {{if .VerificationEnabled}}<noscript><p>本站已启用安全验证，提交评论需要启用 JavaScript。</p></noscript>{{end}}
+  </form>
+  {{else}}
+    <p>{{.Comments.ClosedReason}}</p>{{if .Comments.LoginRequired}}<a href="{{or (index .Links "access") "/account/access/"}}">登录后评论</a>{{end}}
+  {{end}}
+</section>
+{{end}}
+{{define "mp-comment"}}<article class="comment" id="comment-{{.ID}}"><b>{{.AuthorName}}</b> <small>{{date .CreatedAt}}</small><div class="prose">{{safeHTML .ContentHTML}}</div>{{range .Children}}{{template "mp-comment" .}}{{end}}</article>{{end}}

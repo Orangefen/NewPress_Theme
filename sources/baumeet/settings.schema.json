@@ -1,0 +1,1573 @@
+{
+  "title": "BauMeet 主题设置",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "use_site_icon": {
+      "type": "boolean",
+      "title": "优先使用站点图标",
+      "default": true,
+      "description": "页眉品牌优先使用核心配置的站点图标；未配置图标或关闭本项时使用主题几何标记。",
+      "x-newpress": {
+        "group": "brand",
+        "control": "toggle",
+        "order": 5
+      }
+    },
+    "brand_label": {
+      "type": "string",
+      "title": "品牌显示名称",
+      "default": "",
+      "minLength": 0,
+      "maxLength": 36,
+      "x-newpress": {
+        "group": "brand",
+        "control": "text",
+        "order": 10
+      },
+      "description": "留空使用核心站点标题。填写后只更改前台品牌文字，不更改站点标题和 SEO 信息。"
+    },
+    "brand_caption": {
+      "type": "string",
+      "title": "品牌副标题",
+      "default": "",
+      "minLength": 0,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "brand",
+        "control": "text",
+        "order": 20
+      },
+      "description": "可选的品牌副标题，留空隐藏。"
+    },
+    "footer_note": {
+      "type": "string",
+      "title": "页脚介绍",
+      "default": "",
+      "minLength": 0,
+      "maxLength": 100,
+      "x-newpress": {
+        "group": "brand",
+        "control": "text",
+        "order": 30
+      },
+      "description": "可选的页脚介绍，留空隐藏。版权和备案信息由核心配置。"
+    },
+    "show_hero": {
+      "type": "boolean",
+      "title": "显示首页首屏",
+      "default": true,
+      "description": "关闭后首页从文章列表开始显示。",
+      "x-newpress": {
+        "group": "hero",
+        "control": "toggle",
+        "order": 5
+      }
+    },
+    "hero_eyebrow": {
+      "type": "string",
+      "title": "首屏引导文字",
+      "default": "",
+      "minLength": 0,
+      "maxLength": 40,
+      "x-newpress": {
+        "group": "hero",
+        "control": "text",
+        "order": 10
+      },
+      "description": "可选的首屏引导文字，留空隐藏。"
+    },
+    "hero_title": {
+      "type": "string",
+      "title": "首屏标题第一行",
+      "default": "设计，",
+      "minLength": 1,
+      "maxLength": 20,
+      "x-newpress": {
+        "group": "hero",
+        "control": "text",
+        "order": 20
+      },
+      "description": "建议不超过 8 个汉字。"
+    },
+    "hero_emphasis": {
+      "type": "string",
+      "title": "首屏标题强调行",
+      "default": "就在日常。",
+      "minLength": 1,
+      "maxLength": 20,
+      "x-newpress": {
+        "group": "hero",
+        "control": "text",
+        "order": 30
+      },
+      "description": "用于首屏标题第二行。"
+    },
+    "hero_description": {
+      "type": "string",
+      "title": "首屏简介",
+      "default": "设计观察、创作记录，还有生活里值得留意的小事。",
+      "minLength": 1,
+      "maxLength": 220,
+      "x-newpress": {
+        "group": "hero",
+        "control": "textarea",
+        "order": 40
+      }
+    },
+    "hero_action_label": {
+      "type": "string",
+      "title": "首屏按钮文字",
+      "default": "浏览文章",
+      "minLength": 1,
+      "maxLength": 24,
+      "x-newpress": {
+        "group": "hero",
+        "control": "text",
+        "order": 50
+      }
+    },
+    "hero_action_url": {
+      "type": "string",
+      "title": "首屏按钮链接",
+      "default": "/explore/",
+      "minLength": 1,
+      "maxLength": 2048,
+      "x-newpress": {
+        "group": "hero",
+        "control": "text",
+        "order": 60
+      },
+      "description": "仅接受站内绝对路径（例如 /explore/）或页内锚点（例如 #journal）。",
+      "format": "uri-reference",
+      "pattern": "^(/([^/\\s\\\\][^\\s\\\\]*)?|#[^\\s\\\\]+)$"
+    },
+    "intro_title": {
+      "type": "string",
+      "title": "本站介绍标题",
+      "default": "关于本站",
+      "minLength": 1,
+      "maxLength": 44,
+      "x-newpress": {
+        "group": "sections",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "intro_description": {
+      "type": "string",
+      "title": "本站介绍文字",
+      "default": "",
+      "minLength": 0,
+      "maxLength": 220,
+      "x-newpress": {
+        "group": "sections",
+        "control": "textarea",
+        "order": 20
+      },
+      "description": "留空使用核心站点说明；站点说明为空时使用站点标语。"
+    },
+    "show_lab": {
+      "type": "boolean",
+      "title": "显示灵感实验室",
+      "default": false,
+      "description": "显示可切换的几何构成演示组件，默认关闭。",
+      "x-newpress": {
+        "group": "sections",
+        "control": "toggle",
+        "order": 30
+      }
+    },
+    "show_join": {
+      "type": "boolean",
+      "title": "显示参与区域",
+      "default": false,
+      "description": "显示进入核心账号页面的讨论入口，默认关闭。",
+      "x-newpress": {
+        "group": "sections",
+        "control": "toggle",
+        "order": 40
+      }
+    },
+    "join_title": {
+      "type": "string",
+      "title": "参与区域标题",
+      "default": "参与讨论",
+      "minLength": 1,
+      "maxLength": 52,
+      "x-newpress": {
+        "group": "sections",
+        "control": "text",
+        "order": 50
+      }
+    },
+    "join_description": {
+      "type": "string",
+      "title": "参与区域简介",
+      "default": "登录后可以发表评论、查看回复。",
+      "minLength": 1,
+      "maxLength": 180,
+      "x-newpress": {
+        "group": "sections",
+        "control": "textarea",
+        "order": 60
+      }
+    },
+    "accent": {
+      "type": "string",
+      "title": "强调色",
+      "default": "#df3d30",
+      "maxLength": 7,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "自定义颜色时请确保正文、按钮与焦点边框保持清晰对比。",
+      "x-newpress": {
+        "group": "appearance",
+        "control": "color",
+        "order": 10,
+        "css_variable": "--red"
+      }
+    },
+    "paper": {
+      "type": "string",
+      "title": "纸张底色",
+      "default": "#f5f2e9",
+      "maxLength": 7,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "自定义颜色时请确保正文、按钮与焦点边框保持清晰对比。",
+      "x-newpress": {
+        "group": "appearance",
+        "control": "color",
+        "order": 20,
+        "css_variable": "--paper"
+      }
+    },
+    "animate": {
+      "type": "boolean",
+      "title": "启用界面动画",
+      "default": true,
+      "description": "启用适度的进入与构成切换动效。无论本项设置如何，始终尊重系统的减少动态效果偏好。",
+      "x-newpress": {
+        "group": "appearance",
+        "control": "toggle",
+        "order": 30
+      }
+    },
+    "show_about": {
+      "type": "boolean",
+      "title": "显示本站介绍",
+      "default": true,
+      "description": "显示本站介绍区域；介绍内容为空时不显示。",
+      "x-newpress": {
+        "group": "sections",
+        "control": "toggle",
+        "order": 5
+      }
+    },
+    "layout_width": {
+      "type": "integer",
+      "title": "页面最大宽度",
+      "default": 1248,
+      "minimum": 960,
+      "maximum": 1440,
+      "x-newpress": {
+        "group": "layout",
+        "control": "range",
+        "order": 10,
+        "step": 24,
+        "unit": "px",
+        "css_variable": "--shell-width",
+        "css_unit": "px"
+      }
+    },
+    "card_columns": {
+      "type": "string",
+      "title": "桌面卡片列数",
+      "default": "3",
+      "maxLength": 32,
+      "oneOf": [
+        {
+          "const": "2",
+          "title": "两列"
+        },
+        {
+          "const": "3",
+          "title": "三列"
+        },
+        {
+          "const": "4",
+          "title": "四列"
+        }
+      ],
+      "x-newpress": {
+        "group": "cards",
+        "control": "segmented",
+        "order": 10,
+        "class_prefix": "baumeet-columns-"
+      },
+      "description": "窄屏自动减少列数。"
+    },
+    "card_ratio": {
+      "type": "string",
+      "title": "卡片封面比例",
+      "default": "landscape",
+      "maxLength": 32,
+      "oneOf": [
+        {
+          "const": "landscape",
+          "title": "横向 8:5"
+        },
+        {
+          "const": "square",
+          "title": "方形 1:1"
+        },
+        {
+          "const": "wide",
+          "title": "宽幅 16:9"
+        }
+      ],
+      "x-newpress": {
+        "group": "cards",
+        "control": "segmented",
+        "order": 20,
+        "css_variable": "--card-ratio",
+        "css_map": {
+          "landscape": "8 / 5",
+          "square": "1 / 1",
+          "wide": "16 / 9"
+        }
+      }
+    },
+    "card_cover": {
+      "type": "string",
+      "title": "卡片封面",
+      "default": "all",
+      "maxLength": 32,
+      "oneOf": [
+        {
+          "const": "all",
+          "title": "全部显示"
+        },
+        {
+          "const": "real",
+          "title": "仅有图文章"
+        },
+        {
+          "const": "none",
+          "title": "不显示"
+        }
+      ],
+      "x-newpress": {
+        "group": "cards",
+        "control": "segmented",
+        "order": 30
+      },
+      "description": "全部显示时，无封面的文章使用主题几何图形。"
+    },
+    "show_card_excerpt": {
+      "type": "boolean",
+      "title": "显示卡片摘要",
+      "default": true,
+      "x-newpress": {
+        "group": "cards",
+        "control": "toggle",
+        "order": 40
+      }
+    },
+    "show_card_category": {
+      "type": "boolean",
+      "title": "显示卡片分类",
+      "default": true,
+      "x-newpress": {
+        "group": "cards",
+        "control": "toggle",
+        "order": 50
+      }
+    },
+    "show_card_date": {
+      "type": "boolean",
+      "title": "显示卡片日期",
+      "default": true,
+      "x-newpress": {
+        "group": "cards",
+        "control": "toggle",
+        "order": 60
+      }
+    },
+    "show_card_author": {
+      "type": "boolean",
+      "title": "显示卡片作者",
+      "default": true,
+      "x-newpress": {
+        "group": "cards",
+        "control": "toggle",
+        "order": 70
+      }
+    },
+    "show_article_meta": {
+      "type": "boolean",
+      "title": "显示文章元信息",
+      "default": true,
+      "x-newpress": {
+        "group": "reading",
+        "control": "toggle",
+        "order": 10
+      },
+      "description": "显示文章作者与发布日期。"
+    },
+    "show_article_excerpt": {
+      "type": "boolean",
+      "title": "显示文章摘要",
+      "default": true,
+      "x-newpress": {
+        "group": "reading",
+        "control": "toggle",
+        "order": 20
+      }
+    },
+    "show_article_cover": {
+      "type": "boolean",
+      "title": "显示文章封面",
+      "default": true,
+      "x-newpress": {
+        "group": "reading",
+        "control": "toggle",
+        "order": 30
+      }
+    },
+    "show_article_tags": {
+      "type": "boolean",
+      "title": "显示文章标签",
+      "default": true,
+      "x-newpress": {
+        "group": "reading",
+        "control": "toggle",
+        "order": 40
+      }
+    },
+    "show_article_series": {
+      "type": "boolean",
+      "title": "显示所属专题",
+      "default": true,
+      "x-newpress": {
+        "group": "reading",
+        "control": "toggle",
+        "order": 50
+      },
+      "description": "仅在专题模块启用且文章属于专题时显示。"
+    },
+    "show_toc": {
+      "type": "boolean",
+      "title": "显示文章目录",
+      "default": true,
+      "x-newpress": {
+        "group": "reading",
+        "control": "toggle",
+        "order": 60
+      },
+      "description": "有小节标题时生成目录。"
+    },
+    "show_reading_progress": {
+      "type": "boolean",
+      "title": "显示阅读进度",
+      "default": true,
+      "x-newpress": {
+        "group": "reading",
+        "control": "toggle",
+        "order": 70
+      }
+    },
+    "reading_width": {
+      "type": "integer",
+      "title": "正文最大宽度",
+      "default": 780,
+      "minimum": 600,
+      "maximum": 960,
+      "x-newpress": {
+        "group": "reading",
+        "control": "range",
+        "order": 80,
+        "step": 20,
+        "unit": "px",
+        "css_variable": "--reading-width",
+        "css_unit": "px"
+      }
+    },
+    "reading_font_size": {
+      "type": "integer",
+      "title": "正文字号",
+      "default": 15,
+      "minimum": 14,
+      "maximum": 22,
+      "x-newpress": {
+        "group": "reading",
+        "control": "range",
+        "order": 90,
+        "step": 1,
+        "unit": "px",
+        "css_variable": "--reading-font-size",
+        "css_unit": "px"
+      }
+    },
+    "show_breadcrumbs": {
+      "type": "boolean",
+      "title": "显示面包屑导航",
+      "default": true,
+      "x-newpress": {
+        "group": "navigation",
+        "control": "toggle",
+        "order": 10
+      }
+    },
+    "header_sticky": {
+      "type": "boolean",
+      "title": "固定页眉",
+      "default": false,
+      "x-newpress": {
+        "group": "navigation",
+        "control": "toggle",
+        "order": 20,
+        "class_when_true": "baumeet-header-sticky",
+        "class_when_false": "baumeet-header-static"
+      },
+      "description": "滚动时保持页眉可见。"
+    },
+    "show_header_search": {
+      "type": "boolean",
+      "title": "显示页眉搜索",
+      "default": true,
+      "x-newpress": {
+        "group": "navigation",
+        "control": "toggle",
+        "order": 30
+      }
+    },
+    "show_header_account": {
+      "type": "boolean",
+      "title": "显示页眉账号入口",
+      "default": true,
+      "x-newpress": {
+        "group": "navigation",
+        "control": "toggle",
+        "order": 40
+      }
+    },
+    "show_back_top": {
+      "type": "boolean",
+      "title": "显示返回顶部按钮",
+      "default": true,
+      "x-newpress": {
+        "group": "navigation",
+        "control": "toggle",
+        "order": 50
+      }
+    },
+    "paper_texture": {
+      "type": "boolean",
+      "title": "显示纸张纹理",
+      "default": true,
+      "x-newpress": {
+        "group": "appearance",
+        "control": "toggle",
+        "order": 25,
+        "class_when_true": "baumeet-texture",
+        "class_when_false": "baumeet-plain"
+      }
+    },
+    "home_top_order": {
+      "type": "string",
+      "title": "首屏与频道",
+      "description": "在可视化布局中跨区域拖动模块，或使用上下按钮和位置选项调整。隐藏模块请设置显示设备。",
+      "default": "hero,notice,channels,categories,carousel,search_banner",
+      "maxLength": 1024,
+      "pattern": "^(carousel|search_banner|custom_[a-z0-9]{1,32}|hero|notice|channels|categories|feed|series|spotlight|community|welcome|checkin|recent|authors|tags|stats|subscribe)?(,\\s*(carousel|search_banner|custom_[a-z0-9]{1,32}|hero|notice|channels|categories|feed|series|spotlight|community|welcome|checkin|recent|authors|tags|stats|subscribe))*$",
+      "x-newpress": {
+        "group": "home",
+        "control": "text",
+        "order": 10,
+        "hidden": true
+      }
+    },
+    "home_main_order": {
+      "type": "string",
+      "title": "内容区域",
+      "description": "在可视化布局中跨区域拖动模块，或使用上下按钮和位置选项调整。隐藏模块请设置显示设备。",
+      "default": "feed,series,spotlight,community",
+      "maxLength": 1024,
+      "pattern": "^(carousel|search_banner|custom_[a-z0-9]{1,32}|hero|notice|channels|categories|feed|series|spotlight|community|welcome|checkin|recent|authors|tags|stats|subscribe)?(,\\s*(carousel|search_banner|custom_[a-z0-9]{1,32}|hero|notice|channels|categories|feed|series|spotlight|community|welcome|checkin|recent|authors|tags|stats|subscribe))*$",
+      "x-newpress": {
+        "group": "home",
+        "control": "text",
+        "order": 20,
+        "hidden": true
+      }
+    },
+    "home_aside_order": {
+      "type": "string",
+      "title": "侧栏小工具",
+      "description": "在可视化布局中跨区域拖动模块，或使用上下按钮和位置选项调整。隐藏模块请设置显示设备。",
+      "default": "welcome,checkin,recent,authors,tags,stats,subscribe",
+      "maxLength": 1024,
+      "pattern": "^(carousel|search_banner|custom_[a-z0-9]{1,32}|hero|notice|channels|categories|feed|series|spotlight|community|welcome|checkin|recent|authors|tags|stats|subscribe)?(,\\s*(carousel|search_banner|custom_[a-z0-9]{1,32}|hero|notice|channels|categories|feed|series|spotlight|community|welcome|checkin|recent|authors|tags|stats|subscribe))*$",
+      "x-newpress": {
+        "group": "home",
+        "control": "text",
+        "order": 30,
+        "hidden": true
+      }
+    },
+    "home_hero_visibility": {
+      "type": "string",
+      "title": "封面精选显示设备",
+      "default": "both",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 50,
+        "hidden": true
+      }
+    },
+    "home_notice_visibility": {
+      "type": "string",
+      "title": "社区公告显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 51,
+        "hidden": true
+      }
+    },
+    "home_channels_visibility": {
+      "type": "string",
+      "title": "快捷频道显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 52,
+        "hidden": true
+      }
+    },
+    "home_categories_visibility": {
+      "type": "string",
+      "title": "分类导航显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 53,
+        "hidden": true
+      }
+    },
+    "home_carousel_visibility": {
+      "type": "string",
+      "title": "图片轮播显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 54,
+        "hidden": true
+      }
+    },
+    "home_search_banner_visibility": {
+      "type": "string",
+      "title": "背景搜索栏显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 55,
+        "hidden": true
+      }
+    },
+    "home_feed_visibility": {
+      "type": "string",
+      "title": "文章信息流显示设备",
+      "default": "both",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 57,
+        "hidden": true
+      }
+    },
+    "home_series_visibility": {
+      "type": "string",
+      "title": "专题与系列显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 58,
+        "hidden": true
+      }
+    },
+    "home_spotlight_visibility": {
+      "type": "string",
+      "title": "推荐阅读显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 59,
+        "hidden": true
+      }
+    },
+    "home_community_visibility": {
+      "type": "string",
+      "title": "发现圈子显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 60,
+        "hidden": true
+      }
+    },
+    "home_welcome_visibility": {
+      "type": "string",
+      "title": "欢迎名片显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 61,
+        "hidden": true
+      }
+    },
+    "home_checkin_visibility": {
+      "type": "string",
+      "title": "签到奖励显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 62,
+        "hidden": true
+      }
+    },
+    "home_recent_visibility": {
+      "type": "string",
+      "title": "最近发布显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 63,
+        "hidden": true
+      }
+    },
+    "home_authors_visibility": {
+      "type": "string",
+      "title": "遇见创作者显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 64,
+        "hidden": true
+      }
+    },
+    "home_tags_visibility": {
+      "type": "string",
+      "title": "探索标签显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 65,
+        "hidden": true
+      }
+    },
+    "home_stats_visibility": {
+      "type": "string",
+      "title": "站点一览显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 66,
+        "hidden": true
+      }
+    },
+    "home_subscribe_visibility": {
+      "type": "string",
+      "title": "订阅更新显示设备",
+      "default": "hidden",
+      "enum": [
+        "both",
+        "desktop",
+        "mobile",
+        "hidden"
+      ],
+      "x-newpress": {
+        "group": "home",
+        "control": "select",
+        "order": 67,
+        "hidden": true
+      }
+    },
+    "sidebar_enabled": {
+      "type": "boolean",
+      "title": "首页侧栏",
+      "description": "开启后可在首页编排中调整各个侧栏小工具。",
+      "default": true,
+      "x-newpress": {
+        "group": "home",
+        "control": "toggle",
+        "order": 40
+      }
+    },
+    "home_custom_blocks": {
+      "type": "string",
+      "title": "自定义 HTML 组件",
+      "default": "",
+      "format": "home-html-blocks",
+      "maxLength": 65536,
+      "x-newpress": {
+        "group": "home",
+        "order": 80,
+        "hidden": true
+      }
+    },
+    "home_feed_title": {
+      "type": "string",
+      "title": "文章流标题",
+      "default": "最新文章",
+      "minLength": 1,
+      "maxLength": 32,
+      "x-newpress": {
+        "group": "home_feed",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "home_feed_sort": {
+      "type": "string",
+      "title": "首页默认排序",
+      "default": "published",
+      "oneOf": [
+        {
+          "const": "published",
+          "title": "最新发布"
+        },
+        {
+          "const": "updated",
+          "title": "最近更新"
+        },
+        {
+          "const": "oldest",
+          "title": "最早发布"
+        }
+      ],
+      "x-newpress": {
+        "group": "home_feed",
+        "control": "segmented",
+        "order": 20
+      }
+    },
+    "feed_columns": {
+      "type": "string",
+      "title": "信息流布局",
+      "description": "桌面信息流的默认排列方式。",
+      "default": "grid",
+      "oneOf": [
+        {
+          "const": "list",
+          "title": "横向列表",
+          "description": "使用横向文章列表。"
+        },
+        {
+          "const": "grid",
+          "title": "网格卡片",
+          "description": "列数由文章卡片设置控制。"
+        }
+      ],
+      "x-newpress": {
+        "group": "home_feed",
+        "control": "segmented",
+        "order": 30
+      }
+    },
+    "home_notice_title": {
+      "type": "string",
+      "title": "公告标题",
+      "default": "公告",
+      "maxLength": 24,
+      "x-newpress": {
+        "group": "home_notice",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "home_notice_text": {
+      "type": "string",
+      "title": "公告内容",
+      "description": "留空时自动隐藏公告模块。",
+      "default": "",
+      "maxLength": 160,
+      "x-newpress": {
+        "group": "home_notice",
+        "control": "textarea",
+        "order": 20
+      }
+    },
+    "home_notice_url": {
+      "type": "string",
+      "title": "公告链接",
+      "description": "使用以 / 开头的站内地址；留空不显示。",
+      "format": "uri-reference",
+      "default": "",
+      "maxLength": 2048,
+      "x-newpress": {
+        "group": "home_notice",
+        "control": "text",
+        "order": 30
+      },
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$"
+    },
+    "home_notice_link_label": {
+      "type": "string",
+      "title": "公告链接文字",
+      "default": "查看",
+      "maxLength": 16,
+      "x-newpress": {
+        "group": "home_notice",
+        "control": "text",
+        "order": 40
+      }
+    },
+    "home_featured_ids": {
+      "type": "string",
+      "title": "推荐文章",
+      "description": "填写文章编号，以英文逗号分隔，按填写顺序推荐。留空采用最新发布；草稿、私密和已删除文章不会显示。最多填写 12 个编号，核心最多显示 6 篇。",
+      "default": "",
+      "maxLength": 240,
+      "pattern": "^$|^[1-9][0-9]{0,17}(\\s*,\\s*[1-9][0-9]{0,17}){0,11}$",
+      "x-newpress": {
+        "group": "home_feed",
+        "control": "text",
+        "order": 40,
+        "placeholder": "例如：12,8,5"
+      }
+    },
+    "home_category_count": {
+      "type": "integer",
+      "title": "分类导航数量",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 8,
+      "x-newpress": {
+        "group": "home_feed",
+        "control": "range",
+        "order": 50,
+        "step": 1,
+        "unit": "个"
+      }
+    },
+    "home_series_count": {
+      "type": "integer",
+      "title": "专题展示数量",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 8,
+      "x-newpress": {
+        "group": "home_feed",
+        "control": "range",
+        "order": 60,
+        "step": 1,
+        "unit": "个"
+      }
+    },
+    "home_module_gap": {
+      "type": "integer",
+      "title": "首页模块间距",
+      "default": 28,
+      "minimum": 12,
+      "maximum": 32,
+      "x-newpress": {
+        "group": "home",
+        "control": "range",
+        "order": 41,
+        "step": 4,
+        "unit": "px",
+        "css_variable": "--home-module-gap",
+        "css_unit": "px"
+      }
+    },
+    "home_sidebar_width": {
+      "type": "integer",
+      "title": "首页侧栏宽度",
+      "default": 292,
+      "minimum": 260,
+      "maximum": 360,
+      "x-newpress": {
+        "group": "home",
+        "control": "range",
+        "order": 42,
+        "step": 4,
+        "unit": "px",
+        "css_variable": "--home-sidebar-width",
+        "css_unit": "px"
+      }
+    },
+    "home_slide_1_title": {
+      "type": "string",
+      "title": "第 1 张 · 标题",
+      "default": "",
+      "maxLength": 80,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "home_slide_1_summary": {
+      "type": "string",
+      "title": "第 1 张 · 简介",
+      "default": "",
+      "maxLength": 160,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 11
+      }
+    },
+    "home_slide_1_image": {
+      "type": "string",
+      "title": "第 1 张 · 图片",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "image",
+        "order": 12
+      }
+    },
+    "home_slide_1_url": {
+      "type": "string",
+      "title": "第 1 张 · 链接",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 13
+      },
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。"
+    },
+    "home_slide_2_title": {
+      "type": "string",
+      "title": "第 2 张 · 标题",
+      "default": "",
+      "maxLength": 80,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 20
+      }
+    },
+    "home_slide_2_summary": {
+      "type": "string",
+      "title": "第 2 张 · 简介",
+      "default": "",
+      "maxLength": 160,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 21
+      }
+    },
+    "home_slide_2_image": {
+      "type": "string",
+      "title": "第 2 张 · 图片",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "image",
+        "order": 22
+      }
+    },
+    "home_slide_2_url": {
+      "type": "string",
+      "title": "第 2 张 · 链接",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 23
+      },
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。"
+    },
+    "home_slide_3_title": {
+      "type": "string",
+      "title": "第 3 张 · 标题",
+      "default": "",
+      "maxLength": 80,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 30
+      }
+    },
+    "home_slide_3_summary": {
+      "type": "string",
+      "title": "第 3 张 · 简介",
+      "default": "",
+      "maxLength": 160,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 31
+      }
+    },
+    "home_slide_3_image": {
+      "type": "string",
+      "title": "第 3 张 · 图片",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "image",
+        "order": 32
+      }
+    },
+    "home_slide_3_url": {
+      "type": "string",
+      "title": "第 3 张 · 链接",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 33
+      },
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。"
+    },
+    "home_slide_4_title": {
+      "type": "string",
+      "title": "第 4 张 · 标题",
+      "default": "",
+      "maxLength": 80,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 40
+      }
+    },
+    "home_slide_4_summary": {
+      "type": "string",
+      "title": "第 4 张 · 简介",
+      "default": "",
+      "maxLength": 160,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 41
+      }
+    },
+    "home_slide_4_image": {
+      "type": "string",
+      "title": "第 4 张 · 图片",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "image",
+        "order": 42
+      }
+    },
+    "home_slide_4_url": {
+      "type": "string",
+      "title": "第 4 张 · 链接",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "text",
+        "order": 43
+      },
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。"
+    },
+    "home_carousel_animation": {
+      "type": "string",
+      "title": "轮播切换效果",
+      "default": "slide",
+      "maxLength": 32,
+      "oneOf": [
+        {
+          "const": "slide",
+          "title": "滑动"
+        },
+        {
+          "const": "fade",
+          "title": "淡入"
+        }
+      ],
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "segmented",
+        "order": 1
+      }
+    },
+    "home_carousel_autoplay": {
+      "type": "boolean",
+      "title": "自动播放",
+      "default": false,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "toggle",
+        "order": 2
+      }
+    },
+    "home_carousel_interval": {
+      "type": "integer",
+      "title": "播放间隔",
+      "default": 5,
+      "minimum": 2,
+      "maximum": 15,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "range",
+        "order": 3,
+        "step": 1,
+        "unit": "秒"
+      }
+    },
+    "home_carousel_autohide": {
+      "type": "boolean",
+      "title": "控件自动隐藏",
+      "description": "轮播空闲后隐藏箭头和分页点，操作或键盘聚焦时重新显示。",
+      "default": false,
+      "x-newpress": {
+        "group": "home_carousel",
+        "control": "toggle",
+        "order": 4
+      }
+    },
+    "home_search_title": {
+      "type": "string",
+      "title": "搜索标题",
+      "default": "搜索文章",
+      "maxLength": 80,
+      "x-newpress": {
+        "group": "home_search",
+        "control": "text",
+        "order": 10
+      }
+    },
+    "home_search_summary": {
+      "type": "string",
+      "title": "搜索说明",
+      "default": "",
+      "maxLength": 160,
+      "x-newpress": {
+        "group": "home_search",
+        "control": "text",
+        "order": 20
+      }
+    },
+    "home_search_placeholder": {
+      "type": "string",
+      "title": "输入框提示",
+      "default": "输入关键词",
+      "maxLength": 48,
+      "x-newpress": {
+        "group": "home_search",
+        "control": "text",
+        "order": 30
+      }
+    },
+    "home_search_terms": {
+      "type": "string",
+      "title": "热门关键词",
+      "default": "",
+      "maxLength": 240,
+      "description": "用逗号分隔，最多显示 6 个关键词。",
+      "x-newpress": {
+        "group": "home_search",
+        "control": "text",
+        "order": 40
+      }
+    },
+    "home_search_background": {
+      "type": "string",
+      "title": "背景样式",
+      "default": "gradient",
+      "oneOf": [
+        {
+          "const": "gradient",
+          "title": "动态渐变"
+        },
+        {
+          "const": "image",
+          "title": "静态图片"
+        },
+        {
+          "const": "video",
+          "title": "视频"
+        }
+      ],
+      "x-newpress": {
+        "group": "home_search",
+        "control": "select",
+        "order": 50
+      }
+    },
+    "home_search_poster": {
+      "type": "string",
+      "title": "静态封面",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。",
+      "x-newpress": {
+        "group": "home_search",
+        "control": "image",
+        "order": 60
+      }
+    },
+    "home_search_image": {
+      "type": "string",
+      "title": "静态图片地址",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内静态图片地址；留空不显示。",
+      "x-newpress": {
+        "group": "home_search",
+        "control": "image",
+        "order": 70
+      }
+    },
+    "home_search_video": {
+      "type": "string",
+      "title": "视频地址（MP4 / WebM）",
+      "default": "",
+      "maxLength": 2048,
+      "format": "uri-reference",
+      "pattern": "^$|^/([^/\\s\\\\][^\\s\\\\]*)?$",
+      "description": "使用以 / 开头的站内地址；留空不显示。",
+      "x-newpress": {
+        "group": "home_search",
+        "control": "text",
+        "order": 80
+      }
+    },
+    "home_search_motion": {
+      "type": "boolean",
+      "title": "允许背景动画",
+      "default": false,
+      "description": "仅控制渐变和视频背景。访客可暂停；系统减少动态效果或主题关闭动画时保持静态；省流量时默认暂停。",
+      "x-newpress": {
+        "group": "home_search",
+        "control": "toggle",
+        "order": 90
+      }
+    }
+  },
+  "x-newpress": {
+    "version": 1,
+    "groups": [
+      {
+        "id": "brand",
+        "title": "品牌与页脚",
+        "icon": "type",
+        "order": 10
+      },
+      {
+        "id": "navigation",
+        "title": "导航",
+        "icon": "menu",
+        "order": 15
+      },
+      {
+        "id": "hero",
+        "title": "首页首屏",
+        "icon": "layout",
+        "order": 20
+      },
+      {
+        "id": "sections",
+        "title": "首页附加区域",
+        "icon": "layers",
+        "order": 30
+      },
+      {
+        "id": "layout",
+        "title": "页面布局",
+        "icon": "layout-grid",
+        "order": 40
+      },
+      {
+        "id": "cards",
+        "title": "文章卡片",
+        "icon": "image",
+        "order": 50
+      },
+      {
+        "id": "reading",
+        "title": "文章阅读",
+        "icon": "book-open",
+        "order": 60
+      },
+      {
+        "id": "appearance",
+        "title": "颜色与动画",
+        "icon": "palette",
+        "order": 70
+      },
+      {
+        "id": "home",
+        "title": "首页编排",
+        "icon": "panels-top-left",
+        "order": 80
+      },
+      {
+        "id": "home_feed",
+        "title": "首页内容",
+        "icon": "newspaper",
+        "order": 90
+      },
+      {
+        "id": "home_notice",
+        "title": "首页公告",
+        "icon": "megaphone",
+        "order": 100
+      },
+      {
+        "id": "home_carousel",
+        "title": "图片轮播",
+        "icon": "images",
+        "order": 110
+      },
+      {
+        "id": "home_search",
+        "title": "背景搜索栏",
+        "icon": "search",
+        "order": 120
+      }
+    ]
+  }
+}

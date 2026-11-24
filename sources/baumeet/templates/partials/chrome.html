@@ -1,0 +1,58 @@
+{{define "header"}}
+<header class="site-header" data-sticky="{{if .Settings.header_sticky}}true{{else}}false{{end}}"><div class="wrap header-inner">
+  <a class="brand" href="/" aria-label="{{.Site.Title}} 首页">{{template "brand" .}}</a>
+  {{with .Settings.brand_caption}}<span class="brand-caption">{{.}}</span>{{end}}
+  <nav class="primary-nav" id="primary-nav" aria-label="主导航" data-navigation>
+    <div class="nav-items desktop-navigation" data-nav-variant="desktop">{{template "primary-items" .}}</div>
+    <div class="nav-items mobile-navigation" data-nav-variant="mobile">{{with index .Navigation "mobile"}}{{if .Configured}}{{range .Items}}{{template "nav-link" .}}{{end}}{{else}}{{template "primary-items" $}}{{end}}{{else}}{{template "primary-items" .}}{{end}}</div>
+    {{with index .Navigation "mobile_action"}}{{if .Items}}<div class="nav-items mobile-navigation mobile-shortcuts" data-nav-variant="mobile">{{range .Items}}{{template "nav-link" .}}{{end}}</div>{{end}}{{end}}
+    {{with index .Navigation "utility"}}{{if .Items}}<nav class="utility-nav" aria-label="辅助导航">{{range .Items}}{{template "nav-link" .}}{{end}}</nav>{{end}}{{end}}
+  </nav>
+  <div class="header-actions">
+    {{if ne .Settings.show_header_search false}}<a class="icon-button search-trigger" href="/explore/" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="site-search" data-search-open>{{template "icon" "search"}}</a>{{end}}
+    {{if eq .Kind "account"}}
+    <div class="account-header-entry"{{if eq .Settings.show_header_account false}} hidden{{end}}>
+      {{if not .Account.Authenticated}}<a class="button button-small header-join" href="/account/access/">登录 {{template "icon" "diagonal"}}</a>{{end}}
+      <details class="account-menu" data-account-menu{{if not .Account.Authenticated}} hidden{{end}}>
+        <summary aria-label="账号菜单"><span class="account-menu-avatar" data-account-avatar>{{.Account.Initial}}</span><b data-account-name>{{.Account.Name}}</b><i class="account-unread-dot" data-menu-unread hidden></i>{{template "account-icon" "chevron-down"}}</summary>
+        <div><a href="/account/" aria-current="page">个人中心</a><button type="button" data-drawer-open="message-drawer">我的私信 <span data-message-unread-count hidden></span></button><button type="button" data-drawer-open="notification-drawer">通知中心 <span data-unread-count hidden></span></button><a href="/billing/">支付与订单</a><a href="/admin/content/new/" data-account-publish hidden>撰写文章</a><a href="/admin/" data-account-admin hidden>管理后台</a><button type="button" data-account-logout>退出登录</button></div>
+      </details>
+    </div>
+    {{else if eq .Kind "account-access"}}
+    <div class="account-header-entry">
+      {{if not .Account.Authenticated}}<button class="button button-small header-join" type="button" data-account-login>登录 {{template "icon" "diagonal"}}</button>{{end}}
+      <details class="account-menu account-access-menu" data-account-menu{{if not .Account.Authenticated}} hidden{{end}}>
+        <summary aria-label="账号菜单"><span class="account-menu-avatar" data-account-avatar>{{.Account.Initial}}</span><b data-account-name>{{.Account.Name}}</b>{{template "account-icon" "chevron-down"}}</summary>
+        <div><a href="/account/">个人中心</a><button type="button" data-drawer-open="message-drawer">我的私信</button><button type="button" data-drawer-open="notification-drawer">通知中心</button><a href="/billing/">支付与订单</a><a href="/admin/content/new/" data-account-publish hidden>撰写文章</a><a href="/admin/" data-account-admin hidden>管理后台</a><button type="button" data-account-logout>退出登录</button></div>
+      </details>
+    </div>
+    {{else}}{{if ne .Settings.show_header_account false}}<a class="button button-small header-join" href="/account/">个人中心 {{template "icon" "diagonal"}}</a>{{end}}{{end}}
+    <button class="icon-button menu-toggle" type="button" aria-label="展开主导航" aria-controls="primary-nav" aria-expanded="false" data-menu-toggle hidden>{{template "icon" "menu"}}</button>
+  </div>
+</div></header>{{end}}
+{{define "primary-items"}}{{with index .Navigation "primary"}}{{if .Configured}}{{range .Items}}{{template "nav-link" .}}{{end}}{{else}}{{template "default-nav" $}}{{end}}{{else}}{{template "default-nav" .}}{{end}}{{end}}
+{{define "default-nav"}}
+<a href="/"{{if eq .Kind "home"}} aria-current="page"{{end}}>首页</a>
+<a href="/explore/"{{if or (eq .Kind "explore") (eq .Kind "archive") (eq .Kind "author") (eq .Kind "single")}} aria-current="page"{{end}}>文章</a>
+{{if index .Modules "series"}}<a href="/series/"{{if eq .Kind "series"}} aria-current="page"{{end}}>专题</a>{{end}}
+{{if index .Modules "community"}}<a href="/community/"{{if or (eq .Kind "circles") (eq .Kind "community")}} aria-current="page"{{end}}>圈子</a>{{end}}
+{{if index .Modules "links"}}<a href="/links/"{{if eq .Kind "links"}} aria-current="page"{{end}}>链接</a>{{end}}
+{{if index .Modules "feedback"}}<a href="/feedback/"{{if eq .Kind "feedback"}} aria-current="page"{{end}}>反馈</a>{{end}}
+{{if .Settings.show_lab}}<a href="/#lab">构成实验</a>{{end}}
+{{if and (ne .Settings.show_about false) (or .Settings.intro_description .Site.Description .Site.Tagline)}}<a href="/#about">关于</a>{{end}}
+{{end}}
+{{define "default-footer-nav"}}
+<a href="/explore/">文章</a>{{if index .Modules "series"}}<a href="/series/">专题</a>{{end}}{{if index .Modules "community"}}<a href="/community/">圈子</a>{{end}}{{if index .Modules "links"}}<a href="/links/">链接</a>{{end}}{{if index .Modules "feedback"}}<a href="/feedback/">反馈</a>{{end}}<a href="/account/">个人中心</a>
+{{end}}
+{{define "nav-badge"}}{{if .Text}}<small class="nav-badge{{if .HideOnMobile}} nav-badge-mobile-hidden{{end}}" data-style="{{.Style}}" data-placement="{{.Placement}}">{{.Text}}</small>{{end}}{{end}}
+{{define "nav-link"}}
+{{if .Children}}<details class="nav-group nav-item-{{.ID}}"><summary><span>{{.Label}}</span>{{template "nav-badge" .Badge}}</summary><div class="nav-dropdown"><a href="{{.URL}}"{{if .Active}} aria-current="page"{{end}}{{if .NewWindow}} target="_blank" rel="{{if .Rel}}{{.Rel}} {{end}}noopener noreferrer"{{else if .Rel}} rel="{{.Rel}}"{{end}}>{{.Label}}</a>{{range .Children}}{{template "nav-link" .}}{{end}}</div></details>{{else}}<a class="nav-item-{{.ID}}" href="{{.URL}}"{{if .Active}} aria-current="page"{{end}}{{if .NewWindow}} target="_blank" rel="{{if .Rel}}{{.Rel}} {{end}}noopener noreferrer"{{else if .Rel}} rel="{{.Rel}}"{{end}}><span>{{.Label}}</span>{{template "nav-badge" .Badge}}</a>{{end}}
+{{end}}
+{{define "footer"}}
+<footer class="site-footer" id="site-footer">
+  <div class="wrap footer-main"><div><a class="brand" href="/">{{template "brand" .}}</a>{{with .Settings.footer_note}}<p>{{.}}</p>{{end}}</div><nav class="footer-nav" aria-label="页脚导航" data-navigation>{{with index .Navigation "footer"}}{{if .Configured}}{{range .Items}}{{template "nav-link" .}}{{end}}{{else}}{{template "default-footer-nav" $}}{{end}}{{else}}{{template "default-footer-nav" .}}{{end}}</nav>{{if ne .Settings.show_back_top false}}<a class="back-top" href="#top" aria-label="返回顶部" data-back-top>{{template "icon" "up"}}</a>{{end}}</div>
+  {{if .Integrations.FooterHTML}}<div class="wrap footer-custom prose">{{safeHTML .Integrations.FooterHTML}}</div>{{end}}
+  <div class="wrap footer-bottom"><p>{{if .Integrations.FooterCopyright}}{{.Integrations.FooterCopyright}}{{else}}© {{.Now.Format "2006"}} {{.Site.Title}}{{end}}</p>{{if not .Integrations.FooterHideCredit}}<span class="footer-credit">Powered by NewPress</span>{{end}}</div>
+  {{if or .Integrations.ICPNumber .Integrations.PoliceNumber}}<nav class="wrap footer-legal" aria-label="网站备案信息">{{if .Integrations.ICPNumber}}<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{{.Integrations.ICPNumber}}</a>{{end}}{{if .Integrations.PoliceNumber}}<a href="{{.Integrations.PoliceURL}}" target="_blank" rel="noopener noreferrer">{{.Integrations.PoliceNumber}}</a>{{end}}</nav>{{end}}
+</footer>{{end}}
+{{define "search"}}{{if ne .Settings.show_header_search false}}<dialog class="search-dialog" id="site-search" aria-labelledby="search-title"><div class="search-dialog-head"><h2 id="search-title">{{if .Author.Name}}搜索作者文章{{else}}搜索文章{{end}}</h2><button class="icon-button" type="button" data-search-close aria-label="关闭搜索">{{template "icon" "close"}}</button></div><form action="{{if not .Author.Name}}/explore/{{end}}" method="get" role="search">{{template "search-category" .}}<label class="sr-only" for="search-query">关键词</label><div class="search-field"><input id="search-query" type="search" name="q" value="{{.SearchQuery}}" placeholder="输入关键词" maxlength="80" required><button class="button" type="submit" aria-label="开始搜索">{{template "icon" "arrow"}}</button></div></form></dialog>{{end}}{{end}}

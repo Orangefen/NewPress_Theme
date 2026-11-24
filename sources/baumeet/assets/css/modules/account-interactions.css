@@ -1,0 +1,211 @@
+/* Native dialogs keep keyboard focus and Escape behaviour in the core runtime. */
+.kind-account.modal-open{overflow:hidden}
+.kind-account dialog:is(.ui-modal,.ui-drawer){position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:transparent;color:var(--ink);overflow:hidden}
+.kind-account dialog:is(.ui-modal,.ui-drawer)::backdrop{background:transparent}
+.kind-account .ui-modal[open]{display:flex;align-items:center;justify-content:center}
+.kind-account :is(.modal-backdrop,.drawer-backdrop){position:absolute;inset:0;background:rgb(37 37 31 / 45%)}
+.kind-account .ui-modal>section{position:relative;z-index:1;width:min(450px,100%);max-height:calc(100dvh - 48px);padding:32px;border:1.5px solid var(--ink);background:var(--paper);box-shadow:7px 7px 0 var(--ink);overflow:auto;overscroll-behavior:contain}
+.kind-account .ui-modal h2{font-size:27px;margin-bottom:14px;line-height:1.45}
+.kind-account .ui-modal p{font-size:12px;line-height:1.9;color:var(--muted);overflow-wrap:anywhere}
+.kind-account .ui-modal section>div:last-child:not(.oauth-login):not([data-registration-loading]){display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:24px}
+.kind-account .modal-close{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--muted)}
+.kind-account .modal-close:hover{background:var(--soft);color:var(--ink)}
+.kind-account .modal-close .icon{width:18px;height:18px}
+.kind-account .modal-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:22px;background:var(--yellow)}
+.kind-account .modal-icon .icon{width:22px;height:22px}
+.kind-account .ui-drawer{height:var(--interaction-viewport-height,100dvh)}
+.kind-account .ui-drawer>section{position:absolute;top:18px;right:18px;bottom:18px;display:flex;flex-direction:column;width:min(470px,calc(100% - 36px));min-height:0;border:1px solid var(--ink);border-top:4px solid var(--red);background:var(--paper);overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.kind-account .ui-drawer>section>header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;padding:20px 24px;border-bottom:1px solid var(--line);background:var(--white)}
+.kind-account .ui-drawer h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:23px}
+.kind-account .ui-drawer h2 small{font-size:12px;font-weight:400;letter-spacing:0;color:var(--blue)}
+.kind-account .ui-drawer h2 small:empty{display:none}
+.kind-account .ui-drawer>section>header>button{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--line);padding:0;background:transparent}
+.kind-account .ui-drawer>section>header>button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.kind-account .interaction-tabs{display:flex;align-items:center;gap:0;flex:none;padding:0 22px;margin:0;border-bottom:1px solid var(--line);overflow:auto}
+.kind-account .interaction-tabs button{flex:none;min-height:48px;padding:12px 16px;border:0;border-bottom:3px solid transparent;background:transparent;font-size:12px}
+.kind-account .interaction-tabs button[aria-pressed=true]{border-bottom-color:var(--red);font-weight:600}
+.kind-account .interaction-tabs button:hover{background:var(--soft)}
+.kind-account .notification-settings-link{display:flex;align-items:center;gap:8px;flex:none;margin:15px 24px 0;font-size:12px;line-height:1.8;color:var(--blue)}
+.kind-account .notification-settings-link .icon{width:14px;height:14px}
+.kind-account .interaction-notices{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:13px 20px 20px}
+.kind-account .interaction-drawer-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex:none;padding:10px 22px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--white)}
+.kind-account .interaction-drawer-footer .text-button{font-size:12px;min-height:38px}
+.kind-account .interaction-connection{display:flex;align-items:center;justify-content:space-between;gap:7px 15px;flex-wrap:wrap;padding:10px 22px;border-bottom:1px solid var(--line);background:var(--yellow);font-size:12px;line-height:1.8}
+.kind-account .interaction-connection .text-button{font-size:12px;min-height:30px;color:var(--ink)}
+.kind-account .interaction-empty,.kind-account .message-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;min-height:260px;padding:32px 24px;text-align:center}
+.kind-account .interaction-empty>.icon,.kind-account .message-empty>span{display:grid;place-items:center;width:40px;height:40px;color:var(--muted);margin-bottom:6px}
+.kind-account .interaction-empty>b,.kind-account .message-empty>b{font-size:16px;font-weight:500;line-height:1.6}
+.kind-account .interaction-empty>p,.kind-account .message-empty>p{font-size:12px;line-height:1.9;color:var(--muted);max-width:32ch;overflow-wrap:anywhere}
+.kind-account .interaction-empty .ui-button{margin-top:8px}
+.kind-account .interaction-loading{display:flex;align-items:center;justify-content:center;gap:10px;min-height:190px;padding:24px;font-size:12px;color:var(--muted)}
+.kind-account .interaction-loading .icon{width:18px;height:18px}
+.kind-account .interaction-load-more{display:block;flex:none;min-height:44px;padding:10px 16px;border:0;border-top:1px solid var(--line);background:var(--white);font-size:12px;color:var(--blue);text-align:center}
+.kind-account .interaction-load-more:hover{background:var(--soft)}
+.kind-account .interaction-error{font-size:12px;line-height:1.8;color:var(--red);white-space:pre-wrap;overflow-wrap:anywhere}
+.kind-account .notification-item{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:transparent;min-width:0}
+.kind-account .notification-item.is-unread{background:var(--white);border-left:3px solid var(--blue)}
+.kind-account .notification-open{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;padding:20px 8px;border:0;background:transparent;text-align:left;color:var(--ink)}
+.kind-account .notification-open:hover .notification-copy>b{color:var(--red)}
+.kind-account .notification-icon{display:grid;place-items:center;flex:none;width:31px;height:31px;background:var(--soft);color:var(--blue)}
+.kind-account .notification-icon .icon{width:16px;height:16px}
+.kind-account .notification-copy{display:grid;gap:7px;min-width:0;flex:1}
+.kind-account .notification-copy>b{font-size:12px;line-height:1.8;overflow-wrap:anywhere;font-weight:500}
+.kind-account .notification-copy>:is(span,p){font-size:12px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
+.kind-account .notification-copy>:is(time,small){font-size:12px;color:var(--muted);line-height:1.7}
+.kind-account .notification-mark-read{display:grid;place-items:center;align-self:center;flex:none;width:36px;height:40px;padding:7px;border:0;background:transparent;color:var(--blue)}
+.kind-account .notification-mark-read:hover{background:var(--soft)}
+.kind-account .notification-mark-read .icon{width:17px;height:17px}
+.kind-account .message-drawer>section{width:min(930px,calc(100% - 36px));border-top-color:var(--blue)}
+.kind-account .message-layout{display:grid;grid-template-columns:260px minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+.kind-account .conversation-sidebar{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--line)}
+.kind-account .conversation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 17px;border-bottom:1px solid var(--line);background:var(--white)}
+.kind-account .conversation-toolbar>b{font-size:12px;font-weight:500}
+.kind-account .conversation-toolbar .icon-button{width:33px;height:33px;border-radius:0}
+.kind-account .conversation-toolbar .icon{width:16px;height:16px}
+.kind-account .conversation-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px}
+.kind-account .conversation-item{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:15px 10px;border:0;border-left:3px solid transparent;background:transparent;color:var(--ink);text-align:left}
+.kind-account .conversation-item:hover{background:var(--soft)}
+.kind-account .conversation-item.is-active,.kind-account .conversation-item[aria-current=true]{border-left-color:var(--red);background:var(--white)}
+.kind-account .conversation-avatar{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;background:var(--yellow);color:var(--ink);font-size:15px;font-weight:600}
+.kind-account .avatar-violet{background:var(--blue);color:white}
+.kind-account .avatar-orange{background:var(--red);color:white}
+.kind-account .avatar-gold{background:var(--yellow)}
+.kind-account .conversation-copy{display:grid;gap:6px;flex:1;min-width:0}
+.kind-account .conversation-copy>b{display:block;overflow:hidden;font-size:12px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.kind-account .conversation-copy>small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
+.kind-account .conversation-meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.kind-account .conversation-meta time{max-width:65px;font-size:12px;color:var(--muted);text-align:right}
+.kind-account .unread-badge{display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;background:var(--red);color:white;font-size:12px;font-style:normal}
+.kind-account .message-thread{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--white)}
+.kind-account .message-thread>.message-empty{flex:1}
+.kind-account .message-thread-header{display:flex;align-items:center;gap:12px;flex:none;min-height:63px;padding:13px 20px;border-bottom:1px solid var(--line);background:var(--paper)}
+.kind-account .message-thread-header>.icon-button:last-child{margin-left:auto;width:34px;height:34px;border-radius:0}
+.kind-account .message-thread-header .icon-button .icon{width:16px;height:16px}
+.kind-account .message-thread-header .message-back{display:none}
+.kind-account .message-peer{display:grid;gap:5px;min-width:0;flex:1}
+.kind-account .message-peer b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.kind-account .message-peer small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.kind-account .thread-messages{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px;scrollbar-width:thin;overflow-anchor:none}
+.kind-account .thread-log{display:flex;flex-direction:column;gap:13px;min-height:100%}
+.kind-account .thread-welcome{font-size:12px;line-height:1.8;color:var(--muted);text-align:center;padding:10px 0 20px}
+.kind-account .message-date-divider{text-align:center;align-self:stretch;padding:12px 0;font-size:12px;color:var(--muted)}
+.kind-account .message-row{display:flex;justify-content:flex-start;min-width:0}
+.kind-account .message-row.is-own{justify-content:flex-end}
+.kind-account .message-bubble{max-width:83%;padding:12px 15px;border:1px solid var(--line);background:var(--paper);min-width:0}
+.kind-account .message-row.is-own .message-bubble{border-color:var(--blue);background:var(--blue);color:white}
+.kind-account .message-row.is-failed .message-bubble{border-color:var(--red)}
+.kind-account .message-copy{font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.kind-account .message-copy a{text-decoration:underline;text-underline-offset:3px}
+.kind-account .message-meta{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}
+.kind-account .message-row.is-own .message-meta{color:rgb(255 255 255 / 70%)}
+.kind-account .message-retry{min-height:29px;padding:3px 5px;border:0;background:transparent;color:var(--red);font-size:12px}
+.kind-account .message-row.is-own .message-retry{color:var(--yellow)}
+.kind-account .message-read{font-size:12px}
+.kind-account .message-history{display:block;min-height:38px;margin:0 auto 15px;padding:7px 12px;border:1px solid var(--line);background:transparent;color:var(--blue);font-size:12px}
+.kind-account .message-new-arrivals{position:absolute;z-index:2;left:50%;bottom:170px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:calc(100% - 32px);min-height:36px;padding:8px 13px;border:1px solid var(--ink);background:var(--yellow);color:var(--ink);font-size:12px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.kind-account .message-new-arrivals .icon{width:15px;height:15px}
+.kind-account .message-composer{flex:none;padding:15px 20px;border-top:1px solid var(--line);background:var(--paper)}
+.kind-account .message-composer textarea{display:block;width:100%;min-height:76px;max-height:150px;padding:10px 12px;border:1px solid var(--line);background:var(--white);font-size:13px;line-height:1.8;resize:vertical}
+.kind-account .message-composer-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+.kind-account .message-input-hint{font-size:12px;color:var(--muted)}
+.kind-account .message-counter{font-size:12px;color:var(--muted);margin-left:auto}
+.kind-account .message-counter.is-limit{color:var(--red)}
+.kind-account .message-composer .ui-button{min-height:36px;padding:8px 13px;font-size:12px}
+.kind-account .message-composer .interaction-error{margin-top:9px}
+.kind-account .contact-search{flex:none;padding:12px 13px;border-bottom:1px solid var(--line);max-height:60%;overflow:auto}
+.kind-account .contact-search>div:first-child{display:flex;align-items:center;gap:5px;margin-bottom:9px}
+.kind-account .contact-search input{flex:1;min-width:0;width:100%;min-height:40px;padding:8px 10px;background:var(--white);font-size:12px}
+.kind-account .contact-search [data-contact-close]{display:grid;place-items:center;width:32px;height:36px;flex:none;padding:0;border:0;background:transparent}
+.kind-account .contact-search [data-contact-close] .icon{width:16px;height:16px}
+.kind-account .contact-result{display:flex;align-items:center;gap:10px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;min-width:0}
+.kind-account .contact-result>span:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.kind-account .contact-result b{font-size:12px;font-weight:500;overflow-wrap:anywhere}
+.kind-account .contact-result small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.kind-account .contact-result>.icon{width:14px;height:14px;color:var(--muted)}
+.kind-account .contact-result:hover{background:var(--soft)}
+.kind-account .interaction-login form{display:grid;gap:19px;margin-top:25px}
+.kind-account .interaction-login label{display:grid;gap:8px;min-width:0;font-size:12px}
+.kind-account .interaction-login input{width:100%;min-width:0;min-height:46px;font-size:13px}
+.kind-account .interaction-login .password-input{position:relative;display:flex;align-items:center}
+.kind-account .password-input>input{padding-right:45px}
+.kind-account .password-input>button{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--muted)}
+.kind-account .password-input>button .icon{width:18px;height:18px}
+.kind-account .interaction-login .login-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;line-height:1.8}
+.kind-account .login-actions a{display:inline-flex;align-items:center;min-height:30px;color:var(--blue)}
+.kind-account .login-secondary{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.kind-account .login-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.kind-account .interaction-login .login-description{padding-right:10px}
+.kind-account .interaction-register.ui-modal>section{width:min(510px,100%)}
+.kind-account .interaction-register .modal-close{position:sticky;float:right;top:0;margin:-12px -12px 0 0}
+.kind-account .interaction-register [data-registration-loading]>p+p{margin-top:18px}
+.kind-account .saved-note{font-size:12px;line-height:1.8;color:var(--muted);padding:19px 24px 0}
+.kind-account .saved-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:17px 24px;border-bottom:1px solid var(--line)}
+.kind-account .saved-search{display:flex;align-items:center;gap:9px;flex:1 1 100%;min-width:0}
+.kind-account .saved-search>.icon{width:17px;height:17px;color:var(--muted)}
+.kind-account .saved-search input{flex:1;width:100%;min-width:0;min-height:42px;font-size:12px}
+.kind-account .saved-filters{display:flex;gap:6px}
+.kind-account .saved-filters button{min-height:32px;padding:6px 12px;border:1px solid var(--line);background:transparent;font-size:12px}
+.kind-account .saved-filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.kind-account .saved-count{font-size:12px;color:var(--muted);margin-left:auto}
+.kind-account [data-saved-list]{flex:1;min-height:0;padding:5px 24px 24px;overflow:auto}
+.kind-account .saved-item{display:flex;align-items:center;gap:12px;min-width:0;padding:18px 0;border-bottom:1px solid var(--line)}
+.kind-account .saved-item>a{flex:1;min-width:0;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.kind-account .saved-item>a:hover{color:var(--red)}
+.kind-account .saved-item button{min-width:34px;min-height:34px;padding:7px;border:0;background:transparent;color:var(--muted);flex:none}
+.kind-account .saved-item button:hover{color:var(--red)}
+.kind-account .saved-item button .icon{width:16px;height:16px}
+.kind-account .saved-undo{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 24px;border-top:1px solid var(--line);background:var(--yellow);font-size:12px}
+.kind-account .saved-undo button{border:0;background:transparent;min-height:34px;padding:4px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.kind-account .bili-emoji{display:inline-block!important;width:24px;height:24px;max-width:none;margin:0 2px;border:0;object-fit:contain;vertical-align:-6px}
+.kind-account .emoji-source{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.kind-account .emoji-editor{display:block;width:100%;min-width:0;min-height:calc(var(--emoji-editor-rows,4)*1.75em + 24px);max-height:300px;padding:12px;overflow:auto;border:1px solid var(--line);background:var(--white);font:14px/1.8 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.kind-account .emoji-editor[data-empty=true]::before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}
+.kind-account .emoji-editor:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-color:var(--ink)}
+.kind-account .emoji-editor[aria-invalid=true]{border-color:var(--red)}
+.kind-account .emoji-editor[aria-disabled=true],.kind-account .emoji-editor[aria-readonly=true]{background:var(--soft);color:var(--muted)}
+.kind-account .emoji-editor .bili-emoji{width:28px;height:28px;vertical-align:-7px;user-select:all}
+.kind-account .emoji-editor-error{margin-top:7px;font-size:12px;color:var(--red)}
+.kind-account .message-composer .emoji-editor{min-height:76px;max-height:135px}
+.kind-account .emoji-popover{position:fixed;inset:auto;z-index:1000;width:344px;max-width:calc(100vw - 20px);max-height:min(420px,70dvh);padding:0 12px 12px;margin:0;border:1px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);overflow:auto;overscroll-behavior:contain}
+.kind-account .emoji-popover-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;min-height:46px;background:var(--paper)}
+.kind-account .emoji-popover-head b{font-size:12px}
+.kind-account .emoji-popover-head>span{font-size:12px;color:var(--muted)}
+.kind-account .emoji-popover-head>button{display:grid;place-items:center;width:32px;height:34px;margin-left:auto;border:0;padding:0;background:transparent}
+.kind-account .emoji-popover-head>button .icon{width:16px;height:16px}
+.kind-account .emoji-search{width:100%;min-height:37px;margin-bottom:10px;padding:8px 10px;font-size:12px}
+.kind-account .emoji-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.kind-account .emoji-grid>button{display:grid;place-items:center;min-width:0;height:36px;padding:3px;border:1px solid transparent;background:transparent}
+.kind-account .emoji-grid>button:hover{border-color:var(--line);background:var(--soft)}
+.kind-account .emoji-grid>button:active{background:var(--yellow)}
+.kind-account .emoji-grid .bili-emoji{width:28px;height:28px;margin:0}
+.kind-account .emoji-recent{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.kind-account .emoji-recent>small{display:block;font-size:12px;color:var(--muted);margin:7px 0}
+.kind-account .emoji-picker-status{font-size:12px;line-height:1.8;color:var(--muted);min-height:20px;margin-top:9px}
+.kind-account .emoji-no-results{grid-column:1/-1;padding:18px 4px;color:var(--muted);font-size:12px}
+.kind-account .emoji-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:34px;min-height:34px;padding:6px 8px;border:1px solid var(--line);background:transparent;font-size:12px}
+.kind-account .emoji-trigger:hover,.kind-account .emoji-trigger[aria-expanded=true]{background:var(--yellow);border-color:var(--ink)}
+.kind-account .emoji-trigger>.icon{width:18px;height:18px}
+.kind-account .toast-stack{position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:11px;width:min(380px,calc(100vw - 40px));pointer-events:none}
+.kind-account .toast{position:relative;display:flex;align-items:flex-start;gap:13px;padding:18px 15px 18px 18px;border:1px solid var(--ink);border-left:4px solid var(--blue);background:var(--white);color:var(--ink);box-shadow:4px 4px 0 var(--ink);pointer-events:auto;overflow:hidden}
+.kind-account .toast-error,.kind-account .toast-warning{border-left-color:var(--red)}
+.kind-account .toast-icon{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--blue)}
+.kind-account .toast-icon>.icon{width:20px;height:20px}
+.kind-account .toast-error .toast-icon,.kind-account .toast-warning .toast-icon{color:var(--red)}
+.kind-account .toast-copy{display:grid;gap:6px;min-width:0;flex:1}
+.kind-account .toast-copy>strong{font-size:12px;font-weight:600;line-height:1.6}
+.kind-account .toast-copy>span{font-size:12px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}
+.kind-account .toast-close{display:grid;place-items:center;flex:none;width:26px;height:26px;padding:0;border:0;background:transparent;color:var(--muted)}
+.kind-account .toast-close>.icon{width:16px;height:16px}
+.kind-account .toast-close:hover{background:var(--soft)}
+.kind-account .toast-progress{position:absolute;left:0;bottom:0;right:0;height:2px;transform-origin:left;background:var(--blue)}
+.kind-account .toast-error .toast-progress,.kind-account .toast-warning .toast-progress{background:var(--red)}
+.kind-account .toast.is-persistent .toast-progress{display:none}
+.kind-account [data-submit-state=pending]{cursor:wait!important}
+@media(max-width:900px){.kind-account .message-layout{grid-template-columns:225px minmax(0,1fr)}.kind-account .message-thread-header{padding-inline:16px}.kind-account .thread-messages{padding:18px}.kind-account .conversation-item{padding-inline:7px}.kind-account .conversation-meta time{font-size:12px}.kind-account .message-input-hint{display:none}}
+@media(max-width:680px){.kind-account dialog:is(.ui-modal,.ui-drawer){padding:16px}.kind-account .ui-modal>section{max-height:calc(100dvh - 32px);padding:27px 23px;box-shadow:4px 4px 0 var(--ink)}.kind-account .ui-modal h2{font-size:25px}.kind-account .ui-drawer>section,.kind-account .message-drawer>section{top:0;right:0;bottom:0;width:100%;max-width:none;border:0;border-top:4px solid var(--red);box-shadow:none}.kind-account .message-drawer>section{border-top-color:var(--blue)}.kind-account .ui-drawer>section>header{padding:calc(13px + env(safe-area-inset-top)) 18px 13px}.kind-account .ui-drawer h2{font-size:22px}.kind-account .ui-drawer>section>header>button{width:42px;height:42px}.kind-account .interaction-tabs{padding-inline:10px}.kind-account .interaction-tabs button{min-height:48px;font-size:12px;padding-inline:16px}.kind-account .notification-settings-link{font-size:12px;margin:15px 18px 0}.kind-account .interaction-notices{padding-inline:12px}.kind-account .notification-open{padding:19px 6px;gap:11px}.kind-account .notification-copy>b{font-size:13px}.kind-account .notification-copy>:is(span,p){font-size:12px}.kind-account .notification-copy>:is(time,small){font-size:12px}.kind-account .notification-mark-read{width:40px;height:44px}.kind-account .interaction-drawer-footer{padding-inline:18px}.kind-account .interaction-drawer-footer .text-button{font-size:12px;min-height:44px}.kind-account .message-layout{display:flex}.kind-account .conversation-sidebar{flex:1;width:100%;border:0}.kind-account .conversation-toolbar{padding:11px 17px}.kind-account .conversation-toolbar>b{font-size:12px}.kind-account .conversation-toolbar .icon-button{width:44px;height:44px}.kind-account .conversation-list{padding:6px 10px 15px}.kind-account .conversation-item{padding:17px 11px;gap:13px}.kind-account .conversation-avatar{width:42px;height:42px;flex-basis:42px;font-size:17px}.kind-account .conversation-copy>b{font-size:14px}.kind-account .conversation-copy>small{font-size:12px}.kind-account .conversation-meta time{font-size:12px;max-width:80px}.kind-account .message-layout>.message-thread{display:none}.kind-account .message-drawer.has-thread .conversation-sidebar{display:none}.kind-account .message-drawer.has-thread .message-thread{display:flex;width:100%;flex:1}.kind-account .message-thread-header{padding:11px 14px;gap:10px}.kind-account .message-thread-header .message-back{display:grid;place-items:center;width:40px;height:42px;border:0;background:transparent}.kind-account .message-thread-header .conversation-avatar{width:35px;height:35px;flex-basis:35px;font-size:15px}.kind-account .message-thread-header>.icon-button:last-child{width:40px;height:42px}.kind-account .message-peer b{font-size:14px}.kind-account .message-peer small{font-size:12px}.kind-account .thread-messages{padding:18px 15px}.kind-account .message-bubble{max-width:88%;padding:11px 14px}.kind-account .message-copy{font-size:14px}.kind-account .message-meta{font-size:12px}.kind-account .message-composer{padding:12px 15px calc(12px + env(safe-area-inset-bottom))}.kind-account .message-composer textarea,.kind-account .message-composer .emoji-editor{font-size:16px;min-height:70px;max-height:125px}.kind-account .message-composer-toolbar{gap:8px}.kind-account .message-composer .ui-button{min-height:44px;min-width:66px;font-size:12px}.kind-account .message-counter{font-size:12px}.kind-account .message-new-arrivals{bottom:165px;font-size:12px;min-height:42px}.kind-account .contact-search{padding:12px 17px}.kind-account .contact-search input{min-height:44px;font-size:16px}.kind-account .contact-search [data-contact-close]{width:40px;height:44px}.kind-account .contact-result{padding-block:15px}.kind-account .contact-result b{font-size:13px}.kind-account .contact-result small{font-size:12px}.kind-account .interaction-empty,.kind-account .message-empty{min-height:280px}.kind-account .interaction-empty>p,.kind-account .message-empty>p{font-size:12px}.kind-account .interaction-load-more{min-height:44px;font-size:12px}.kind-account .interaction-login input{font-size:16px}.kind-account .interaction-login label{font-size:13px}.kind-account .interaction-login .login-actions{font-size:12px;gap:8px}.kind-account .login-actions a{min-height:36px}.kind-account .interaction-login .ui-button{min-height:46px;font-size:13px}.kind-account .modal-close{width:40px;height:40px;right:9px;top:9px}.kind-account .saved-note{padding-inline:18px;font-size:12px}.kind-account .saved-controls{padding-inline:18px}.kind-account .saved-search input{font-size:16px;min-height:44px}.kind-account .saved-filters button{min-height:40px;font-size:12px}.kind-account [data-saved-list]{padding-inline:18px}.kind-account .saved-item>a{font-size:13px}.kind-account .saved-item button{min-width:44px;min-height:44px}.kind-account .saved-undo{padding-inline:18px;font-size:12px}.kind-account .emoji-trigger{min-width:44px;min-height:44px}.kind-account .emoji-search{font-size:16px;min-height:44px}.kind-account .emoji-popover-head>button{width:40px;height:44px}.kind-account .emoji-grid>button{height:40px}.kind-account .emoji-grid .bili-emoji{width:29px;height:29px}.kind-account .toast-stack{top:15px;right:15px;width:calc(100vw - 30px)}.kind-account .toast{padding:16px 12px 16px 14px;gap:10px;box-shadow:3px 3px 0 var(--ink)}.kind-account .toast-copy>strong{font-size:13px}.kind-account .toast-copy>span{font-size:12px}.kind-account .toast-close{width:30px;height:30px}}
+@media(max-width:359px){.kind-account .ui-modal>section{padding:25px 19px}.kind-account .emoji-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.kind-account .interaction-tabs button{padding-inline:13px}.kind-account .message-thread-header .conversation-avatar{display:none}.kind-account .message-bubble{max-width:93%}.kind-account .message-composer-toolbar{gap:6px}.kind-account .login-secondary{gap:7px}.kind-account .saved-count{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion=off]) .kind-account .account-menu[open]>div{animation:account-menu-enter .18s var(--ease) both;transform-origin:top right}html:not([data-motion=off]) .kind-account .interaction-loading .icon{animation:account-loading 1.2s linear infinite}}
+@keyframes account-menu-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes account-loading{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.kind-account :is(.interaction-loading,.toast,.emoji-trigger,.emoji-grid>button){animation:none!important;transition:none!important}}
+@media(forced-colors:active){.kind-account :is(.notification-item.is-unread,.conversation-item.is-active){outline:2px solid Highlight;outline-offset:-3px}.kind-account :is(.message-bubble,.toast,.ui-modal>section,.ui-drawer>section){border-color:CanvasText}.kind-account .message-row.is-own .message-bubble{background:Canvas;color:CanvasText}.kind-account .message-row.is-own .message-meta{color:CanvasText}}

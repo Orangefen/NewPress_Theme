@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "slug": "my-phone",
+  "name": "My Phone · 产品宣传",
+  "version": "1.2.2",
+  "description": "特殊类动效模板参考，供用户自行二次开发与设计。内置手机 3D 拆解，支持自定义产品图文及 NewPress 文章。",
+  "author": "NewPress Project",
+  "license": "Apache-2.0",
+  "engine": "go-template/v1",
+  "newpress": ">=0.1.0",
+  "view": "public/v1",
+  "templates": {
+    "home": "home.html",
+    "single": "single.html"
+  },
+  "settings_schema": "settings.schema.json",
+  "cover": "assets/images/preview.webp"
+}
