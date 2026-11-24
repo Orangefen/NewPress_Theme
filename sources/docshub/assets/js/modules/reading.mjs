@@ -68,7 +68,7 @@ export function initReading() {
     }));
     const current = $('[data-current-section]'); if (current) current.textContent = headings[index]?.textContent || '';
   }
-  const progress = $('[data-reading-progress]'); if (progress) progress.hidden = false;
+  const progress = $('[data-docs-reading-progress]'); if (progress) progress.hidden = false;
   let frame;
   const track = () => {
     if (frame) return;

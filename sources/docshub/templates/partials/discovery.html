@@ -16,7 +16,7 @@
       {{if .CategorySlug}}<input type="hidden" name="category" value="{{.CategorySlug}}">{{end}}
       <input type="hidden" name="view" value="{{index .Settings "list_default_view"}}">
       <label for="document-sort">排序</label>
-      <select id="document-sort" name="sort"><option value="updated"{{if eq .Kind "explore"}} selected{{end}}>最近更新</option><option value="published"{{if eq .Kind "author"}} selected{{end}}>最新发布</option><option value="oldest">最早发布</option><option value="title">标题排序</option></select>
+      <select data-select-ui="soft" id="document-sort" name="sort"><option value="updated"{{if eq .Kind "explore"}} selected{{end}}>最近更新</option><option value="published"{{if eq .Kind "author"}} selected{{end}}>最新发布</option><option value="oldest">最早发布</option><option value="title">标题排序</option></select>
       <button class="button button-secondary" data-apply-filters type="submit">应用</button>
     </form>
     {{end}}

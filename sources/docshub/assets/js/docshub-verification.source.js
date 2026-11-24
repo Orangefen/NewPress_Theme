@@ -60,7 +60,17 @@
     async function start() {
       const current = ++generation; dispose(); dispose = () => {}; host.replaceChildren(); retry.hidden = true; status.dataset.error = 'false'; status.textContent = '正在加载验证组件…';
       const alive = () => !finished && current === generation && owner.isConnected;
-      let submitting = false;
+      let submitting = false, phaseTimer;
+      const clearPhase = () => { clearTimeout(phaseTimer); phaseTimer = undefined; };
+      const beginPhase = () => {
+        clearPhase();
+        phaseTimer = setTimeout(() => {
+          if (!alive()) return;
+          generation++; dispose(); host.replaceChildren();
+          report(new Error('验证组件响应超时，请检查网络后重新加载'));
+        }, 15000);
+      };
+      dispose = clearPhase;
       const verify = async proof => {
         if (!alive() || submitting) return; submitting = true; status.textContent = '正在确认验证结果…';
         try {
@@ -99,12 +109,13 @@
           dispose = () => { try { window.hcaptcha.remove(id); } catch {} };
         } else if (config.provider === 'geetest') {
           await loadScript('https://static.geetest.com/v4/gt4.js'); if (!alive()) return;
+          beginPhase();
           window.initGeetest4({ captchaId: config.site_key, product: 'bind', language: language.startsWith('zh') ? 'zho' : 'eng' }, widget => {
             if (!alive()) { widget.destroy?.(); return; }
-            dispose = () => widget.destroy?.();
+            dispose = () => { clearPhase(); widget.destroy?.(); };
             const open = node('button', '点击开始极验验证', 'verification-button'); open.type = 'button'; open.disabled = true; host.append(open);
             open.addEventListener('click', () => widget.showCaptcha());
-            widget.onReady(() => { if (alive()) open.disabled = false; }).onSuccess(() => { const proof = widget.getValidate(); if (proof) verify({ lot_number: proof.lot_number, captcha_output: proof.captcha_output, pass_token: proof.pass_token, gen_time: proof.gen_time }); }).onError(failed);
+            widget.onReady(() => { if (alive()) { clearPhase(); open.disabled = false; } }).onSuccess(() => { const proof = widget.getValidate(); if (proof) verify({ lot_number: proof.lot_number, captcha_output: proof.captcha_output, pass_token: proof.pass_token, gen_time: proof.gen_time }); }).onError(failed);
           });
         } else if (config.provider === 'tencent') {
           await loadScript('https://ssl.captcha.qq.com/TCaptcha.js'); if (!alive()) return;
@@ -113,11 +124,12 @@
         } else if (config.provider.startsWith('recaptcha_')) {
           const v3 = config.provider === 'recaptcha_v3', domain = config.recaptcha_net ? 'www.recaptcha.net' : 'www.google.com';
           await loadScript('https://' + domain + '/recaptcha/api.js?render=' + (v3 ? encodeURIComponent(config.site_key) : 'explicit') + '&hl=' + encodeURIComponent(language)); if (!alive()) return;
-          await new Promise(done => window.grecaptcha.ready(done)); if (!alive()) return;
-          if (v3) { const token = await window.grecaptcha.execute(config.site_key, { action: scene }); if (alive()) await verify({ token }); }
+          beginPhase();
+          await new Promise(done => window.grecaptcha.ready(done)); if (!alive()) return; clearPhase();
+          if (v3) { beginPhase(); const token = await window.grecaptcha.execute(config.site_key, { action: scene }); if (alive()) { clearPhase(); await verify({ token }); } }
           else { const id = window.grecaptcha.render(host, { sitekey: config.site_key, theme, size: compact ? 'compact' : 'normal', callback: token => verify({ token }), 'expired-callback': failed, 'error-callback': failed }); dispose = () => { try { window.grecaptcha.reset(id); } catch {} }; }
         } else throw new Error('当前验证服务不受支持，请联系管理员');
-      } catch (error) { if (alive()) report(error); }
+      } catch (error) { clearPhase(); if (alive()) report(error); }
     }
     retry.addEventListener('click', start); start(); return promise;
   }

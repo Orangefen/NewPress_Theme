@@ -48,7 +48,7 @@ body:not(.kind-home) .login-button {
 }
 .category-filters [aria-current=page] {
   color: var(--accent);
-  background: #eaf0ff;
+  background: var(--accent-soft);
 }
 .listing-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -107,7 +107,7 @@ body:not(.kind-home) .login-button {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #eaf0ff;
+  background: var(--accent-soft);
   display: grid;
   place-items: center;
   color: var(--accent);
@@ -157,16 +157,18 @@ body:not(.kind-home) .login-button {
   border: 1px solid transparent;
   min-height: 36px;
   padding: 7px 13px;
-  transition: background .16s, border-color .16s;
+  transition: background .16s, border-color .16s, color .16s, box-shadow .16s;
 }
 .category-filters a:hover {
-  color: var(--accent);
+  color: var(--ink);
+  background: var(--page);
   border-color: var(--accent-line);
 }
-.category-filters [aria-current] {
+.category-filters a[aria-current=page] {
   background: var(--accent-soft);
-  color: var(--accent);
-  border-color: var(--accent-line);
+  color: var(--ink);
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
   font-weight: 600;
 }
 .category-filters small {
@@ -177,7 +179,16 @@ body:not(.kind-home) .login-button {
   padding-inline: 4px;
   background: var(--page);
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.category-filters a[aria-current=page] small {
+  color: var(--ink);
+  font-weight: 600;
+}
+.category-filters a:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: -3px;
 }
 .listing-toolbar {
   display: flex;
@@ -206,10 +217,18 @@ body:not(.kind-home) .login-button {
   gap: 12px;
 }
 .sort-form {
+  --choice-height: 36px;
+  --choice-inset: 10px;
+  --choice-radius: 7px;
   font-size: 12px;
   color: var(--muted);
 }
+.sort-form label {
+  flex: none;
+  white-space: nowrap;
+}
 .sort-form select {
+  min-width: 0;
   max-width: 150px;
   height: 36px;
   padding: 6px 24px 6px 10px;
@@ -217,6 +236,9 @@ body:not(.kind-home) .login-button {
   background: var(--page);
   border-radius: 7px;
   cursor: pointer;
+}
+@media (pointer: coarse) {
+  .sort-form { --choice-height: 44px; }
 }
 .view-switch {
   display: flex;
@@ -231,17 +253,28 @@ body:not(.kind-home) .login-button {
   place-items: center;
   width: 31px;
   height: 28px;
+  border: 1px solid transparent;
   border-radius: 5px;
   color: var(--muted);
+  transition: background .16s, border-color .16s, color .16s;
+}
+.view-switch a:hover {
+  background: var(--page);
+  color: var(--ink);
+}
+.view-switch a:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 2px;
 }
 .view-switch .icon {
   width: 16px;
   height: 16px;
 }
-.view-switch a[aria-current] {
-  background: var(--page);
-  color: var(--accent);
-  box-shadow: 0 1px 4px #1a274312;
+.view-switch a[aria-current=true] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-color: var(--accent-line);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 .active-filters {
   display: flex;
@@ -255,10 +288,20 @@ body:not(.kind-home) .login-button {
   align-items: center;
   gap: 8px;
   padding: 5px 9px;
-  color: var(--accent);
+  color: var(--ink);
   background: var(--accent-soft);
+  border: 1px solid transparent;
   border-radius: 6px;
   font-size: 11px;
+  transition: border-color .16s, color .16s;
+}
+.active-filters a:hover {
+  border-color: var(--accent-line);
+  color: var(--ink);
+}
+.active-filters a:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 2px;
 }
 .active-filters .icon {
   width: 12px;
@@ -384,3 +427,29 @@ body:not(.kind-home) .login-button {
   padding: 10px;
 }
 .listing-search .button { flex-shrink: 0; }
+@media (pointer: coarse) {
+  .category-filters a,
+  .active-filters a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .docshub .view-switch a {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (forced-colors: active) {
+  :root .docshub .category-filters a[aria-current=page],
+  :root .docshub .view-switch a[aria-current=true] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+  :root .docshub .category-filters a[aria-current=page] small {
+    color: HighlightText;
+    background: transparent;
+  }
+}

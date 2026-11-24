@@ -282,6 +282,12 @@ func TestDocsHubInteractiveUI(t *testing.T) {
 		t.Skip("opt-in browser fixture")
 	}
 	m := docsHubTheme(t)
+	if os.Getenv("NEWPRESS_DOCSHUB_UI_LIVE") == "1" {
+		m = theme.NewManager(filepath.Dir(os.Getenv("NEWPRESS_DOCSHUB_SOURCE")), "docshub", theme.WithSettingsDir(t.TempDir()))
+		if err := m.Load(); err != nil {
+			t.Fatal(err)
+		}
+	}
 	snapshot := m.SettingsSnapshot()
 	snapshot.Values["start_link"] = "/posts/getting-started"
 	snapshot.Values["advanced_link"] = "/posts/components"
@@ -294,11 +300,15 @@ func TestDocsHubInteractiveUI(t *testing.T) {
 	var identity *auth.Manager
 	if sessionFile := os.Getenv("NEWPRESS_DOCSHUB_UI_SESSION"); sessionFile != "" {
 		password := "DocsHub isolated settings UI fixture"
+		users, err := auth.NewFileUserStore("")
+		if err != nil {
+			t.Fatal(err)
+		}
 		hash, err := auth.HashPassword(password)
 		if err != nil {
 			t.Fatal(err)
 		}
-		identity, err = auth.New(auth.Config{Username: "docshub-preview", PasswordHash: hash, AbsoluteTTL: time.Hour, IdleTTL: time.Hour})
+		identity, err = auth.New(auth.Config{Username: "docshub-preview", PasswordHash: hash, Users: users, BootstrapEmail: "docshub@example.test", BootstrapDisplayName: "文档管理员", AbsoluteTTL: time.Hour, IdleTTL: time.Hour})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -316,6 +326,7 @@ func TestDocsHubInteractiveUI(t *testing.T) {
 		t.Cleanup(func() { os.Remove(sessionFile) })
 	}
 	s := New(config.Config{SiteTitle: "DocsHub", SiteTagline: "让知识更易抵达", PublicURL: "http://127.0.0.1:19107", ActiveTheme: "docshub", AdminSessionTTL: time.Hour}, docsHubContent(t), m, plugin.NewManager(t.TempDir()), identity)
+	docsHubSeedServices(t, s, 1)
 	siteSettings := s.siteSettings.Snapshot()
 	siteSettings.Settings.Discussion.RequireLogin = false
 	siteSettings.Settings.Reading.ExplorePosts = 10
@@ -329,7 +340,16 @@ func TestDocsHubInteractiveUI(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	server := &http.Server{Handler: s.routes(), ReadHeaderTimeout: 5 * time.Second}
+	handler := s.routes()
+	server := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if os.Getenv("NEWPRESS_DOCSHUB_UI_LIVE") == "1" && !strings.Contains(r.URL.Path, "assets/") && !strings.HasPrefix(r.URL.Path, "/api/") {
+			if err := m.Load(); err != nil {
+				http.Error(w, err.Error(), 500)
+				return
+			}
+		}
+		handler.ServeHTTP(w, r)
+	}), ReadHeaderTimeout: 5 * time.Second}
 	go server.Serve(listener)
 	defer server.Close()
 	t.Log("DocsHub isolated preview: http://127.0.0.1:19107/")

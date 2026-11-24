@@ -114,7 +114,7 @@
     margin-left: 27px;
     margin-right: 27px;
   }
-  .toast {
+  .docs-toast {
     left: calc(50% + 96px);
   }
 }
@@ -534,7 +534,7 @@
   .comments-section .section-heading h2 {
     font-size: 18px;
   }
-  .toast {
+  .docs-toast {
     left: 50%;
     max-width: calc(100% - 32px);
     width: max-content;
@@ -719,7 +719,7 @@
   .comments-section,
   .copy-code,
   .article-meta button,
-  .toast,
+  .docs-toast,
   .skip-link {
     display: none !important;
   }
@@ -865,6 +865,7 @@
     display: none;
   }
   .sort-form {
+    --choice-height: 44px;
     gap: 6px;
   }
   .sort-form select {
@@ -872,7 +873,8 @@
     font-size: 12px;
   }
   .view-switch a {
-    width: 29px;
+    width: 36px;
+    height: 36px;
   }
   [data-view=list] .tutorial-card {
     grid-template-columns: 110px minmax(0, 1fr);

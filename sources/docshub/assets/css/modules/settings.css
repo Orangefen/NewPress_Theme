@@ -134,7 +134,7 @@ html[data-reduce-motion=true] :is(.tutorial-card, .button, .series-card):hover {
   .docshub-nav-compact .nav-label {
     margin-top: 10px;
   }
-  .toast {
+  .docs-toast {
     left: calc(50% + var(--sidebar) / 2);
   }
 }

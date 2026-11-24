@@ -6,6 +6,7 @@
     {{with index .Images .Post.CoverURL}}{{if .CardSrc}}<img src="{{.CardSrc}}"{{if .CardSrcSet}} srcset="{{.CardSrcSet}}" sizes="(max-width: 600px) 90vw, (max-width: 1000px) 40vw, 22vw"{{end}} alt="" width="456" height="168" loading="lazy">{{else}}<img src="{{assetOr $.Post.CoverURL $fallback}}" alt="" width="456" height="168" loading="lazy">{{end}}{{else}}<img src="{{assetOr .Post.CoverURL $fallback}}" alt="" width="456" height="168" loading="lazy">{{end}}
   </a>{{end}}
   <div class="tutorial-body">
+    {{if .Post.Pinned}}<span class="docs-pin">{{template "service-icon" "pin"}}置顶</span>{{end}}{{template "article-badge-inline" .Post.ArticleBadge}}
     {{if index .Settings "show_card_category"}}<span class="category-badge">{{if .Post.Category}}{{.Post.Category}}{{else}}教程{{end}}</span>{{end}}
     <h3><a href="{{.Post.URL}}">{{.Post.Title}}</a></h3>
     {{if and (index .Settings "show_card_excerpt") .Post.Excerpt}}<p>{{.Post.Excerpt}}</p>{{end}}

@@ -25,6 +25,23 @@ export function initNavigation() {
   window.addEventListener('hashchange', syncCurrent);
   window.addEventListener('pageshow', syncCurrent);
 
+  const dock = $('.docs-mobile-nav');
+  const syncDock = () => {
+    if (!dock) return;
+    const links = $$('a[href]', dock);
+    let selected, score = -1;
+    for (const link of links) {
+      const candidate = navigationMatch(link.getAttribute('href'), location.href);
+      if (candidate && candidate.score > score) { selected = link; score = candidate.score; }
+    }
+    if (!selected) selected = links.find(link => (link.dataset.navKinds || '').split(' ').includes(document.body.dataset.pageKind));
+    links.forEach(link => { if (link === selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+  };
+  window.ChunnelAccountNav = syncDock;
+  window.addEventListener('popstate', syncDock);
+  window.addEventListener('pageshow', syncDock);
+  syncDock();
+
   const toggle = $('[data-menu-toggle]'), scrim = $('[data-menu-close]'), shell = $('.site-shell');
   const mobile = window.matchMedia('(max-width: 760px)');
   let isOpen = false, previousFocus;
@@ -38,6 +55,7 @@ export function initNavigation() {
     toggle?.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
     if (scrim) scrim.hidden = !open;
     if (shell) shell.inert = open;
+    if (dock) dock.inert = open;
     if (sidebar) {
       sidebar.inert = mobile.matches && !open;
       if (open) {
@@ -57,7 +75,7 @@ export function initNavigation() {
   window.addEventListener('pageshow', () => setMenu(false, false));
   setMenu(false, false);
 
-  const menus = $$('.topbar-dropdown');
+  const menus = $$('.topbar-dropdown,.docs-mobile-group');
   menus.forEach(menu => menu.addEventListener('toggle', () => { if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; }); }));
   document.addEventListener('click', event => menus.forEach(menu => { if (!menu.contains(event.target)) menu.open = false; }));
   document.addEventListener('keydown', event => {

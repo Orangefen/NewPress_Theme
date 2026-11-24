@@ -184,7 +184,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "header",
-        "control": "text",
+        "control": "image",
         "order": 0
       }
     },
@@ -291,7 +291,8 @@
         "order": 80
       },
       "format": "uri-reference",
-      "description": "留空隐藏页眉联系按钮。默认进入首页联系区；联系区关闭时使用合作按钮的直接入口。"
+      "description": "留空隐藏页眉联系按钮。默认进入首页联系区；联系区关闭时使用合作按钮的直接入口。",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "footer_background": {
       "type": "string",
@@ -683,7 +684,8 @@
         "order": 100
       },
       "format": "uri-reference",
-      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。"
+      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "hero_image": {
       "type": "string",
@@ -692,7 +694,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "hero",
-        "control": "text",
+        "control": "image",
         "order": 110
       },
       "description": "填写媒体库图片地址；留空使用内置建筑背景。建议约 2.09:1 的横向照片。",
@@ -708,7 +710,7 @@
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
       "x-newpress": {
         "group": "hero",
-        "control": "text",
+        "control": "image",
         "order": 120
       }
     },
@@ -779,7 +781,8 @@
         "order": 180
       },
       "format": "uri-reference",
-      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。"
+      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "second_image": {
       "type": "string",
@@ -791,7 +794,7 @@
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
       "x-newpress": {
         "group": "hero",
-        "control": "text",
+        "control": "image",
         "order": 190
       }
     },
@@ -862,7 +865,8 @@
         "order": 250
       },
       "format": "uri-reference",
-      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。"
+      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "third_image": {
       "type": "string",
@@ -874,7 +878,7 @@
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
       "x-newpress": {
         "group": "hero",
-        "control": "text",
+        "control": "image",
         "order": 260
       }
     },
@@ -919,7 +923,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "about",
-        "control": "text",
+        "control": "image",
         "order": 20
       },
       "description": "填写媒体库图片地址；留空使用内置建筑照片。第二张轮播未单独设置图片时也使用此图。",
@@ -947,7 +951,8 @@
         "order": 40
       },
       "format": "uri-reference",
-      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。"
+      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "facts_title": {
       "type": "string",
@@ -1216,7 +1221,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "innovation",
-        "control": "text",
+        "control": "image",
         "order": 20
       },
       "description": "留空使用内置山峦背景；第三张轮播未单独设置图片时也使用此图。",
@@ -1244,7 +1249,8 @@
         "order": 40
       },
       "format": "uri-reference",
-      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。"
+      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "business_title": {
       "type": "string",
@@ -1301,7 +1307,8 @@
         "order": 40
       },
       "description": "发布企业介绍页面后，可填写对应的 /pages/页面别名。",
-      "format": "uri-reference"
+      "format": "uri-reference",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "business_2_title": {
       "type": "string",
@@ -1336,7 +1343,8 @@
         "order": 70
       },
       "description": "发布企业介绍页面后，可填写对应的 /pages/页面别名。",
-      "format": "uri-reference"
+      "format": "uri-reference",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "business_3_title": {
       "type": "string",
@@ -1371,7 +1379,8 @@
         "order": 100
       },
       "description": "发布企业介绍页面后，可填写对应的 /pages/页面别名。",
-      "format": "uri-reference"
+      "format": "uri-reference",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "news_title": {
       "type": "string",
@@ -1439,7 +1448,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "partners",
-        "control": "text",
+        "control": "image",
         "order": 30
       },
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
@@ -1480,7 +1489,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "partners",
-        "control": "text",
+        "control": "image",
         "order": 60
       },
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
@@ -1521,7 +1530,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "partners",
-        "control": "text",
+        "control": "image",
         "order": 90
       },
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
@@ -1562,7 +1571,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "partners",
-        "control": "text",
+        "control": "image",
         "order": 120
       },
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
@@ -1603,7 +1612,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "partners",
-        "control": "text",
+        "control": "image",
         "order": 150
       },
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
@@ -1644,7 +1653,7 @@
       "maxLength": 2048,
       "x-newpress": {
         "group": "partners",
-        "control": "text",
+        "control": "image",
         "order": 180
       },
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
@@ -1837,7 +1846,8 @@
         "order": 30
       },
       "format": "uri-reference",
-      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。"
+      "description": "留空隐藏此按钮。可填写企业页面地址；指向已关闭首页区块的按钮会自动隐藏，联系区关闭时转到直接联系入口。",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "contact_title": {
       "type": "string",
@@ -1883,7 +1893,8 @@
         "order": 30
       },
       "description": "留空时根据核心模块状态进入在线留言或用户中心。可填写企业联系页面或 HTTPS 链接。",
-      "format": "uri-reference"
+      "format": "uri-reference",
+      "pattern": "^$|^(https?://[^\\s\\\\]+|/[^/\\s\\\\][^\\s\\\\]*|/)$"
     },
     "contact_details_location": {
       "type": "string",
@@ -1989,7 +2000,7 @@
       "pattern": "^$|^(https?://[^\\s]+|/[^/#\\s][^\\s]*)$",
       "x-newpress": {
         "group": "contact_details",
-        "control": "text",
+        "control": "image",
         "order": 60
       }
     },

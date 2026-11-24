@@ -27,5 +27,5 @@
 {{else if eq . "menu"}}<path d="M3 6h18M3 12h18M3 18h18"/>
 {{else if eq . "close"}}<path d="m6 6 12 12M6 18 18 6"/>
 {{else if eq . "copy"}}<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>
-{{else}}<circle cx="12" cy="12" r="8"/><path d="m9 12 2 2 4-4"/>{{end}}</svg>{{end}}
+{{else}}<use href="#icon-{{.}}"/>{{end}}</svg>{{end}}
 {{define "logo"}}<svg class="brand-mark" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M17 3a4 4 0 0 1 7 0l11 24a4 4 0 0 1-7 3L17 10 7 31H1L17 3Z" fill="#5891ff"/><path d="m18.2 10 7.6 16H16l-3.1 6h18.3a4 4 0 0 0 3.6-5.7L24 3a4 4 0 0 0-6.9 0L15 7l3.2 3Z" fill="url(#brand-glass)"/><defs><linearGradient id="brand-glass" x1="19" y1="5" x2="30" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#86b7ff"/><stop offset=".55" stop-color="#b1c7ff"/><stop offset="1" stop-color="#7855ec"/></linearGradient></defs></svg>{{end}}

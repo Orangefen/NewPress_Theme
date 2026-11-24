@@ -6,7 +6,7 @@
   {{range .Comments.Items}}{{template "comment-item" .}}{{else}}<p class="comments-empty">暂无评论{{if .Comments.Open}}，欢迎分享你的使用经验。{{else}}。{{end}}</p>{{end}}
   {{if or .Comments.PreviousURL .Comments.NextURL}}<nav class="pagination" aria-label="评论分页">{{if .Comments.PreviousURL}}<a rel="prev" href="{{.Comments.PreviousURL}}">上一页</a>{{end}}<span>第 {{.Comments.Page}} / {{.Comments.Pages}} 页</span>{{if .Comments.NextURL}}<a rel="next" href="{{.Comments.NextURL}}">下一页</a>{{end}}</nav>{{end}}
   {{if and .Comments.Open (not .Comments.LoginRequired)}}
-  <form class="comment-form" id="comment-form" data-comment-form action="/posts/{{.Post.Slug}}/comments" method="post">
+  <form class="comment-form" id="comment-form" data-comment-form action="{{.Comments.FormURL}}" method="post">
     <input type="hidden" name="form_token" value="{{.Comments.FormToken}}"><input type="hidden" name="parent_id" value="{{.Comments.Form.ParentID}}"><input type="hidden" name="website" value="">
     <div class="reply-context" data-reply-context hidden><span data-reply-label></span><button type="button" data-reply-cancel>取消回复 {{template "icon" "close"}}</button></div>
     {{if .Comments.AccountName}}<input type="hidden" name="author_name" value=""><input type="hidden" name="email" value=""><p class="comment-identity">{{template "icon" "user"}}以 <strong>{{.Comments.AccountName}}</strong> 的身份发表评论</p>{{else}}

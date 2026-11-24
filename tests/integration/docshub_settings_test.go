@@ -115,14 +115,14 @@ func TestDocsHubSettingsPersistenceAndValidation(t *testing.T) {
 			}
 		})
 	}
-	legacy := `{"schema":1,"theme":"docshub","theme_version":"1.1.0","values":{"accent":"#336699","hero_title":"已有文档","show_tutorials":false,"start_link":"/posts/start"}}`
-	old, fields, err := m.ImportSettingsRevision(strings.NewReader(legacy), m.SettingsSnapshot().Revision)
-	if err != nil || len(fields) != 0 {
-		t.Fatal(fields, err)
-	}
-	for key, want := range map[string]any{"accent": "#336699", "hero_title": "已有文档", "show_tutorials": false, "start_link": "/posts/start", "show_toc": true, "default_color_mode": "light", "list_default_view": "grid"} {
-		if old.Values[key] != want {
-			t.Fatalf("legacy %s=%v want %v", key, old.Values[key], want)
+	for _, key := range []string{"home_custom_title", "home_custom_html", "home_custom_surface", "home_custom_visibility"} {
+		candidate := m.SettingsSnapshot().Values
+		if _, exists := candidate[key]; exists {
+			t.Fatalf("retired singleton setting remains: %s", key)
+		}
+		candidate[key] = "retired"
+		if _, _, _, fields := m.PreviewSettings(candidate); fields[key] == "" {
+			t.Fatalf("retired singleton setting accepted: %s", key)
 		}
 	}
 }
@@ -149,20 +149,23 @@ func TestDocsHubSettingsAdminFormAndPreview(t *testing.T) {
 	if page.Code != 200 {
 		t.Fatal("settings page", page.Code)
 	}
-	fieldCount := 0
-	for _, group := range m.SettingsSnapshot().Groups {
+	// Homepage module fields are shown in their module panels.
+	for _, group := range withoutHomeSettings(m.SettingsSnapshot().Groups) {
 		if !strings.Contains(page.Body.String(), group.Title) {
 			t.Fatalf("group absent %s", group.Title)
 		}
 		for _, field := range group.Fields {
-			fieldCount++
 			if !strings.Contains(page.Body.String(), `name="`+field.Key+`"`) {
 				t.Fatalf("control absent %s", field.Key)
 			}
 		}
 	}
-	if fieldCount != len(m.SettingsSnapshot().Values) {
-		t.Fatal("settings controls incomplete", fieldCount, len(m.SettingsSnapshot().Values))
+	// Layout visibility and custom blocks are carried by hidden fields rather
+	// than duplicated in the visible settings groups.
+	for key := range m.SettingsSnapshot().Values {
+		if !strings.Contains(page.Body.String(), `name="`+key+`"`) {
+			t.Fatalf("settings form drops %s", key)
+		}
 	}
 	form := url.Values{"action": {"save"}, "csrf_token": {principal.CSRFToken}, "revision": {m.SettingsSnapshot().Revision}}
 	for key, value := range m.SettingsSnapshot().Values {

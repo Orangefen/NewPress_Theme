@@ -16,11 +16,12 @@
   {{$utility := index .Navigation "utility"}}{{if and (ne (index .Settings "show_utility_navigation") false) (or (not $utility.Configured) $utility.Items)}}<div class="nav-divider"></div><p class="nav-label">更多</p>
   <nav class="secondary-nav" aria-label="更多资源">
     {{if $utility.Configured}}{{range $utility.Items}}{{template "nav-item" .}}{{end}}{{else}}
-    <a data-nav-link href="{{index .Settings "community_link"}}">{{template "icon" "chat"}}<span>社区交流</span></a>
+    {{if or (index .Modules "community") (ne .Settings.community_link "/community/")}}<a data-nav-link href="{{index .Settings "community_link"}}">{{template "icon" "chat"}}<span>社区交流</span></a>{{end}}
     <a data-nav-link href="{{index .Settings "projects_link"}}">{{template "icon" "box"}}<span>开源项目</span></a>
     <a data-nav-link href="{{index .Settings "about_link"}}">{{template "icon" "user"}}<span>关于我们</span></a>
     {{end}}
   </nav>{{end}}
+  {{template "service-navigation" .}}
   {{if ne (index .Settings "allow_color_switch") false}}<div class="appearance-controls" data-appearance-controls hidden><div class="nav-divider"></div>
   <div class="color-switch" role="group" aria-label="外观模式"><button type="button" data-color-mode="light" aria-label="浅色模式" title="浅色模式" aria-pressed="false">{{template "icon" "sun"}}</button><button type="button" data-color-mode="dark" aria-label="深色模式" title="深色模式" aria-pressed="false">{{template "icon" "moon"}}</button><button type="button" data-color-mode="system" aria-label="跟随系统" title="跟随系统" aria-pressed="false"><span>自动</span></button></div></div>{{end}}
 </aside>{{end}}

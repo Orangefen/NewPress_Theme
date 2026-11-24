@@ -320,8 +320,8 @@
   stroke-width: 2;
 }
 .row-1 .document-icon {
-  background: #e5f9f1;
-  color: #09c58b;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .row-2 .document-icon {
   background: #f3edff;
@@ -591,6 +591,8 @@
 .footer-custom pre { max-width: 100%; overflow: auto; white-space: pre-wrap; }
 .site-footer .footer-registration { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 20px; line-height: 1.8; }
 .footer-registration a { max-width: 100%; overflow-wrap: anywhere; }
+.footer-registration a { display: inline-flex; align-items: center; gap: 6px; }
+.footer-registration .police-record-badge { display: block; width: 20px; height: 20px; flex: 0 0 auto; object-fit: contain; }
 
 /* Editable homepage copy must remain readable at every supported width. */
 .kind-home .hero {

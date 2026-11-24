@@ -115,7 +115,7 @@ html[data-mode=dark] .document-icon {
   background: #22345b;
 }
 html[data-mode=dark] .row-1 .document-icon {
-  background: #193e38;
+  background: var(--accent-soft);
 }
 html[data-mode=dark] .row-2 .document-icon {
   background: #30214e;
@@ -156,8 +156,8 @@ html[data-mode=dark] .comment-form textarea {
   border-color: #37415b;
 }
 html[data-mode=dark] .empty-icon,
-html[data-mode=dark] .category-filters [aria-current=page] {
-  background: #263858;
+html[data-mode=dark] .category-filters a[aria-current=page] {
+  background: var(--accent-soft);
 }
 html[data-mode=dark] .error-number {
   color: #293c65;
@@ -179,7 +179,7 @@ html[data-mode=dark] .sidebar [data-nav-link][aria-current] {
   background: var(--accent-soft);
   border-color: var(--accent-line);
 }
-html[data-mode=dark] .category-filters [aria-current],
+html[data-mode=dark] .category-filters a[aria-current=page],
 html[data-mode=dark] .empty-icon {
   background: var(--accent-soft);
 }

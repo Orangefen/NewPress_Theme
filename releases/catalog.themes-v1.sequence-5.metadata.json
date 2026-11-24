@@ -1,0 +1,18 @@
+{
+  "theme/nexora@1.1.1": {
+    "notes": "Nexora 1.1.1：移除裸片段 CTA 自动转换，只接受完整站内路径或 HTTP(S) 地址；图片设置明确使用图片控件。保留当前企业官网模块与 public/v1 边界，不声明旧设置自动升级或回退兼容。",
+    "release": {
+      "channel": "stable",
+      "published_at": "2026-11-24T05:20:13Z",
+      "data_compatible": false
+    }
+  },
+  "theme/docshub@2.0.2": {
+    "notes": "DocsHub 2.0.2：发布当前文档、社区、商城及个人中心主题，统一 236 项设置。移除四个单例 HTML 兼容字段，自定义内容仅使用 home_custom_blocks；图片控件明确声明，接入页加载当前注册脚本。需要配套当前核心，不转换旧设置。",
+    "release": {
+      "channel": "stable",
+      "published_at": "2026-11-24T05:20:13Z",
+      "data_compatible": false
+    }
+  }
+}

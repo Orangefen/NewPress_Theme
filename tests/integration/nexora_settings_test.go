@@ -123,16 +123,23 @@ func TestNexoraSettingsRoundTripAndPreviewIsolation(t *testing.T) {
 	}
 }
 
-func TestNexoraSettingsLegacyImportPreservesContentAndAddsDefaults(t *testing.T) {
+func TestNexoraSettingsCurrentImportPreservesContent(t *testing.T) {
 	manager := nexoraFixtureTheme(t)
-	legacy := `{"schema":1,"theme":"nexora","theme_version":"1.0.0","values":{"accent":"#446688","hero_title":"原站点标题","hero_link":"/pages/company","show_hero":false,"show_about":false,"contact_action_url":"https://example.test/contact"}}`
-	snapshot, fields, err := manager.ImportSettingsRevision(strings.NewReader(legacy), manager.SettingsSnapshot().Revision)
-	if err != nil || len(fields) != 0 {
-		t.Fatalf("legacy settings import failed: %v %v", fields, err)
+	values := manager.SettingsSnapshot().Values
+	for key, value := range map[string]any{"accent": "#446688", "hero_title": "当前站点标题", "hero_link": "/pages/company", "show_hero": false, "show_about": false, "contact_action_url": "https://example.test/contact"} {
+		values[key] = value
 	}
-	for key, want := range map[string]any{"accent": "#446688", "hero_title": "原站点标题", "hero_link": "/pages/company", "show_hero": false, "show_about": false, "contact_action_url": "https://example.test/contact", "home_sequence": "classic", "heading_font": "serif", "hero_mode": "carousel", "hero_autoplay": false, "show_facts": false, "show_partners": false, "show_faq": false, "card_image": true, "article_toc": true, "contact_details_location": "hidden"} {
+	payload, err := json.Marshal(map[string]any{"schema": 1, "theme": "nexora", "theme_version": manager.Active().Version, "values": values})
+	if err != nil {
+		t.Fatal(err)
+	}
+	snapshot, fields, err := manager.ImportSettingsRevision(bytes.NewReader(payload), manager.SettingsSnapshot().Revision)
+	if err != nil || len(fields) != 0 {
+		t.Fatalf("current settings import failed: %v %v", fields, err)
+	}
+	for key, want := range values {
 		if snapshot.Values[key] != want {
-			t.Fatalf("legacy import %s = %v, want %v", key, snapshot.Values[key], want)
+			t.Fatalf("current import %s = %v, want %v", key, snapshot.Values[key], want)
 		}
 	}
 	if len(snapshot.Values) > 200 {
@@ -142,7 +149,7 @@ func TestNexoraSettingsLegacyImportPreservesContentAndAddsDefaults(t *testing.T)
 		t.Fatal(err)
 	}
 	if current := manager.SettingsSnapshot(); !reflect.DeepEqual(current.Values, snapshot.Values) {
-		t.Fatal("legacy defaults changed after reload")
+		t.Fatal("current settings changed after reload")
 	}
 }
 
@@ -161,6 +168,7 @@ func TestNexoraSettingsRejectInvalidValuesWithoutWriting(t *testing.T) {
 		{"contact_map_url", "javascript:alert(1)"}, {"contact_qr_image", "data:image/svg+xml,example"}, {"social_1_url", "//outside.example.test/"},
 		{"second_image", "https://example.test/%ZZ"}, {"third_image", "/media/image\nnext.jpg"}, {"hero_mobile_image", "vbscript:alert(1)"},
 		{"comments_intro", strings.Repeat("字", 301)}, {"motion_enabled", "false"}, {"unknown_nexora_setting", true},
+		{"hero_link", "#about"}, {"contact_action_url", "#contact"},
 	}
 	for index, tc := range cases {
 		t.Run(fmt.Sprintf("%02d_%s", index, tc.key), func(t *testing.T) {

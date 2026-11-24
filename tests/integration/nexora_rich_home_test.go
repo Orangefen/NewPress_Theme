@@ -155,7 +155,7 @@ func TestNexoraRichHomeLinksFollowAvailableContent(t *testing.T) {
 			t.Run(module+"/"+state, func(t *testing.T) {
 				values := map[string]any{
 					"show_hero": false, "show_contact": false, "show_" + module: state != "disabled",
-					"hero_link": "#" + module, "hero_button": "目标区块按钮", "contact_action_url": "#" + module,
+					"hero_link": "/#" + module, "hero_button": "目标区块按钮", "contact_action_url": "/#" + module,
 				}
 				if state != "empty" {
 					for key, value := range entries {
@@ -165,7 +165,7 @@ func TestNexoraRichHomeLinksFollowAvailableContent(t *testing.T) {
 				body := renderNexoraRichHome(t, manager, values)
 				hasLink := strings.Contains(body, `href="/#`+module+`"`)
 				if hasLink != (state == "complete") || strings.Contains(body, `href="#`+module+`"`) {
-					t.Fatal("module action is missing, unavailable, or not normalized to the homepage")
+					t.Fatal("module action does not match the available homepage content")
 				}
 				if state != "complete" && (!strings.Contains(body, `href="/feedback/"`) || strings.Contains(body, "目标区块按钮")) {
 					t.Fatal("missing content must hide its CTA and use the contact fallback")

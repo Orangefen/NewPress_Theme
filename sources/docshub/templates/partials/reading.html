@@ -6,7 +6,7 @@
 <aside class="article-aside">
   {{if index .Settings "show_toc"}}<nav class="table-of-contents" aria-label="本页目录" data-toc hidden><p>本页目录</p><ol data-toc-list></ol></nav>{{end}}
   {{if and (index .Modules "series") (index .Settings "show_reading_series")}}{{range .ReadingSeries}}<div class="reading-series-summary"><span>正在阅读</span><a href="{{.Series.URL}}">{{.Series.Title}}</a><small>第 {{.Position}} / {{.Series.Count}} 篇</small></div>{{end}}{{end}}
-  {{if index .Settings "show_reading_help"}}<a class="reading-help" href="{{index .Settings "community_link"}}">{{template "icon" "chat"}}{{index .Settings "reading_help_label"}} {{template "icon" "arrow"}}</a>{{end}}
+  {{if and (index .Settings "show_reading_help") (or (index .Modules "community") (ne .Settings.community_link "/community/"))}}<a class="reading-help" href="{{index .Settings "community_link"}}">{{template "icon" "chat"}}{{index .Settings "reading_help_label"}} {{template "icon" "arrow"}}</a>{{end}}
   {{if index .Settings "show_reading_back_to_top"}}<a class="back-top" href="#main">返回顶部 ↑</a>{{end}}
 </aside>
 {{end}}
