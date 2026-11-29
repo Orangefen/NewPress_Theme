@@ -50,7 +50,7 @@ func TestNexoraPublicTheme(t *testing.T) {
 	h := s.routes()
 	for _, route := range []string{"/", "/explore/", "/explore/?q=not-found-query", "/posts/welcome-to-newpress", "/pages/company", "/account/", "/admin/"} {
 		w := httptest.NewRecorder()
-		r := httptest.NewRequest("GET", route, nil)
+		r := httptest.NewRequest("GET", "https://example.test"+route, nil)
 		r.RemoteAddr = "127.0.0.1:1234"
 		h.ServeHTTP(w, r)
 		if w.Code != http.StatusOK || strings.Contains(w.Body.String(), "#ZgotmplZ") || strings.Contains(w.Body.String(), "<no value>") {

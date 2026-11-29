@@ -164,7 +164,7 @@ func TestDocsHubServiceRoutesAndAssets(t *testing.T) {
 		}
 	}
 	assets := map[string]bool{}
-	routes := []string{"/account/", "/account/access/", "/account/access/?flow=recover", "/account/?view=profile", "/account/?view=notifications", "/account/?view=wallet", "/account/?view=progression", "/account/?view=identity", "/billing/", "/shop/", "/shop/orders/", "/shop/product/handbook/", "/questions/", "/questions/?status=open", "/questions/1/", "/questions/new/", "/community/", "/community/developers/", "/community/developers/topics/1", "/feedback/", "/feedback/docs/", "/feedback/docs/?view=roadmap", "/feedback/docs/items/1", "/links/", "/links/developers/", "/links/developers/?style=list", "/flash/", "/flash/docs-update/", "/flash/submit/", "/tools/", "/tools/device-mockup/"}
+	routes := []string{"/account/", "/account/access/", "/account/access/?flow=recover", "/account/?view=profile", "/account/?view=notifications", "/account/?view=wallet", "/account/?view=progression", "/account/?view=identity", "/billing/", "/shop/", "/shop/orders/", "/shop/product/handbook/", "/questions/", "/questions/?status=open", "/questions/1/", "/questions/new/", "/community/", "/community/developers/", "/community/developers/topics/1", "/feedback/", "/feedback/docs/", "/feedback/docs/?view=roadmap", "/feedback/docs/items/1", "/links/", "/links/developers/", "/links/developers/?style=list", "/flash/", "/flash/docs-update/", "/flash/submit/"}
 	routes = append(routes, "/announcements/", "/announcements/1/", "/announcements/?scope=pinned", "/announcements/?q=missing")
 	for _, signedIn := range []bool{false, true} {
 		for _, route := range routes {

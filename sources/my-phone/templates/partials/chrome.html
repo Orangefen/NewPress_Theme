@@ -84,7 +84,7 @@
     {{if .Integrations.FooterHTML}}<div>{{safeHTML .Integrations.FooterHTML}}</div>{{end}}
     {{if .Integrations.ICPNumber}}<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{{.Integrations.ICPNumber}}</a>{{end}}
     {{if .Integrations.PoliceNumber}}<a href="{{.Integrations.PoliceURL}}" target="_blank" rel="noopener noreferrer">{{.Integrations.PoliceNumber}}</a>{{end}}
-    {{if not .Integrations.FooterHideCredit}}<span>由 NewPress 提供支持</span>{{end}}
+    {{if not .Integrations.FooterHideCredit}}<span><a href="https://github.com/chunyangnet/newpress" target="_blank" rel="noopener noreferrer">由 NewPress 提供支持</a></span>{{end}}
   </div>
   {{end}}
 </footer>

@@ -14,8 +14,8 @@ function syncRecoveryState(root) {
   const unavailable = root.dataset.registrationReady === 'true' &&
     recoverFlow.getAttribute('aria-pressed') === 'true' && recovery.hidden && reset.hidden &&
     intro.textContent === recoverIntro;
-  intro.hidden = unavailable;
-  notice.hidden = !unavailable;
+  if (intro.hidden !== unavailable) intro.hidden = unavailable;
+  if (notice.hidden !== !unavailable) notice.hidden = !unavailable;
 }
 
 export function initAccessState(doc, win) {

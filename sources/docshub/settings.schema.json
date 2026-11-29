@@ -139,7 +139,7 @@
     "tools_link": {
       "type": "string",
       "title": "开发工具链接",
-      "default": "/tools/",
+      "default": "/explore/",
       "maxLength": 2048,
       "x-newpress": {
         "group": "links",
@@ -1615,16 +1615,6 @@
     "show_shop_navigation": {
       "type": "boolean",
       "title": "显示学习资源商城入口",
-      "default": true,
-      "x-newpress": {
-        "group": "services",
-        "control": "toggle",
-        "order": 220
-      }
-    },
-    "show_tools_navigation": {
-      "type": "boolean",
-      "title": "显示在线工具入口",
       "default": true,
       "x-newpress": {
         "group": "services",

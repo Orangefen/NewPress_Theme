@@ -1,6 +1,6 @@
 # DocsHub 2.0.2 主题设置
 
-DocsHub 提供 22 组、236 个设置，覆盖外观、导航、首页、文档列表、阅读、系列、讨论提示和页脚。进入后台「外观与主题」(`/admin/appearance/`)，调整后点击「保存更改」。预览不会保存设置；导出、导入和恢复默认值使用 NewPress 的统一设置流程。
+DocsHub 提供 22 组、235 个设置，覆盖外观、导航、首页、文档列表、阅读、系列、讨论提示和页脚。进入后台「外观与主题」(`/admin/appearance/`)，调整后点击「保存更改」。预览不会保存设置；导出、导入和恢复默认值使用 NewPress 的统一设置流程。
 
 默认值和校验范围以 [settings.schema.json](settings.schema.json) 为准。配置使用当前声明的字段，未知字段会拒绝。配置由核心保存到数据目录下的 `theme-settings/docshub.json`；日常修改通过后台完成。
 
@@ -95,7 +95,7 @@ DocsHub 提供 22 组、236 个设置，覆盖外观、导航、首页、文档�
 
 ## 2.0.2 服务与高级首页
 
-`show_service_navigation` 控制侧栏的学习与协作入口；问答、圈子、快讯、反馈、链接和系列还受核心模块开关约束。`show_shop_navigation`、`show_tools_navigation` 单独控制资源商城与工具入口。页面权限、支付、评论、内容审核、邮箱验证均由核心决定；隐藏入口不会关闭服务。
+`show_service_navigation` 控制侧栏的学习与协作入口；问答、圈子、快讯、反馈、链接和系列还受核心模块开关约束。`show_shop_navigation` 单独控制资源商城入口。宣传截图由核心后台提供，仅管理员可用。页面权限、支付、评论、内容审核、邮箱验证均由核心决定；隐藏入口不会关闭服务。
 
 `use_home_layout` 默认关闭，保留原有文档首页。在「外观与主题 → 可视化布局」开启后，使用核心 `home-layout/v1`，调整顶部、主栏、侧栏的模块顺序、设备可见性和间距。模块包括导读、分类、轮播、搜索横幅、文档流、系列、小组、签到、公告、作者、标签与统计。配置为「隐藏」的模块不输出；缺少实际内容或核心服务未开放时，相应模块不会出现。
 
@@ -226,7 +226,7 @@ DocsHub 提供 22 组、236 个设置，覆盖外观、导航、首页、文档�
 | `advanced_link` | 进阶教程链接 | /explore/?q=进阶 | 最长 2048 字符 |
 | `api_link` | API 参考链接 | /explore/?q=API | 最长 2048 字符 |
 | `practice_link` | 最佳实践链接 | /explore/?q=实战 | 最长 2048 字符 |
-| `tools_link` | 开发工具链接 | /tools/ | 最长 2048 字符 |
+| `tools_link` | 开发工具链接 | /explore/ | 最长 2048 字符 |
 | `faq_link` | 常见问题链接 | /explore/?q=常见问题 | 最长 2048 字符 |
 | `changelog_link` | 更新日志链接 | /explore/?q=更新 | 最长 2048 字符 |
 | `community_link` | 社区入口链接 | /community/ | 最长 2048 字符 |
@@ -292,7 +292,6 @@ DocsHub 提供 22 组、236 个设置，覆盖外观、导航、首页、文档�
 | 字段 | 用途 | 默认值 | 允许值 / 范围 |
 |---|---|---|---|
 | `show_shop_navigation` | 显示学习资源商城入口 | true | 空 |
-| `show_tools_navigation` | 显示在线工具入口 | true | 空 |
 | `show_service_navigation` | 显示服务导航 | true | 空 |
 | `show_home_services` | 首页学习与服务入口 | true | 空 |
 

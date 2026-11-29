@@ -59,7 +59,7 @@
 
 ## 验证
 
-设置校验使用真实主题 Manager，覆盖表单类型转换、隔离预览、版本冲突、保存、导出、重置、导入和重载。核心的[当前设置契约回归](../../../newpress/internal/theme/current_settings_contract_test.go) 检查全部 CTA 字段接受完整站内路径或 HTTP(S) 地址，拒绝旧格式的裸片段链接。
+设置校验使用真实主题 Manager，覆盖表单类型转换、隔离预览、版本冲突、保存、导出、重置、导入和重载，见本仓库的[设置集成测试](../../tests/integration/nexora_settings_test.go)。CTA 字段要求完整站内路径或 HTTP(S) 地址，拒绝旧格式的裸片段链接。
 
 ```sh
 python scripts/check_core.py --core ../newpress --theme nexora

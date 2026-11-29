@@ -8,7 +8,6 @@
 {{if index .Modules "flash"}}<a data-nav-link data-nav-kinds="flash flash-single flash-submit" href="/flash/"{{if eq .Kind "flash"}} aria-current="page"{{end}}>{{template "service-icon" "newspaper"}}<span>技术快讯</span></a>{{end}}
 {{if index .Modules "links"}}<a data-nav-link data-nav-kinds="links" href="/links/"{{if eq .Kind "links"}} aria-current="page"{{end}}>{{template "service-icon" "external-link"}}<span>开发者导航</span></a>{{end}}
 {{if index .Settings "show_shop_navigation"}}<a data-nav-link data-nav-kinds="shop" href="/shop/"{{if eq .Kind "shop"}} aria-current="page"{{end}}>{{template "service-icon" "package"}}<span>学习资源</span></a>{{end}}
-{{if index .Settings "show_tools_navigation"}}<a data-nav-link data-nav-kinds="tools device-mockup" href="/tools/"{{if eq .Kind "tools"}} aria-current="page"{{end}}>{{template "service-icon" "wrench"}}<span>在线工具</span></a>{{end}}
 </nav>{{end}}
 {{end}}
 

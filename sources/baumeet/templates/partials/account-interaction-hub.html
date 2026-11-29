@@ -8,7 +8,7 @@
     </header>
     <nav class="filter-tabs interaction-tabs" aria-label="通知类型" data-notification-tabs>
       <button class="is-active" type="button" data-notification-filter="all" aria-pressed="true">全部</button>
-      <button type="button" data-notification-filter="interaction" aria-pressed="false">私信</button>
+      {{if index $.Modules "messaging"}}<button type="button" data-notification-filter="interaction" aria-pressed="false">私信</button>{{end}}
       <button type="button" data-notification-filter="activity" aria-pressed="false">动态</button>
       <button type="button" data-notification-filter="unread" aria-pressed="false">未读</button>
     </nav>
@@ -20,6 +20,7 @@
   </section>
 </dialog>
 
+{{if index $.Modules "messaging"}}
 <dialog class="ui-drawer interaction-drawer message-drawer" id="message-drawer" hidden data-drawer aria-labelledby="message-drawer-title">
   <div class="drawer-backdrop" data-drawer-close></div>
   <section>
@@ -36,11 +37,12 @@
     </div>
   </section>
 </dialog>
+{{end}}
 
 
 <dialog class="ui-modal interaction-login" id="account-login-modal" hidden data-modal aria-labelledby="account-login-title">
   <div class="modal-backdrop" data-modal-close></div>
-  <section><button class="modal-close" type="button" data-modal-close aria-label="关闭登录">{{template "account-icon" "x"}}</button><span class="modal-icon">{{template "account-icon" "user-round"}}</span><h2 id="account-login-title">登录 {{.Site.Title}}</h2><p class="login-description">登录后管理收藏、关注和私信。</p><form data-social-login><label>用户名 / 邮箱 / 手机号<input name="username" autocomplete="username" required maxlength="320" autofocus placeholder="输入用户名、邮箱或手机号"></label><label>密码<span class="password-input"><input name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="输入密码"><button type="button" data-password-toggle aria-label="显示密码" title="显示密码">{{template "account-icon" "eye"}}</button></span></label><p class="interaction-error" data-login-error role="alert" hidden></p><button type="submit" class="ui-button ui-button-primary">登录</button><small class="login-actions"><a class="login-register" href="/account/access/" data-account-register>注册账号</a><span class="login-secondary">{{if .CodeLoginEnabled}}<a href="/account/access/?flow=login" data-account-register="login">验证码登录</a>{{end}}<a href="/account/access/?flow=recover" data-account-register="recover">忘记密码</a></span></small></form>{{template "oauth-providers" .}}</section>
+  <section><button class="modal-close" type="button" data-modal-close aria-label="关闭登录">{{template "account-icon" "x"}}</button><span class="modal-icon">{{template "account-icon" "user-round"}}</span><h2 id="account-login-title">登录 {{.Site.Title}}</h2><p class="login-description">登录后管理收藏和关注{{if index $.Modules "messaging"}}，也可以收发私信{{end}}。</p><form data-social-login><label>用户名 / 邮箱 / 手机号<input name="username" autocomplete="username" required maxlength="320" autofocus placeholder="输入用户名、邮箱或手机号"></label><label>密码<span class="password-input"><input name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="输入密码"><button type="button" data-password-toggle aria-label="显示密码" title="显示密码">{{template "account-icon" "eye"}}</button></span></label><p class="interaction-error" data-login-error role="alert" hidden></p><button type="submit" class="ui-button ui-button-primary">登录</button><small class="login-actions"><a class="login-register" href="/account/access/" data-account-register>注册账号</a><span class="login-secondary">{{if .CodeLoginEnabled}}<a href="/account/access/?flow=login" data-account-register="login">验证码登录</a>{{end}}<a href="/account/access/?flow=recover" data-account-register="recover">忘记密码</a></span></small></form>{{template "oauth-providers" .}}</section>
 </dialog>
 
 <dialog class="ui-modal interaction-register" id="account-register-modal" hidden data-modal aria-labelledby="account-register-title" data-registration-script="/core-assets/js/chunnel-registration.js" data-registration-style="{{asset "css/baumeet.css"}}">
@@ -67,7 +69,7 @@
 <div class="sr-only" role="status" aria-live="polite" data-interaction-status></div>
 
 <dialog class="ui-modal" id="interaction-confirm" hidden data-modal aria-labelledby="interaction-confirm-title">
-  <div class="modal-backdrop" data-modal-close></div><section><h2 id="interaction-confirm-title">清空通知？</h2><p>清空后无法恢复，私信记录会保留。</p><div><button class="ui-button ui-button-outline" type="button" data-modal-close autofocus>取消</button><button class="ui-button ui-button-danger" type="button" data-confirm-notification-clear>清空通知</button></div></section>
+  <div class="modal-backdrop" data-modal-close></div><section><h2 id="interaction-confirm-title">清空通知？</h2><p>清空后无法恢复{{if index $.Modules "messaging"}}，私信记录会保留{{end}}。</p><div><button class="ui-button ui-button-outline" type="button" data-modal-close autofocus>取消</button><button class="ui-button ui-button-danger" type="button" data-confirm-notification-clear>清空通知</button></div></section>
 </dialog>
 
 <div class="emoji-popover" data-emoji-popover hidden role="dialog" aria-label="NewPress 表情">

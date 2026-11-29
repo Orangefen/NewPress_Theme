@@ -90,6 +90,9 @@ func bauMeetGET(h http.Handler, target string) *httptest.ResponseRecorder {
 	// Browsers do not send document fragments in HTTP request targets.
 	if parsed, err := url.Parse(target); err == nil {
 		parsed.Fragment, parsed.RawFragment = "", ""
+		if !parsed.IsAbs() && parsed.Host == "" {
+			parsed.Scheme, parsed.Host = "https", "example.test"
+		}
 		target = parsed.String()
 	}
 	w := httptest.NewRecorder()
@@ -569,7 +572,7 @@ func TestBauMeetPublicHTTPAndAssets(t *testing.T) {
 		status          int
 	}{
 		{"/", "BauMeet", http.StatusOK},
-		{"/explore/", "发现 · BauMeet", http.StatusOK},
+		{"/explore/", "<title>发现内容 · BauMeet</title>", http.StatusOK},
 		{"/explore/?q=unmatched-bau-meet-query", "<main", http.StatusOK},
 		{"/posts/form-follows-feeling", "从观察开始", http.StatusOK},
 		{"/pages/about", "设计，让日常有趣一点。", http.StatusOK},

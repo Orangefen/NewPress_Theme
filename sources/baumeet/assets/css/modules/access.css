@@ -72,7 +72,7 @@
 .oauth-provider:hover{border-color:var(--ink);background:var(--yellow)}
 .access-card :is(button,.ui-button):disabled{opacity:.5;transform:none;box-shadow:none;cursor:not-allowed}
 .kind-account-access .account-header-entry{display:flex;align-items:center;gap:9px}
-.kind-account-access .account-access-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:30;min-width:230px;background:var(--white);border:1px solid var(--ink)}
+.kind-account-access .account-access-menu{min-width:0}
 .kind-account-access .ui-modal>section{width:min(470px,100%)}
 .kind-account-access .interaction-register .access-card{width:100%;padding:27px;border:1px solid var(--ink);border-top:4px solid var(--red);box-shadow:none}
 .kind-account-access .interaction-register .access-switch{margin-block:16px}
