@@ -22,6 +22,7 @@
         <div class="account-nav-group"><p>关注与互动</p><button type="button" data-library-tab="feed" aria-pressed="false">{{template "account-icon" "rss"}}<span>关注动态</span></button><button type="button" data-library-tab="follow" aria-pressed="false">{{template "account-icon" "users"}}<span>关注的人</span></button><button type="button" data-library-tab="notifications" aria-pressed="false">{{template "account-icon" "bell-ring"}}<span>通知与订阅</span></button></div>
         <div class="account-nav-group"><p>账号管理</p><button type="button" data-library-tab="wallet" aria-pressed="false">{{template "account-icon" "coins"}}<span>我的钱包</span></button><button type="button" data-library-tab="progression" aria-pressed="false">{{template "account-icon" "award"}}<span>成长与会员</span></button><button type="button" data-library-tab="profile" aria-pressed="false">{{template "account-icon" "user-round"}}<span>个人资料</span></button><button type="button" data-library-tab="import" aria-pressed="false">{{template "account-icon" "arrow-down-to-line"}}<span>导入本机记录</span></button></div>
       </nav>
+      {{if index .Modules "redemptions"}}<a class="account-rail-link" href="/redeem/">兑换码 {{template "icon" "arrow"}}</a>{{end}}
       <a class="account-rail-link" href="/billing/">支付与订单 {{template "icon" "arrow"}}</a>
     </aside>
     <section class="account-library" aria-labelledby="account-library-heading">

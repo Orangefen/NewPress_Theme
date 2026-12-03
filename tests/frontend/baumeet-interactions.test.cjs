@@ -467,6 +467,104 @@ test('BauMeet API bridge does not unlock guest or cross-origin forms', () => {
   }
 });
 
+function moduleLifecycleFixture({ verification = false } = {}) {
+  const f = fixture();
+  const root = new Element({ dataset: { module: 'feedback', api: '/api/v1/feedback/main', csrf: 'csrf-token', version: '4', userId: '1', verificationRequired: String(verification) } });
+  const form = new Element({ dataset: { moduleCommand: 'submit' } });
+  const status = new Element(), control = new Element({ disabled: false, value: 'My original input' });
+  const locked = new Element({ disabled: true });
+  form.reportValidity = () => true;
+  form.bind('[data-module-status]', status);
+  root.bind('form[data-module-command]', form).bind('button,input,textarea,select', control, locked);
+  f.document.bind('[data-module]', root);
+  f.window.FormData = class { constructor() { return [['title', control.value], ['body', 'Useful details'], ['kind', 'suggestion']]; } };
+  let keyCount = 0;
+  f.window.crypto = { randomUUID: () => 'lifecycle-request-' + ++keyCount };
+  f.window.AbortController = AbortController;
+  const requests = [], destinations = [], cancelled = [];
+  f.window.fetch = async (url, options) => {
+    const request = { url, options, body: JSON.parse(options.body) };
+    requests.push(request);
+    return new Promise((resolve, reject) => Object.assign(request, { resolve, reject }));
+  };
+  f.window.BauMeetVerification = { getToken: async () => 'verified-token', cancel: owner => cancelled.push(owner) };
+  f.window.location.assign = target => destinations.push(target);
+  commands.initModuleCommands(f.document, f.window);
+  return { ...f, root, form, status, control, locked, requests, destinations, cancelled,
+    submit: () => form.listeners.get('submit')[0]({ preventDefault() {} }),
+    respond: (index, version = 5) => requests[index].resolve({ ok: true, json: async () => ({ slug: 'main', version, item_id: 8 }) }),
+  };
+}
+
+test('BauMeet stops a delayed verification after leaving and restores the original controls', async () => {
+  const f = moduleLifecycleFixture({ verification: true });
+  let verify;
+  f.window.BauMeetVerification.getToken = () => new Promise(resolve => { verify = resolve; });
+  const pending = f.submit();
+  f.window.emit('pagehide', { persisted: true });
+  assert.equal(f.control.disabled, false);
+  assert.equal(f.locked.disabled, true);
+  assert.equal(f.root.hasAttribute('aria-busy'), false);
+  assert.deepEqual(f.cancelled, [f.form]);
+  verify('late-proof');
+  await pending;
+  assert.equal(f.requests.length, 0);
+  assert.equal(f.control.value, 'My original input');
+  await f.submit();
+  assert.equal(f.requests.length, 0, 'a suspended document cannot start another submission');
+  f.window.emit('pageshow', { persisted: true });
+  assert.match(f.status.textContent, /输入已保留/);
+  f.window.BauMeetVerification.getToken = async () => 'fresh-proof';
+  const retry = f.submit(); await new Promise(setImmediate);
+  assert.equal(f.requests[0].body.key, 'lifecycle-request-1');
+  f.respond(0); await retry;
+  assert.deepEqual(f.destinations, ['/feedback/main/items/8']);
+});
+
+test('BauMeet ignores late success or errors after leaving, including while reading a response body', async t => {
+  for (const phase of ['response', 'body', 'failure']) await t.test(phase, async () => {
+    const f = moduleLifecycleFixture();
+    const pending = f.submit();
+    let body;
+    if (phase === 'body') {
+      f.requests[0].resolve({ ok: true, json: () => new Promise(resolve => { body = resolve; }) });
+      await new Promise(setImmediate);
+    }
+    f.window.emit('pagehide', { persisted: true });
+    const notice = f.status.textContent;
+    assert.equal(f.requests[0].options.signal.aborted, true);
+    if (phase === 'body') body({ slug: 'main', version: 5, item_id: 8 });
+    else if (phase === 'failure') f.requests[0].reject(new Error('late network failure'));
+    else f.respond(0);
+    await pending;
+    assert.equal(f.status.textContent, notice);
+    assert.equal(f.root.dataset.version, '4');
+    assert.deepEqual(f.destinations, []);
+    assert.equal(f.control.value, 'My original input');
+  });
+});
+
+test('BauMeet retries an uncertain submission after pageshow with the same key and rejects old completions', async () => {
+  const f = moduleLifecycleFixture();
+  const first = f.submit();
+  f.window.emit('pagehide', { persisted: true });
+  f.window.emit('pageshow', { persisted: true });
+  assert.match(f.status.textContent, /结果尚未确认/);
+  const retry = f.submit();
+  assert.equal(f.requests.length, 2);
+  assert.equal(f.requests[0].body.key, f.requests[1].body.key);
+  f.respond(0); await first;
+  assert.deepEqual(f.destinations, []);
+  assert.equal(f.root.dataset.version, '4');
+  assert.equal(f.control.disabled, true, 'the old finally block cannot unlock a new request');
+  assert.equal(f.root.getAttribute('aria-busy'), 'true');
+  f.respond(1); await retry;
+  assert.deepEqual(f.destinations, ['/feedback/main/items/8']);
+  assert.equal(f.control.disabled, false);
+  assert.equal(f.locked.disabled, true);
+  assert.equal(f.root.dataset.version, '5');
+});
+
 test('BauMeet reflects a saved vote without discarding an unsaved reply or forcing a reload', async () => {
   const f=fixture(),root=new Element({dataset:{module:'feedback',api:'/api/v1/feedback/main',csrf:'csrf-token',version:'4',userId:'1'}});
   const reply=new Element({dataset:{moduleCommand:'reply'}}),vote=new Element({dataset:{moduleCommand:'vote'}}),status=new Element(),total=new Element({textContent:'2'});

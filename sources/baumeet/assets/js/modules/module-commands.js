@@ -66,17 +66,37 @@ export function initModuleCommands(doc, win) {
     if (!endpoint || typeof win.fetch !== 'function' || !win.crypto || !root.dataset.csrf || !positive(Number(root.dataset.userId))) return;
     const forms = [...root.querySelectorAll('form[data-module-command]')].filter(form => actions[type].has(form.dataset.moduleCommand));
     const attempts = new WeakMap(), dirty = new Set();
-    let busy = false;
+    let busy = false, suspended = false, generation = 0, active = null, interrupted = null;
     const notice = (form, message, error = false) => {
       const status = form.querySelector('[data-module-status]') || root.querySelector('[data-module-notice]');
       if (status) { status.hidden = false; status.textContent = message; status.dataset.error = String(error); }
     };
+    win.addEventListener('pagehide', () => {
+      suspended = true; generation++;
+      if (!active) return;
+      const operation = active;
+      interrupted = { form: operation.form, sent: operation.sent };
+      active = null; busy = false;
+      win.clearTimeout(operation.timer);
+      operation.controller.abort();
+      win.BauMeetVerification?.cancel?.(operation.form);
+      operation.restore();
+    });
+    win.addEventListener('pageshow', () => {
+      suspended = false;
+      if (interrupted && root.isConnected && interrupted.form.isConnected) {
+        notice(interrupted.form, interrupted.sent
+          ? '页面切换中断了等待，提交结果尚未确认。输入已保留，原样重试可核对同一请求。'
+          : '页面切换已取消验证。输入已保留，请重新提交。', true);
+      }
+      interrupted = null;
+    });
     forms.forEach(form => {
       form.addEventListener('input', () => dirty.add(form));
       form.addEventListener('change', () => dirty.add(form));
       form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (busy || !form.reportValidity()) return;
+        if (busy || suspended || !root.isConnected || !form.isConnected || !form.reportValidity()) return;
         let command, attempt;
         try {
           command = moduleCommand(type, form.dataset.moduleCommand, new win.FormData(form), Number(root.dataset.version), form.dataset);
@@ -85,21 +105,30 @@ export function initModuleCommands(doc, win) {
           if (!attempt || attempt.signature !== signature) { attempt = { signature, key: requestKey(win) }; attempts.set(form, attempt); }
           command.key = attempt.key;
         } catch (error) { notice(form, error.message, true); return; }
+        const current = ++generation;
+        const currentAction = () => current === generation && !suspended && root.isConnected && form.isConnected;
         busy = true; root.setAttribute('aria-busy', 'true');
         const controls = [...root.querySelectorAll('button,input,textarea,select')].map(control => ({ control, disabled: control.disabled }));
         controls.forEach(({ control }) => { control.disabled = true; });
         notice(form, '正在提交…');
         const controller = new win.AbortController();
-        let timer;
+        const operation = active = { form, controller, sent: false, timer: undefined, restore() {
+          root.removeAttribute('aria-busy');
+          controls.forEach(({ control, disabled }) => { control.disabled = disabled; });
+        } };
         try {
           if (type === 'feedback' && ['submit', 'reply'].includes(command.action) && root.dataset.verificationRequired === 'true') {
             if (!win.BauMeetVerification?.getToken) throw new Error('验证组件暂未加载，请保留输入并刷新后重试。');
             command.verification_token = await win.BauMeetVerification.getToken(form, 'feedback', { csrf: root.dataset.csrf });
           }
-          timer = win.setTimeout(() => controller.abort(), 20000);
+          if (!currentAction()) return;
+          operation.timer = win.setTimeout(() => controller.abort(), 20000);
+          operation.sent = true;
           const response = await win.fetch(endpoint.url, { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json', 'X-CSRF-Token':root.dataset.csrf }, body:JSON.stringify(command), signal:controller.signal });
+          if (!currentAction()) return;
           let result;
           try { result = await response.json(); } catch { throw new Error('服务器回执无法读取。输入已保留，原样重试可核对同一请求。'); }
+          if (!currentAction()) return;
           if (!response.ok) {
             let message = result.error?.message || '提交未完成，请稍后重试。';
             if (response.status === 409) message += ' 当前内容已更新，请先保留输入，再刷新核对最新状态。';
@@ -123,10 +152,10 @@ export function initModuleCommands(doc, win) {
             if (status) { status.textContent = '已保存，其他表单中的输入仍为你保留。'; status.append(' ', link); }
           } else win.location.assign(target);
         } catch (error) {
-          notice(form, controller.signal.aborted ? '响应超时。输入已保留，原样重试可核对同一请求。' : error.message || '网络暂不可用，输入已保留。', true);
+          if (currentAction()) notice(form, controller.signal.aborted ? '响应超时。输入已保留，原样重试可核对同一请求。' : error.message || '网络暂不可用，输入已保留。', true);
         } finally {
-          win.clearTimeout(timer); busy = false; root.removeAttribute('aria-busy');
-          controls.forEach(({ control, disabled }) => { control.disabled = disabled; });
+          win.clearTimeout(operation.timer);
+          if (currentAction()) { active = null; busy = false; operation.restore(); }
         }
       });
       form.querySelectorAll('[data-module-fields]').forEach(fields => { fields.disabled = false; });
